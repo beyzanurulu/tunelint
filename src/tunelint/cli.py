@@ -19,6 +19,8 @@ def check(
                                      help="Değerlendirme JSONL dosyası"),
     model: str | None = typer.Option(None, "--model", help="Tokenizer için model adı"),
     out: Path = typer.Option(Path("rapor"), "--out", help="Çıktı klasörü"),
+    max_tokens: int = typer.Option(2048, "--max-tokens", help="Bu sayının üstü error"),
+    min_tokens: int = typer.Option(5, "--min-tokens", help="Bu sayının altı warning"),
 ) -> None:
     """Veriyi tara ve rapor üret."""
     typer.echo("Kontroller henüz yazılmadı.")
