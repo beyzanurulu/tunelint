@@ -33,3 +33,20 @@ class Config:
     min_tokens: int = 5
     near_dup_threshold: float = 0.85
     conflict_threshold: float = 0.5
+
+
+@dataclass
+class RunResult:
+    """Bir tunelint çalışmasının çıktısı: rapor ve temiz veri bunun üstünden üretilir."""
+
+    train_path: str
+    eval_path: str | None
+    train: list[Example]
+    eval: list[Example] | None
+    findings: list[Finding]
+    train_lines: int  # boş olmayan satır sayısı (bozuk JSON dahil)
+    seconds: dict[str, float]  # kontrol adı -> süre
+    skipped: dict[str, str]  # kontrol adı -> atlanma sebebi
+    train_lengths: list[int] | None = None  # rapordaki histogram için
+    eval_lengths: list[int] | None = None
+    length_unit: str = "token"

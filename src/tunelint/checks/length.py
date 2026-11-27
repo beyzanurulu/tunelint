@@ -30,17 +30,23 @@ def count_tokens(examples: list[Example], tokenizer) -> list[int]:
     return counts
 
 
+def get_tokenizer(config: Config) -> tuple[object | None, str | None]:
+    """(tokenizer, None) veya yüklenemediyse (None, atlanma sebebi)."""
+    if not config.model:
+        return None, "--model verilmedi"
+    try:
+        return load_tokenizer(config.model), None
+    except Exception as e:  # ağ hatası, yanlış model adı vb.
+        return None, f"Tokenizer yüklenemedi ({config.model}): {e}. Kontrol atlandı"
+
+
 def run(
     train: list[Example], eval: list[Example] | None, config: Config, tokenizer=None
 ) -> list[Finding]:
     if tokenizer is None:
-        if not config.model:
-            return [Finding(CHECK, "warning", [], "--model verilmedi, uzunluk kontrolü atlandı")]
-        try:
-            tokenizer = load_tokenizer(config.model)
-        except Exception as e:  # ağ hatası, yanlış model adı vb.
-            return [Finding(CHECK, "warning", [],
-                            f"Tokenizer yüklenemedi ({config.model}): {e}. Kontrol atlandı")]
+        tokenizer, reason = get_tokenizer(config)
+        if tokenizer is None:
+            return [Finding(CHECK, "warning", [], reason)]
 
     findings = []
     for ex, n in zip(train, count_tokens(train, tokenizer), strict=True):
