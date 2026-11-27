@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">{{ r.train_path }}{% if r.eval_path %} · eval: {{ r.eval_path }}{% endif %}</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">{{ cards.total }}</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">{{ cards.removed }}</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">{{ cards.kept }}</div></div>
+    {% if cards.eval_total is not none %}
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">{{ cards.eval_leaked }} <span class="muted" style="font-size:15px">/ {{ cards.eval_total }}</span></div></div>
+    {% endif %}
+  </div>
+
+  <h2>Kontroller</h2>
+  {% for s in sections %}
+  <section class="check">
+    <header>
+      <h3>{{ s.name }}</h3>
+      {% if s.skipped %}
+      <span class="badge warning">atlandı</span>
+      {% elif s.total == 0 %}
+      <span class="badge ok">temiz</span>
+      {% else %}
+      <span class="badge">
+        {% if s.errors %}<span class="error">{{ s.errors }} error</span>{% endif %}
+        {% if s.warnings %}<span class="warning">{{ s.warnings }} warning</span>{% endif %}
+      </span>
+      {% endif %}
+    </header>
+    <div class="muted">{{ s.description }}</div>
+    {% if s.skipped %}<div class="warning">{{ s.skipped }}</div>{% endif %}
+    {% if s.leak_summary %}<div><strong>{{ s.leak_summary }}</strong></div>{% endif %}
+    {% for n in s.notes %}<div class="warning">{{ n }}</div>{% endfor %}
+    {% if s.rows %}
+    <details{% if s.total <= 5 %} open{% endif %}>
+      <summary>{% if s.total > s.rows|length %}İlk {{ s.rows|length }} / {{ s.total }} bulgu{% else %}{{ s.total }} bulgu{% endif %}</summary>
+      {% for it in s.rows %}
+      <div class="item">
+        <div><span class="ids {{ it.severity }}">#{{ it.ids }}</span> <span class="msg">{{ it.message }}</span></div>
+        {% for ex in it.examples %}
+        <div class="text"><b>#{{ ex.id }} prompt:</b> {{ ex.prompt }}
+<b>cevap:</b> {{ ex.response if ex.response.strip() else "(boş)" }}</div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </details>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  {% if charts %}
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">({{ charts.unit }})</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 {{ charts.width }} {{ charts.height }}" role="img" aria-label="Train uzunluk histogramı">
+      {% for b in charts.train_bars %}
+      <rect class="s0" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}"><title>{{ b.title }}</title></rect>
+      {% endfor %}
+      {% for l in charts.labels %}
+      <text x="{{ l.x }}" y="{{ charts.height - 6 }}" text-anchor="middle">{{ l.text }}</text>
+      {% endfor %}
+    </svg>
+  </div>
+
+  {% if charts.compare_bars %}
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 {{ charts.width }} {{ charts.height }}" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      {% for b in charts.compare_bars %}
+      <rect class="s{{ b.series }}" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}"><title>%{{ b.title }}</title></rect>
+      {% endfor %}
+      {% for l in charts.labels %}
+      <text x="{{ l.x }}" y="{{ charts.height - 6 }}" text-anchor="middle">{{ l.text }}</text>
+      {% endfor %}
+    </svg>
+  </div>
+  {% endif %}
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      {% for label, st in [("train", charts.train_stats), ("eval", charts.eval_stats)] if st %}
+      <tr><td>{{ label }}</td><td>{{ st.n }}</td><td>{{ st.min }}</td><td>{{ st.median }}</td>
+          <td>{{ st.mean }}</td><td>{{ st.p95 }}</td><td>{{ st.max }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endif %}
+</main>
+</body>
+</html>

@@ -91,6 +91,7 @@ def check(
     result = run_checks(train, eval, config)
     try:
         paths = clean.write_outputs(result, out)
+        paths["html"] = report.write_html(result, out)
     except ValueError as e:
         typer.echo(str(e), err=True)
         raise typer.Exit(1) from e
