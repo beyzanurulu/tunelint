@@ -9,6 +9,7 @@ Kullanım: python scripts/run_public.py [--model Qwen/Qwen2.5-0.5B]
 
 import argparse
 import json
+import os
 import random
 import time
 from pathlib import Path
@@ -22,7 +23,8 @@ from tunelint.models import Config
 
 SEED = 42
 EVAL_FRACTION = 0.05
-RESULTS = Path(__file__).resolve().parent.parent / "results"
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS = Path("results")  # raporlarda yerel tam yol görünmesin diye göreli
 
 DATASETS = {
     "alpaca": ("tatsu-lab/alpaca", lambda r: {
@@ -77,6 +79,7 @@ def main() -> None:
     parser.add_argument("--model", default="Qwen/Qwen2.5-0.5B")
     parser.add_argument("--datasets", nargs="+", default=list(DATASETS), choices=list(DATASETS))
     args = parser.parse_args()
+    os.chdir(ROOT)
 
     rows = []
     for name in args.datasets:

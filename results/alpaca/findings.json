@@ -1,6 +1,6 @@
 {
-  "train": "C:\\Users\\beyza\\Downloads\\tunelint\\results\\alpaca\\train.jsonl",
-  "eval": "C:\\Users\\beyza\\Downloads\\tunelint\\results\\alpaca\\eval.jsonl",
+  "train": "results\\alpaca\\train.jsonl",
+  "eval": "results\\alpaca\\eval.jsonl",
   "train_lines": 49402,
   "removed_train": [
     {

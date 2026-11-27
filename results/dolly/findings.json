@@ -1,6 +1,6 @@
 {
-  "train": "C:\\Users\\beyza\\Downloads\\tunelint\\results\\dolly\\train.jsonl",
-  "eval": "C:\\Users\\beyza\\Downloads\\tunelint\\results\\dolly\\eval.jsonl",
+  "train": "results\\dolly\\train.jsonl",
+  "eval": "results\\dolly\\eval.jsonl",
   "train_lines": 14260,
   "removed_train": [
     {
