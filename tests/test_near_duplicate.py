@@ -55,3 +55,14 @@ def test_zincirde_ortadaki_eleman_raporlanir():
     examples = [_ex(1, "soru", LONG), _ex(2, "soru", v[0]), _ex(3, "soru", v[1])]
     findings = nd.run(examples, None, Config(near_dup_threshold=0.7))
     assert [f.example_ids for f in findings] == [[2], [3]]
+
+
+def test_ayni_paragraf_farkli_soru_cevap_tekrar_sayilmaz():
+    # Dolly'deki gibi: uzun ortak bağlam, farklı soru ve kısa farklı cevap
+    examples = [_ex(1, LONG + " kaç saat önerilir?", "Yedi ile dokuz saat."),
+                _ex(2, LONG + " ne güçlenir?", "Bağışıklık sistemi.")]
+    assert nd.run(examples, None, Config()) == []
+
+
+def test_jaccard():
+    assert nd.jaccard(frozenset({1, 2}), frozenset({2, 3})) == 1 / 3

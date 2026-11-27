@@ -36,3 +36,9 @@ def test_yakin_sizinti_ve_temiz_eval():
     findings = leakage.run(train, eval_, Config())
     assert leakage.leaked_eval_ids(findings) == {1}
     assert leakage.summary(findings, 2) == "Değerlendirme setinin %50.0'i eğitimde de var"
+
+
+def test_ayni_paragraf_farkli_soru_sizinti_sayilmaz():
+    train = [_ex(1, LONG + " kaç saat önerilir?", "Yedi ile dokuz saat.")]
+    eval_ = [_ex(1, LONG + " ne güçlenir?", "Bağışıklık sistemi.")]
+    assert leakage.run(train, eval_, Config()) == []

@@ -35,3 +35,20 @@ def test_esik_degistirilebilir():
     b = _ex(2, "Soru?", LONG.replace("enerjiyi", "verimi"))  # cevap benzerliği ~0.7
     assert conflict.run([a, b], None, Config()) == []
     assert len(conflict.run([a, b], None, Config(conflict_threshold=0.9))) == 1
+
+
+def test_ayni_metin_farkli_talimat_celiski_degil():
+    a = to_example(1, {"instruction": "Paragrafı özetle.", "input": LONG,
+                       "output": "Uyku önemlidir."})
+    b = to_example(2, {"instruction": "Paragrafın tonunu belirle.", "input": LONG,
+                       "output": "Bilgilendirici bir ton."})
+    assert conflict.run([a, b], None, Config()) == []
+
+
+def test_sohbette_soru_son_user_mesaji():
+    ex = to_example(1, {"messages": [{"role": "system", "content": "Kısa cevap ver."},
+                                     {"role": "user", "content": "Selam"},
+                                     {"role": "assistant", "content": "Merhaba"},
+                                     {"role": "user", "content": "Saat kaç?"},
+                                     {"role": "assistant", "content": "On iki."}]})
+    assert conflict.question(ex) == "Saat kaç?"

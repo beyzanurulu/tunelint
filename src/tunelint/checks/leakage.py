@@ -1,8 +1,9 @@
 """leakage kontrolü: eval örneklerinin train'de birebir veya yakın karşılığı.
 
 Birebir: aynı normalize hash. Yakın: train örnekleri MinHash LSH'e eklenir, eval
-örnekleri sorgu olarak kullanılır. Bu kontrolün bulgularında example_ids EVAL
-satır numaralarıdır; train eşleri mesajda yazar. Temiz çıktıda sızan örnekler
+örnekleri sorgu olarak kullanılır; yakın tekrar tanımı near_duplicate ile aynıdır.
+Bu kontrolün bulgularında example_ids EVAL satır numaralarıdır; train eşleri
+mesajda yazar. Temiz çıktıda sızan örnekler
 train'den değil eval.clean.jsonl'den çıkarılır.
 """
 
@@ -10,7 +11,7 @@ from collections import defaultdict
 
 from ..models import Config, Example, Finding
 from .duplicate import example_hash
-from .near_duplicate import build_lsh, example_text, minhashes
+from .near_duplicate import build_index, example_text, jaccard, query_index, shingles
 
 CHECK = "leakage"
 
@@ -34,13 +35,17 @@ def run(train: list[Example], eval: list[Example] | None, config: Config) -> lis
             near_candidates.append(ex)
 
     if near_candidates:
-        train_hashes = minhashes([example_text(ex) for ex in train])
-        lsh = build_lsh([ex.id for ex in train], train_hashes, config.near_dup_threshold)
-        by_id = dict(zip([ex.id for ex in train], train_hashes, strict=True))
-        eval_hashes = minhashes([example_text(ex) for ex in near_candidates])
-        for ex, mh in zip(near_candidates, eval_hashes, strict=True):
+        threshold = config.near_dup_threshold
+        full = {ex.id: shingles(example_text(ex)) for ex in train}
+        responses = {ex.id: shingles(ex.response) for ex in train}
+        lsh = build_index(full, threshold)
+        queries = [shingles(example_text(ex)) for ex in near_candidates]
+        for ex, q, cands in zip(near_candidates, queries, query_index(lsh, queries), strict=True):
+            r = shingles(ex.response)
             matches = sorted(
-                t for t in lsh.query(mh) if mh.jaccard(by_id[t]) >= config.near_dup_threshold
+                t for t in cands
+                if jaccard(q, full[t]) >= threshold
+                and jaccard(r, responses[t]) >= config.conflict_threshold
             )
             if matches:
                 findings.append(Finding(CHECK, "error", [ex.id],
