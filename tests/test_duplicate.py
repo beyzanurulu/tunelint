@@ -11,6 +11,10 @@ def test_normalize():
     assert duplicate.normalize("  Merhaba\n\tDÜNYA   nasılsın ") == "merhaba dünya nasılsın"
 
 
+def test_normalize_turkce_buyuk_i():
+    assert duplicate.normalize("İSPANYA İzmir") == duplicate.normalize("ispanya izmir")
+
+
 def test_ornek_dosya(train_path):
     examples, _ = load_jsonl(train_path)
     findings = duplicate.run(examples, None, Config())

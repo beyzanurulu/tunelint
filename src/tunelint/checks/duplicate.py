@@ -15,7 +15,8 @@ _SPACES = re.compile(r"\s+")
 
 
 def normalize(text: str) -> str:
-    return _SPACES.sub(" ", text.lower()).strip()
+    # "İ".lower() "i" + birleşik nokta verir; Türkçe metinlerin eşleşmesi için önce düzelt
+    return _SPACES.sub(" ", text.replace("İ", "i").lower()).strip()
 
 
 def _hash(text: str) -> str:
@@ -44,11 +45,20 @@ def count_same_prompt(examples: list[Example]) -> int:
     return sum(len(g) for g in group_by(examples, prompt_hash))
 
 
-def run(train: list[Example], eval: list[Example] | None, config: Config) -> list[Finding]:
-    findings = []
-    for group in group_by(train, example_hash):
-        kept = group[0]
+def _repeats(examples: list[Example]):
+    """(tekrar eden örnek, gruptaki ilk örnek) çiftleri."""
+    for group in group_by(examples, example_hash):
         for ex in group[1:]:
-            findings.append(Finding(CHECK, "error", [ex.id],
-                                    f"Satır {kept.id} ile birebir aynı"))
-    return findings
+            yield ex, group[0]
+
+
+def duplicate_ids(examples: list[Example]) -> set[int]:
+    """Birebir tekrar olarak çıkarılacak örneklerin id'leri."""
+    return {ex.id for ex, _ in _repeats(examples)}
+
+
+def run(train: list[Example], eval: list[Example] | None, config: Config) -> list[Finding]:
+    return [
+        Finding(CHECK, "error", [ex.id], f"Satır {kept.id} ile birebir aynı")
+        for ex, kept in _repeats(train)
+    ]
