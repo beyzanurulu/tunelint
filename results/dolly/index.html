@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">C:\Users\beyza\Downloads\tunelint\results\dolly\train.jsonl · eval: C:\Users\beyza\Downloads\tunelint\results\dolly\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">14260</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">57</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">14203</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">1 <span class="muted" style="font-size:15px">/ 751</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge">
+<span class="error">31 error</span><span class="warning">2 warning</span>      </span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+    <details>
+      <summary>İlk 20 / 33 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#909</span> <span class="msg">2550 token, sınır 2048</span></div>
+        <div class="text"><b>#909 prompt:</b> Given this article about Operation Aurora, which companies were targeted in the attacks?
+Operation Aurora was a series of cyber attacks conducted by advanced persistent threats such as the Elderwood G…
+<b>cevap:</b> Google, Adobe Systems, Akamai Technologies, Juniper Networks, Rackspace, Yahoo, Symantec, Northrop Grumman, Morgan Stanley, and Dow Chemical appear to have been targted in these attacks.  Some pubical…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#910</span> <span class="msg">2607 token, sınır 2048</span></div>
+        <div class="text"><b>#910 prompt:</b> From the text given, extract the iPhone Models and the announcement dates and list them using the bullets in the format {iPhone Models} - {Announcement Date}
+Jobs unveiled the first-generation iPhone …
+<b>cevap:</b> Here is a bullet list of iPhone Models and the corresponding announcement dates in the format {iPhone Models} - {Announcement Date}:
+
+{first generation iPhone} - {January 9, 2007}
+{iPhone 3G} - {July …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1141</span> <span class="msg">2134 token, sınır 2048</span></div>
+        <div class="text"><b>#1141 prompt:</b> What are the general rules of the Baseball?
+Baseball is played between two teams with nine players in the field from the team that is not batting at that point (the batting team would have one batter …
+<b>cevap:</b> Baseball is a game contested between two teams of 9 players. The defense plays the field and has the ball, and the offense can score by batting the ball and making their way around the bases. The fiel…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1173</span> <span class="msg">2405 token, sınır 2048</span></div>
+        <div class="text"><b>#1173 prompt:</b> Using this text, please give me a short bulleted list of famous figures buried at the Sleepy Hollow Cemetery in Sleepy Hollow, New York
+Notable burials
+Numerous notable people are interred at Sleepy H…
+<b>cevap:</b> Sleepy Hollow Cemetery in Sleepy Hollow, NY is the final resting place of numerous notable figures, including:
+- Washington Irving (1783–1859), author of &#34;The Legend of Sleepy Hollow&#34; and &#34;Rip Van Win…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1436</span> <span class="msg">4176 token, sınır 2048</span></div>
+        <div class="text"><b>#1436 prompt:</b> Given this article about the NSA&#39;s ANT Catalog, which hacking tools can be used to monitor a target&#39;s key strokes?
+The ANT catalog (or TAO catalog) is a classified product catalog by the U.S. National…
+<b>cevap:</b> SURLYSPAWN, KEYSWEEPER, and TINYALAMO are monitoring technologies that can be used to monitor target&#39;s key strokes.
+SURLYSPAWN is a keystroke monitor technology that can be used on remote computers th…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1734</span> <span class="msg">5265 token, sınır 2048</span></div>
+        <div class="text"><b>#1734 prompt:</b> What professional tournaments did Liang win during his career?
+Career
+Amateur years
+As an amateur, Liang&#39;s major feats were as follows:
+
+2003 IBSF World Snooker Championship, men&#39;s division, quarter-f…
+<b>cevap:</b> In July 2009, Liang won his first professional title, the Beijing International Challenge.  Liang also won the 2016 English Open.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1787</span> <span class="msg">5696 token, sınır 2048</span></div>
+        <div class="text"><b>#1787 prompt:</b> What is a console war in video games?
+In the video game industry, a console war describes the competition between two or more video game console manufacturers in trying to achieve better consumer sale…
+<b>cevap:</b> The video game console market started in 1972 with the release of the first home console, the Magnavox Odyssey. As more manufacturers entered the market and technology improved, the market began to co…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1811</span> <span class="msg">2452 token, sınır 2048</span></div>
+        <div class="text"><b>#1811 prompt:</b> Based on the information provided, what was the controversy surrounding the 2021 Abu Dhabi Grand Prix?
+The 2021 Abu Dhabi Grand Prix (officially known as the Formula 1 Etihad Airways Abu Dhabi Grand P…
+<b>cevap:</b> While there was a lot of complexity based on the circumstances that occurred, the prevailing controversy with the race was related to the fact that lapped cars were only partially allowed to clear the…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3018</span> <span class="msg">2440 token, sınır 2048</span></div>
+        <div class="text"><b>#3018 prompt:</b> What are the key features introduced by Apple in their iPhone since its creation which makes it so popular and innovative?
+Development of an Apple smartphone began in 2004, when Apple started to gathe…
+<b>cevap:</b> The iPhone was the first mobile phone with multi-touch technology. Since the iPhone&#39;s launch, it gained larger screen sizes, video-recording, waterproofing, and many accessibility features. Up to iPho…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3965</span> <span class="msg">3424 token, sınır 2048</span></div>
+        <div class="text"><b>#3965 prompt:</b> What are the different phases in systems development life cycle?
+Systems development life cycle
+
+Article
+Talk
+Read
+Edit
+View history
+
+Tools
+From Wikipedia, the free encyclopedia
+This article is about …
+<b>cevap:</b> There are 7 phases in systems development life cycle. They are system investigation, Analysis, Design, Testing, Training and transition, Operations and maintenance and Evaluation</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3978</span> <span class="msg">2509 token, sınır 2048</span></div>
+        <div class="text"><b>#3978 prompt:</b> Given this article about Operation Aurora, Which nation was beleived to be behund the attacks?
+Operation Aurora was a series of cyber attacks conducted by advanced persistent threats such as the Elder…
+<b>cevap:</b> China&#39;s People&#39;s Liberation Army (PLA) is believed to be behind this operation.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4313</span> <span class="msg">5961 token, sınır 2048</span></div>
+        <div class="text"><b>#4313 prompt:</b> Which famous musicians played a Fender Stratocaster?
+A–E
+Billie Joe Armstrong (born 1972), lead singer and guitarist of Green Day, uses a heavily stickered Fernandes Stratocaster copy nicknamed &#34;Blue&#34;…
+<b>cevap:</b> There are few guitars as iconic as the Fender Stratocaster.  This guitar was originally developed in the early 1950&#39;s and has taken the world by storm.  To name a few very notable Stratocaster players…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5047</span> <span class="msg">2245 token, sınır 2048</span></div>
+        <div class="text"><b>#5047 prompt:</b> Which was the longest Wimbledon men&#39;s final?
+2019: Record third Hopman Cup, 100th title, 1200th match win and 12th Wimbledon final
+Main article: 2019 Roger Federer tennis season
+Federer opened his cam…
+<b>cevap:</b> The 2019 men&#39;s final was the longest final in Wimbledon&#39;s history, lasting 4 hours and 57 minutes. Roger Federer faced Novak Djokovic in this match and lost to him in five sets.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8403</span> <span class="msg">4312 token, sınır 2048</span></div>
+        <div class="text"><b>#8403 prompt:</b> Extract the retirement age in France, Germany, Sweden, Austria, and Poland for men and women.
+Retirement age
+Country	Men	Women	Year	Notes	Ref
+Albania	65	61	2020		
+Argentina	65	60			
+Armenia	63	2011		
+…
+<b>cevap:</b> France:{&#34;Men&#34;:&#34;62-67&#34;, &#34;Wonen&#34;:&#34;62-67&#34;}
+Germany:{&#34;Men&#34;:&#34;60-67&#34;, &#34;Wonen&#34;:&#34;60-67&#34;}
+Sweden:{&#34;Men&#34;:&#34;61-67&#34;, &#34;Wonen&#34;:&#34;61-67&#34;}
+Austria:{&#34;Men&#34;:&#34;65&#34;, &#34;Wonen&#34;:&#34;60&#34;}
+Poland:{&#34;Men&#34;:&#34;65&#34;, &#34;Wonen&#34;:&#34;60&#34;}</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#9343</span> <span class="msg">4 token, çok kısa (en az 5)</span></div>
+        <div class="text"><b>#9343 prompt:</b> Tesrt
+<b>cevap:</b> Answer</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9754</span> <span class="msg">2120 token, sınır 2048</span></div>
+        <div class="text"><b>#9754 prompt:</b> Summarize the history of NATO
+The Treaty of Dunkirk was signed by France and the United Kingdom on 4 March 1947, during the aftermath of World War II and the start of the Cold War, as a Treaty of Alli…
+<b>cevap:</b> The North Atlantic Treaty Organization (NATO, French: Organisation du traité de l&#39;Atlantique nord), or North Atlantic Alliance, the Atlantic Alliance, the Western Alliance, is a military alliance. It …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#10059</span> <span class="msg">3980 token, sınır 2048</span></div>
+        <div class="text"><b>#10059 prompt:</b> Based on this information that I have shared about Abel Janszoon Tasman, can you summarize it for me?
+Abel Janszoon Tasman (Dutch: [ˈɑbəl ˈjɑnsoːn ˈtɑsmɑn]; 1603 – 10 October 1659) was a Dutch seafare…
+<b>cevap:</b> Sure, here is summary about Abel Janszoon Tasman:
+
+Abel Janszoon Tasman (Dutch: [ˈɑbəl ˈjɑnsoːn ˈtɑsmɑn]; 1603 – 10 October 1659) was a Dutch seafarer and explorer best known for his voyages of 1642 a…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#10149</span> <span class="msg">2574 token, sınır 2048</span></div>
+        <div class="text"><b>#10149 prompt:</b> What factors contributed to the decline of AI research in the 1970s?
+TThe first AI winter 1974–1980
+In the 1970s, AI was subject to critiques and financial setbacks. AI researchers had failed to appre…
+<b>cevap:</b> Unrealistic expectations, a lack of funding, the challenge of producing significant results, and the discovery of a number of fundamental limitations that AI scientists could not overcome in the 1970s…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#10293</span> <span class="msg">8595 token, sınır 2048</span></div>
+        <div class="text"><b>#10293 prompt:</b> The &#34;Garbage collection&#34; log of a JVM is formatted as follows:
+1. Each line represents a single garbage collection operation starting at the timestamp. 
+2. The before and after sizes of different memo…
+<b>cevap:</b> 1. The log has 47 GC operations over a 36-minute interval from 7:00 AM to 7:36 AM on 30th March 2023 UTC. 
+2. The GC operations start at roughly one per minute and take less than five seconds each, bu…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#10694</span> <span class="msg">5121 token, sınır 2048</span></div>
+        <div class="text"><b>#10694 prompt:</b> Extract the total annual return of S&amp;P500 over the last 10 years, and place them in the format {Source} - {Percentage}
+Price history &amp; milestones
+Main article: Closing milestones of the S&amp;P 500
+On Aug…
+<b>cevap:</b> 2013; 32.39%
+2014; 13.69%
+2015; 1.38%
+2016; 11.96%
+2017; 21.83%
+2018; −4.38%
+2019; 31.49%
+2020; 18.40%
+2021; 28.71%
+2022; −18.11%</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge">
+<span class="error">16 error</span>      </span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+    <details>
+      <summary>16 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#7308</span> <span class="msg">Satır 264 ile birebir aynı</span></div>
+        <div class="text"><b>#7308 prompt:</b> Think up some openings for beginners to the game of Chess
+<b>cevap:</b> Chess openings are the most important part of the game, there are some advanced ones, some common ones, and some easy ones. This is a list of openings for beginners to the game:
+- The King&#39;s Pawn Open…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6944</span> <span class="msg">Satır 542 ile birebir aynı</span></div>
+        <div class="text"><b>#6944 prompt:</b> How is data engineering different from data science?
+<b>cevap:</b> Data Engineering occurs before data science in the data lifecycle. Data can be generated from various sources and this raw data may be structured, semi structured or even unstructured. To make sense o…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2815</span> <span class="msg">Satır 1068 ile birebir aynı</span></div>
+        <div class="text"><b>#2815 prompt:</b> Why is the sky blue?
+<b>cevap:</b> Blue light is scattered in all directions by the tiny molecules of air in Earth&#39;s atmosphere. Blue is scattered more than other colors because it travels as shorter, smaller waves. This is why we see …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8218</span> <span class="msg">Satır 1959 ile birebir aynı</span></div>
+        <div class="text"><b>#8218 prompt:</b> Who is LBJ?
+Lyndon Baines Johnson (/ˈlɪndən ˈbeɪnz/; August 27, 1908 – January 22, 1973), often referred to by his initials LBJ, was an American politician who served as the 36th president of the Unit…
+<b>cevap:</b> Lyndon Baines Johnson (/ˈlɪndən ˈbeɪnz/; August 27, 1908 – January 22, 1973), often referred to by his initials LBJ, was an American politician who served as the 36th president of the United States fr…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5725</span> <span class="msg">Satır 2961 ile birebir aynı</span></div>
+        <div class="text"><b>#5725 prompt:</b> Why is Pickleball sport so popular
+<b>cevap:</b> Pickleball is so popular because anyone can get started fairly easily, as the equipment is not expensive, and there are lot of freely available public courts to play. It is also an easy sport to quick…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7433</span> <span class="msg">Satır 3734 ile birebir aynı</span></div>
+        <div class="text"><b>#7433 prompt:</b> Which era of counterculture were the Beatles pivotal to?
+he Beatles were an English rock band, formed in Liverpool in 1960, that comprised John Lennon, Paul McCartney, George Harrison and Ringo Starr.…
+<b>cevap:</b> The Beatles were integral to the development of 1960s counterculture</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7710</span> <span class="msg">Satır 3943 ile birebir aynı</span></div>
+        <div class="text"><b>#7710 prompt:</b> How is it that some high net-worth individuals are able to avoid paying taxes completely?
+<b>cevap:</b> The Internal Revenue Service (IRS) taxes regular income and investment income differently. For one type of common investment income i.e long term capital gains, the tax rates are 0%, 15% and 20% based…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9706</span> <span class="msg">Satır 4387 ile birebir aynı</span></div>
+        <div class="text"><b>#9706 prompt:</b> What are the four major subregions in Central Otago?
+&#34;The Central Otago wine region is broken into multiple sub-regions, each with its own climate and characteristics.
+
+Bannockburn is a small Geograph…
+<b>cevap:</b> The Central Otago wine region is broken into multiple sub-regions: Bannockburn, Bendigo, Bendigo and Wānaka</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6042</span> <span class="msg">Satır 4475 ile birebir aynı</span></div>
+        <div class="text"><b>#6042 prompt:</b> Explain the use of screens in basketball
+<b>cevap:</b> In basketball, when a team has the ball, one person may set a screen by blocking a defender with his body but making sure his hands are not extended. This allows the person with the ball to pass, shoo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6378</span> <span class="msg">Satır 6348 ile birebir aynı</span></div>
+        <div class="text"><b>#6378 prompt:</b> What is Categorization and Sentiment Analysis
+<b>cevap:</b> Categorization and Sentiment Analysis is typically referred in the Customer Experience space where customer interaction data is analyzed to get insights into categories of topics and sentiment associa…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9188</span> <span class="msg">Satır 6537 ile birebir aynı</span></div>
+        <div class="text"><b>#9188 prompt:</b> what does it mean to have brunette hair?
+<b>cevap:</b> A person with brunette hair, or a brunette, is a person with brown or black hair color. People typically fall into the category of blonde, brunette, and red hair. It is sometimes misconceived to be on…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8742</span> <span class="msg">Satır 7367 ile birebir aynı</span></div>
+        <div class="text"><b>#8742 prompt:</b> Who is the protagonist in CyberPunk 2077?
+Cyberpunk 2077 is a 2020 action role-playing video game developed by CD Projekt Red and published by CD Projekt. Set in Night City, an open world set in the C…
+<b>cevap:</b> The main story revolves around the protagonist V, as they deal with a mysterious cybernetic implant that threatens to overwrite their body with another person&#39;s memories.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#14023</span> <span class="msg">Satır 8414 ile birebir aynı</span></div>
+        <div class="text"><b>#14023 prompt:</b> Find the four eye shapes on Maitum anthropomorphic pottery and separate them with a comma
+Since the eyes are believed to be expressive, the eyes portrayed in Maitum jars are given high regard in descr…
+<b>cevap:</b> almond, ovaloid, round, rectangular</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#11945</span> <span class="msg">Satır 10131 ile birebir aynı</span></div>
+        <div class="text"><b>#11945 prompt:</b> What books would you recommend someone read to improve their general knowledge of the world?
+<b>cevap:</b> Here are some books that can help improve one&#39;s general knowledge of the world:
+
+*Guns, Germs, and Steel: The Fates of Human Societies Revised by Jared Diamond
+
+* The Blind Watchmaker: Why the Evidenc…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#12802</span> <span class="msg">Satır 11472 ile birebir aynı</span></div>
+        <div class="text"><b>#12802 prompt:</b> How many States are there in the United States?
+<b>cevap:</b> 50</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#14086</span> <span class="msg">Satır 11864 ile birebir aynı</span></div>
+        <div class="text"><b>#14086 prompt:</b> What do giant Pandas eats?
+The giant panda is a bear species endemic to China. It is a Carnivora, the giant panda is a folivore, with bamboo shoots and leaves making up more than 99% of its diet.
+<b>cevap:</b> the giant panda is a folivore, with bamboo shoots and leaves making up more than 99% of its diet.</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge">
+<span class="error">10 error</span>      </span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+    <details>
+      <summary>10 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#4009</span> <span class="msg">Satır 2649 ile yakın tekrar grubunda (benzerlik 0.92)</span></div>
+        <div class="text"><b>#4009 prompt:</b> Extract and list the names of characters a player can control in The Last of Us mentioned in the paragraph. Also describe relationships between those characters.
+The Last of Us is an action-adventure …
+<b>cevap:</b> In the Last of Us, a player can control Joel, Ellie (who is being escorted by Joel across the United States), and Sarah (who is Joel&#39;s daughter).</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4711</span> <span class="msg">Satır 4370 ile yakın tekrar grubunda (benzerlik 0.88)</span></div>
+        <div class="text"><b>#4711 prompt:</b> Who was chairman of the board of directors of Tesla as of March 2004?
+The company was incorporated as Tesla Motors, Inc. on July 1, 2003, by Martin Eberhard and Marc Tarpenning. Eberhard and Tarpennin…
+<b>cevap:</b> Elon Musk</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5304</span> <span class="msg">Satır 1681 ile yakın tekrar grubunda (benzerlik 0.91)</span></div>
+        <div class="text"><b>#5304 prompt:</b> Give me a bulleted list of Aaron Fenster&#39;s accomplishments.
+Aaron Fenster is a medical physicist at the University of Western Ontario Robarts Research Institute in London, Ontario, Canada. He was name…
+<b>cevap:</b> &#34;- Medical physicist at the University of Western Ontario Robarts Research Institute.
+- Fellow of the Institute of Electrical and Electronics Engineers (IEEE).
+- Fellow of the Canadian Academy of Heal…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5611</span> <span class="msg">Satır 1225 ile yakın tekrar grubunda (benzerlik 0.94)</span></div>
+        <div class="text"><b>#5611 prompt:</b> How can I decide what bike I should get?
+<b>cevap:</b> When it comes to bicycles for adults, there are different kinds available in the market. Select a bike based on how you&#39;d like to use it. Bikes can be categorized as follows:
+1. Road bikes - These bik…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6177</span> <span class="msg">Satır 1072 ile yakın tekrar grubunda (benzerlik 0.95)</span></div>
+        <div class="text"><b>#6177 prompt:</b> What&#39;s the differences of the Wing Chun kongfu and the traditional Shaolin Kongfu?
+<b>cevap:</b> Wing chun was invented by a Buddhist nun who watched a snake and crane fighting. She adopted principles from both styles. She equated that to yin vs yang in terms of fighting style. 
+It&#39;s all about ec…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7054</span> <span class="msg">Satır 963 ile yakın tekrar grubunda (benzerlik 0.95)</span></div>
+        <div class="text"><b>#7054 prompt:</b> Based on the following passage in which months of the year are storms most common in the North Indian basin?
+Summer is traditionally associated with hot or warm weather. In Mediterranean climates, it …
+<b>cevap:</b> In the North Indian basin, storms are most common from April to December, with peaks in May and November.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#11213</span> <span class="msg">Satır 6952 ile yakın tekrar grubunda (benzerlik 0.95)</span></div>
+        <div class="text"><b>#11213 prompt:</b> Does parallel universe really exist?
+<b>cevap:</b> When we talk about the possibility of multiple universes, we are referring to the idea that there could be many separate and distinct “realities” or “worlds” coexisting alongside our own. These univer…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#11596</span> <span class="msg">Satır 7734 ile yakın tekrar grubunda (benzerlik 0.85)</span></div>
+        <div class="text"><b>#11596 prompt:</b> How useful is toothpaste
+Toothpaste is a paste or gel dentifrice used with a toothbrush to clean and maintain the aesthetics and health of teeth. Toothpaste is used to promote oral hygiene: it is an a…
+<b>cevap:</b> Toothpaste is a paste or gel dentifrice used with a toothbrush to clean and maintain the aesthetics and health of teeth. Toothpaste is used to promote oral hygiene: it is an abrasive that aids in remo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#12523</span> <span class="msg">Satır 1660 ile yakın tekrar grubunda (benzerlik 0.90)</span></div>
+        <div class="text"><b>#12523 prompt:</b> what are non-fungible token
+<b>cevap:</b> A non-fungible token (NFT) is a unique digital identifier that cannot be copied, substituted, or subdivided, that is recorded in a blockchain, and that is used to certify ownership and authenticity. T…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#13335</span> <span class="msg">Satır 4651 ile yakın tekrar grubunda (benzerlik 0.87)</span></div>
+        <div class="text"><b>#13335 prompt:</b> How did Kdramas become so popular?
+<b>cevap:</b> Korean dramas or Kdramas have been popular for over 2 decades now. However, the rise in popularity shot up during the pandemic. Kdramas were initially watched by people in Southeast Asian countries an…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge">
+<span class="error">1 error</span>      </span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %0.1&#39;i eğitimde de var</strong></div>    <details open>
+      <summary>1 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#359</span> <span class="msg">Eval satır 359, train satır 7894 ile yakın tekrar</span></div>
+        <div class="text"><b>#359 prompt:</b> Summarise me a history of the Aches National Park creation
+Humans have occupied the region since the last ice age 10,000 years ago. Fremont people and Ancestral Puebloans lived in the area until about…
+<b>cevap:</b> First Humans appeared in this region during the last ice age 10000 years ago. The first settlers began in 1775 but were abandoned before 1855 when ranchers, farmers, and prospectors settled in Moab(th…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge">
+<span class="warning">120 warning</span>      </span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+    <details>
+      <summary>İlk 20 / 120 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#25, 3646, 13307</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 25, 3646, 13307 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#25 prompt:</b> What is a verb?
+<b>cevap:</b> A verb is an action word that describes an activity.  Examples of verbs are the following: swimming, hiking, biking, roller skating, or skydiving.  All of these single and combination word examples ar…</div>
+        <div class="text"><b>#3646 prompt:</b> What is a verb?
+<b>cevap:</b> A verb is a word that describes what the subject of a sentence is doing. Verbs can indicate (physical or mental) actions, occurrences, and states of being.</div>
+        <div class="text"><b>#13307 prompt:</b> What is a verb?
+<b>cevap:</b> A verb is a word that in syntax generally conveys an action, an occurrence, or a state of being. In the usual description of English, the basic form, with or without the particle to, is the infinitive…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#95, 2906, 7521</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 95, 2906, 7521 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#95 prompt:</b> Write a short story about a person who discovers a hidden room in their house. The story should include a plot twist and a clear resolution at the end.
+<b>cevap:</b> It was going to be a long day.  With her brother-in-law out of town, Lisa had agreed to watch her niece Stella for the afternoon and the little girl was known to be a bit of a handful. Her plan had be…</div>
+        <div class="text"><b>#2906 prompt:</b> Write a short story about a person who discovers a hidden room in their house. The story should include a plot twist and a clear resolution at the end.
+<b>cevap:</b> Joelle bought a new house in her dream neighborhood nestled in the hills. The house was very old but beautiful and the perfect setting for Joelle to live the quiet life she was wishing for. She worked…</div>
+        <div class="text"><b>#7521 prompt:</b> Write a short story about a person who discovers a hidden room in their house. The story should include a plot twist and a clear resolution at the end.
+<b>cevap:</b> Alice was a housewife living in a small suburban town. One day, she was looking around her house and noticed a small door near the back of the garage. Curious, she opened the door and stepped into a h…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#202, 1247, 2232, 3862, 5274, 9555, 11314</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 202, 1247, 2232, 3862, 5274, 9555, 11314 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#202 prompt:</b> What is the meaning of life?
+<b>cevap:</b> Although it is a deep question that has challenged philosophers for all time, Douglas Adams in his book &#34;The Hitchhicker&#39;s Guide to the Universe&#34; humorously states that the answer is &#34;42&#34;.</div>
+        <div class="text"><b>#1247 prompt:</b> What is the meaning of life?
+<b>cevap:</b> Some say it&#39;s love and family, others say it&#39;s 42. I say you should probably figure this one out for yourself.</div>
+        <div class="text"><b>#2232 prompt:</b> What is the meaning of life?
+<b>cevap:</b> The meaning of life is a subject that has been studied, pondered, written about, fought over, proven, disproven, dismissed and even expressed in the metaverse.  Some people pursue the meaning of life …</div>
+        <div class="text"><b>#3862 prompt:</b> what is the meaning of life?
+<b>cevap:</b> I don&#39;t, go read some books</div>
+        <div class="text"><b>#5274 prompt:</b> What is the meaning of life?
+<b>cevap:</b> The meaning of life is understood differently by distinct human cultures. This question can be framed as one about ethics and depend on individual belief and values. Some think that life is about achi…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#261, 8913</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 261, 8913 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#261 prompt:</b> Imagine a world where life expectancy is fixed and the same for everyone at birth, yet people can engage in life expectancy &#34;donation&#34; – meaning that someone can extend your life three years longer at…
+<b>cevap:</b> Those with power and money could lure the underprivileged groups into &#34;donating&#34; their life expectancy in exchange for a better future. Assuming that illnesses are still not eradicated, another scenar…</div>
+        <div class="text"><b>#8913 prompt:</b> Imagine a world where life expectancy is fixed and the same for everyone at birth, yet people can engage in life expectancy &#34;donation&#34; – meaning that someone can extend your life three years longer at…
+<b>cevap:</b> One voluntary donation involves donors and their loved ones. For example, children who wish to have more time with their parents could extend their parents&#39; life expectancy at the expense of theirs. F…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#327, 3370</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 327, 3370 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#327 prompt:</b> Which team was relegated from the league at the conclusion of the 1991 Season?
+Waterside Karori were relegated at the end of the 1990 season, to be replaced by the winner of a play-off series between …
+<b>cevap:</b> Gisborne City</div>
+        <div class="text"><b>#3370 prompt:</b> Which team was relegated from the league at the conclusion of the 1991 Season?
+Waterside Karori were relegated at the end of the 1990 season, to be replaced by the winner of a play-off series between …
+<b>cevap:</b> Gisborne City were relegated at the end of the 1991 season.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#333, 5472</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 333, 5472 (en düşük cevap benzerliği 0.12)</span></div>
+        <div class="text"><b>#333 prompt:</b> I&#39;m going to give you a passage from Marty Essen&#39;s book &#34;Cool Creatures, Hot Planet: Exploring the Seven Continents&#34; and want you to answer the following question: Where are western Hermann&#39;s tortoise…
+<b>cevap:</b> Western Hermann&#39;s tortoises are found in France, in a turtle rehabilitation village, Le Village de Tortues, near Gonfaron.</div>
+        <div class="text"><b>#5472 prompt:</b> I&#39;m going to give you a passage from Marty Essen&#39;s book &#34;Cool Creatures, Hot Planet: Exploring the Seven Continents&#34; and want you to answer the following question: Where are western Hermann&#39;s tortoise…
+<b>cevap:</b> Western Hermann&#39;s tortoises are found in Massif des Maures, an area in France. They are also found in a tortoise rehabilitation center, Le Village de Tortues, near Gonfaron.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#361, 2034</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 361, 2034 (en düşük cevap benzerliği 0.09)</span></div>
+        <div class="text"><b>#361 prompt:</b> Let’s solve the following math problem. Each rabbit has 4 feets and each duck has 2 feets. If there are in total 25 heads and 88 feets, how many rabbits and how many ducks are there?
+<b>cevap:</b> Let’s use equations to solve it! 
+Let the number of ducks be X and the number of rabbits be Y.
+We have X + Y = 25 and 2X + 4Y = 88.
+Simplifying the first equation, we get Y = 25 - X
+Substitute that in…</div>
+        <div class="text"><b>#2034 prompt:</b> Let’s solve the following math problem. Each rabbit has 4 feets and each duck has 2 feets. If there are in total 25 heads and 88 feets, how many rabbits and how many ducks are there?
+<b>cevap:</b> We can use equations to solve this problem. Let the number of ducks be X and the number of rabbits be Y. We have 
+X+Y = 25 (1) 
+2X + 4Y = 88 (2). 
+From the first equation, we know that X = 25-Y and we…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#524, 10336</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 524, 10336 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#524 prompt:</b> Given this paragraph about WWII, how many fatalities happened?
+World War II or the Second World War, often abbreviated as WWII or WW2, was a global conflict that lasted from 1939 to 1945. The vast maj…
+<b>cevap:</b> World War II lasted from 1939 to 1945 and was by far the deadliest conflict in history. It is estimated that there were 70-85 million fatalities, mostly among civilians. Tens of millions died due to g…</div>
+        <div class="text"><b>#10336 prompt:</b> Given this paragraph about WWII, how many fatalities happened?
+&#34;World War II or the Second World War, often abbreviated as WWII or WW2, was a global conflict that lasted from 1939 to 1945. The vast ma…
+<b>cevap:</b> According to the paragraph, World War II resulted in an estimated 70 to 85 million fatalities. Most of these fatalities were amongst civilians.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#562, 5736</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 562, 5736 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#562 prompt:</b> Give me a list of the best movies I&#39;ve never seen.
+<b>cevap:</b> I would definitely recommend to watch Lord of the Rings. It is a great fantasy movie about friendship and how in the end, the good always prevails. The scale and grandeur, also the cast of the movie w…</div>
+        <div class="text"><b>#5736 prompt:</b> Give me a list of the best movies I&#39;ve never seen.
+<b>cevap:</b> Top 10 movies I&#39;ve ever seen, in no particular order. The Godfather, Dead Poet&#39;s Society, Rear Window, Scarface, Inception, Top Gun, Jaws, Skyfall, The Shawshank Redemption, A Few Good Men</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#601, 8927, 12806</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 601, 8927, 12806 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#601 prompt:</b> Why do people like to travel?
+<b>cevap:</b> There are many reasons that people like to travel and the motivation to travel is always unique to each person. The most common reasons are to explore globally famous landmarks, new cultures, differen…</div>
+        <div class="text"><b>#8927 prompt:</b> Why do people like to travel?
+<b>cevap:</b> Not all people like to travel, but many do.  Traveling to new places allows people to see parts of the world they&#39;ve never seen before, try new food, and experience cultures that are new to them.  Tra…</div>
+        <div class="text"><b>#12806 prompt:</b> Why do people like to travel?
+<b>cevap:</b> Traveling has always been innate in human behavior for many reasons. The desire to discover, experience and answer simple curiosities drives many people to travel to places near and far. There are man…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#613, 9187</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 613, 9187 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#613 prompt:</b> What is Python?
+<b>cevap:</b> Python is a high-level, general-purpose programming language. Its design philosophy emphasizes code readability with the use of significant indentation via the off-side rule.
+
+Python is dynamically ty…</div>
+        <div class="text"><b>#9187 prompt:</b> What is Python?
+<b>cevap:</b> Python is a programming language that has a design emphasis on code readability and is strongly typed.  You can interact with this programming language through writing &#39;python code&#39; using proper codin…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#692, 1938</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 692, 1938 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#692 prompt:</b> Where do bears live?
+<b>cevap:</b> Bears are native to every continent on earth besides Antarctica. Polar bears live in the Arctic, black bears live in North America and Asia, brown bears live in North America, Asia, and Europe, and Pa…</div>
+        <div class="text"><b>#1938 prompt:</b> Where do bears live?
+<b>cevap:</b> Different species of bears can be found in different parts of the world. For example, black bears can be found in North America and Asia, whereas polar bears can be found in the Arctic. Grizzly bears,…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#725, 12254</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 725, 12254 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#725 prompt:</b> what is a computer?
+<b>cevap:</b> A computer is a machine that can be programmed to carry out sequences of arithmetic or logical operations (computation) automatically.</div>
+        <div class="text"><b>#12254 prompt:</b> What is a computer?
+<b>cevap:</b> A computer is an electronic device that generates output from input by the user. A computer can have a visual display to show user input as well as output. Modern computers have lot of sophisticated p…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#743, 2370</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 743, 2370 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#743 prompt:</b> Why did Kim Kardashian and Ye divorce?
+<b>cevap:</b> Kim Kardashian and Ye experienced marital stress from many causes. The initial commonly cited reason by social outlets for their separation and later divorce was tensions that arose from Ye&#39;s erratic …</div>
+        <div class="text"><b>#2370 prompt:</b> Why did Kim Kardashian and Ye divorce?
+<b>cevap:</b> Kim and Ye were living two separate lives. Kim was in Hidden Hills, CA taking care of their four kids while Ye was developing the acres of land he bought in Wyoming. Ye began creating a whole self-sus…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#870, 3769</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 870, 3769 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#870 prompt:</b> What happened to Captain Bligh after the Mutiny on the Bounty?
+<b>cevap:</b> Captain Bligh and eighteen other men were set adrift in mid-ocean by the mutineers.  Navigating by memory and astronomical observation alone, Bligh led the tiny boat all the way to the Dutch colony of…</div>
+        <div class="text"><b>#3769 prompt:</b> What happened to Captain Bligh after the Mutiny on the Bounty?
+<b>cevap:</b> The mutineers put then-Lieutenant Bligh and eighteen other crew into a small, open boat and set them adrift in the middle of the South Pacific ocean.  Bligh and his men had just a small amount of food…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#886, 3675, 4125, 4498</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 886, 3675, 4125, 4498 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#886 prompt:</b> Why do humans like dogs?
+<b>cevap:</b> Dogs are very popular pets. People like dogs for different reasons, but dogs are known to be very loyal. They also can help provide protection to the owner. There are also dogs with special skills, su…</div>
+        <div class="text"><b>#3675 prompt:</b> Why do humans like dogs?
+<b>cevap:</b> Humans like dogs because dogs love humans and want to be with them. Humans and dogs share a close emotional connection that is unmatched by other species, including – at times – other humans. There is…</div>
+        <div class="text"><b>#4125 prompt:</b> Why do humans like dogs?
+<b>cevap:</b> Humans like dogs because they make us feel good. When a human pets a dog, oxytocin levels rise in both species, which make both feel emotionally closer. These feelings of closeness make us want to pet…</div>
+        <div class="text"><b>#4498 prompt:</b> Why do humans like dogs?
+<b>cevap:</b> Humans like dogs because they have evolved together over at least 18,000 years. During this time, dogs have learned to identify and understand complex human expressions, including facial cues and voca…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#888, 9938</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 888, 9938 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#888 prompt:</b> What is the difference between American Football and European Football?
+<b>cevap:</b> Prior to American Football coming into existence, European Football was played throughout the world as an athletic sport that entailed kicking a round ball into an opponent&#39;s goal. European Football i…</div>
+        <div class="text"><b>#9938 prompt:</b> What is the difference between American football and European football?
+<b>cevap:</b> American football and European football are two different sports. American football, also known as gridiron, was first played in 1869 in the United States and mostly known in the United States and Can…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#894, 9584</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 894, 9584 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#894 prompt:</b> How do I keep my plants alive?
+<b>cevap:</b> Ensuring your plants are getting the proper amount of food, water, and sunlight is important to keeping them alive. Some plants require more exact care, whereas others can thrive in many conditions. C…</div>
+        <div class="text"><b>#9584 prompt:</b> How do I keep my plants alive?
+<b>cevap:</b> To keep your plants alive you will first need to understand what type of nutrition and environment is best suited for them. For environment, some plants prefer full sun, whereas some prefer partial or…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#935, 2306</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 935, 2306 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#935 prompt:</b> How to lose weight?
+<b>cevap:</b> 1.	Drink Plenty of water
+2.	Take proper sleep
+3.	Eat high fibre foods
+4.	Avoid junk foods
+5.	Eat Regular meals
+6.	Eat plenty of fruit and veggies
+7.	Exercise thrice a week</div>
+        <div class="text"><b>#2306 prompt:</b> How to lose weight?
+<b>cevap:</b> The general answer is eat less and exercise more. This really is a psychology question, not a knowledge question.
+
+To lose weight, one needs to create a build a mental model that they can follow. For …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#985, 2892</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 985, 2892 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#985 prompt:</b> Describe a recurring dream you&#39;ve had.
+<b>cevap:</b> All my life I&#39;ve had a recurring dream where I&#39;m being chased. Sometimes it&#39;s by zombies, sometimes by the police, sometimes by communists (my grandpa would make me watch Red Dawn over and over as a c…</div>
+        <div class="text"><b>#2892 prompt:</b> Describe a recurring dream you&#39;ve had.
+<b>cevap:</b> Thank you for asking about my dreams. I am a computer model and therefore I do not actually dream myself. I do learn from content and so I know a lot about what kinds of dreams one could have. People …</div>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="0.0" width="30.0" height="138.0"><title>4292</title></rect>
+      <rect class="s0" x="33.0" y="23.7" width="30.0" height="114.3"><title>3554</title></rect>
+      <rect class="s0" x="65.0" y="75.9" width="30.0" height="62.1"><title>1930</title></rect>
+      <rect class="s0" x="97.0" y="94.1" width="30.0" height="43.9"><title>1365</title></rect>
+      <rect class="s0" x="129.0" y="110.6" width="30.0" height="27.4"><title>851</title></rect>
+      <rect class="s0" x="161.0" y="118.9" width="30.0" height="19.1"><title>595</title></rect>
+      <rect class="s0" x="193.0" y="123.9" width="30.0" height="14.1"><title>438</title></rect>
+      <rect class="s0" x="225.0" y="130.5" width="30.0" height="7.5"><title>234</title></rect>
+      <rect class="s0" x="257.0" y="131.0" width="30.0" height="7.0"><title>218</title></rect>
+      <rect class="s0" x="289.0" y="132.9" width="30.0" height="5.1"><title>160</title></rect>
+      <rect class="s0" x="321.0" y="134.6" width="30.0" height="3.4"><title>107</title></rect>
+      <rect class="s0" x="353.0" y="135.0" width="30.0" height="3.0"><title>93</title></rect>
+      <rect class="s0" x="385.0" y="135.7" width="30.0" height="2.3"><title>71</title></rect>
+      <rect class="s0" x="417.0" y="136.2" width="30.0" height="1.8"><title>56</title></rect>
+      <rect class="s0" x="449.0" y="136.6" width="30.0" height="1.4"><title>44</title></rect>
+      <rect class="s0" x="481.0" y="137.3" width="30.0" height="0.7"><title>22</title></rect>
+      <rect class="s0" x="513.0" y="136.9" width="30.0" height="1.1"><title>34</title></rect>
+      <rect class="s0" x="545.0" y="137.3" width="30.0" height="0.7"><title>22</title></rect>
+      <rect class="s0" x="577.0" y="137.5" width="30.0" height="0.5"><title>14</title></rect>
+      <rect class="s0" x="609.0" y="132.9" width="30.0" height="5.1"><title>160</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">236</text>
+      <text x="272.0" y="154" text-anchor="middle">472</text>
+      <text x="400.0" y="154" text-anchor="middle">708</text>
+      <text x="528.0" y="154" text-anchor="middle">944</text>
+      <text x="624.0" y="154" text-anchor="middle">1121+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="12.7" width="15.0" height="125.3"><title>%30.1</title></rect>
+      <rect class="s0" x="33.0" y="34.3" width="15.0" height="103.7"><title>%24.9</title></rect>
+      <rect class="s0" x="65.0" y="81.7" width="15.0" height="56.3"><title>%13.5</title></rect>
+      <rect class="s0" x="97.0" y="98.2" width="15.0" height="39.8"><title>%9.6</title></rect>
+      <rect class="s0" x="129.0" y="113.2" width="15.0" height="24.8"><title>%6.0</title></rect>
+      <rect class="s0" x="161.0" y="120.6" width="15.0" height="17.4"><title>%4.2</title></rect>
+      <rect class="s0" x="193.0" y="125.2" width="15.0" height="12.8"><title>%3.1</title></rect>
+      <rect class="s0" x="225.0" y="131.2" width="15.0" height="6.8"><title>%1.6</title></rect>
+      <rect class="s0" x="257.0" y="131.6" width="15.0" height="6.4"><title>%1.5</title></rect>
+      <rect class="s0" x="289.0" y="133.3" width="15.0" height="4.7"><title>%1.1</title></rect>
+      <rect class="s0" x="321.0" y="134.9" width="15.0" height="3.1"><title>%0.8</title></rect>
+      <rect class="s0" x="353.0" y="135.3" width="15.0" height="2.7"><title>%0.7</title></rect>
+      <rect class="s0" x="385.0" y="135.9" width="15.0" height="2.1"><title>%0.5</title></rect>
+      <rect class="s0" x="417.0" y="136.4" width="15.0" height="1.6"><title>%0.4</title></rect>
+      <rect class="s0" x="449.0" y="136.7" width="15.0" height="1.3"><title>%0.3</title></rect>
+      <rect class="s0" x="481.0" y="137.4" width="15.0" height="0.6"><title>%0.2</title></rect>
+      <rect class="s0" x="513.0" y="137.0" width="15.0" height="1.0"><title>%0.2</title></rect>
+      <rect class="s0" x="545.0" y="137.4" width="15.0" height="0.6"><title>%0.2</title></rect>
+      <rect class="s0" x="577.0" y="137.6" width="15.0" height="0.4"><title>%0.1</title></rect>
+      <rect class="s0" x="609.0" y="133.3" width="15.0" height="4.7"><title>%1.1</title></rect>
+      <rect class="s1" x="16.0" y="0.0" width="15.0" height="138.0"><title>%33.2</title></rect>
+      <rect class="s1" x="48.0" y="44.3" width="15.0" height="93.7"><title>%22.5</title></rect>
+      <rect class="s1" x="80.0" y="80.9" width="15.0" height="57.1"><title>%13.7</title></rect>
+      <rect class="s1" x="112.0" y="100.3" width="15.0" height="37.7"><title>%9.1</title></rect>
+      <rect class="s1" x="144.0" y="105.3" width="15.0" height="32.7"><title>%7.9</title></rect>
+      <rect class="s1" x="176.0" y="121.9" width="15.0" height="16.1"><title>%3.9</title></rect>
+      <rect class="s1" x="208.0" y="128.6" width="15.0" height="9.4"><title>%2.3</title></rect>
+      <rect class="s1" x="240.0" y="133.6" width="15.0" height="4.4"><title>%1.1</title></rect>
+      <rect class="s1" x="272.0" y="133.6" width="15.0" height="4.4"><title>%1.1</title></rect>
+      <rect class="s1" x="304.0" y="133.0" width="15.0" height="5.0"><title>%1.2</title></rect>
+      <rect class="s1" x="336.0" y="134.7" width="15.0" height="3.3"><title>%0.8</title></rect>
+      <rect class="s1" x="368.0" y="136.3" width="15.0" height="1.7"><title>%0.4</title></rect>
+      <rect class="s1" x="400.0" y="136.9" width="15.0" height="1.1"><title>%0.3</title></rect>
+      <rect class="s1" x="432.0" y="138.0" width="15.0" height="0.0"><title>%0.0</title></rect>
+      <rect class="s1" x="464.0" y="136.3" width="15.0" height="1.7"><title>%0.4</title></rect>
+      <rect class="s1" x="496.0" y="136.3" width="15.0" height="1.7"><title>%0.4</title></rect>
+      <rect class="s1" x="528.0" y="138.0" width="15.0" height="0.0"><title>%0.0</title></rect>
+      <rect class="s1" x="560.0" y="135.8" width="15.0" height="2.2"><title>%0.5</title></rect>
+      <rect class="s1" x="592.0" y="136.9" width="15.0" height="1.1"><title>%0.3</title></rect>
+      <rect class="s1" x="624.0" y="133.0" width="15.0" height="5.0"><title>%1.2</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">236</text>
+      <text x="272.0" y="154" text-anchor="middle">472</text>
+      <text x="400.0" y="154" text-anchor="middle">708</text>
+      <text x="528.0" y="154" text-anchor="middle">944</text>
+      <text x="624.0" y="154" text-anchor="middle">1121+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>14260</td><td>3</td><td>102</td>
+          <td>178.1</td><td>556</td><td>8595</td></tr>
+      <tr><td>eval</td><td>751</td><td>9</td><td>100</td>
+          <td>169.5</td><td>549</td><td>1849</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

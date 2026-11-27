@@ -1,0 +1,389 @@
+{
+  "train": "C:\\Users\\beyza\\Downloads\\tunelint\\results\\alpaca\\train.jsonl",
+  "eval": "C:\\Users\\beyza\\Downloads\\tunelint\\results\\alpaca\\eval.jsonl",
+  "train_lines": 49402,
+  "removed_train": [
+    {
+      "id": 274,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 1163,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 1278,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 7341,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 8600,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 10704,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 10793,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 10908,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 13936,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 14292,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 22326,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 23121,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 23239,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 23325,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 23790,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 26000,
+      "reasons": [
+        "near_duplicate: Satır 19338 ile yakın tekrar grubunda (benzerlik 0.97)"
+      ]
+    },
+    {
+      "id": 29112,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 30112,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 30843,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 34037,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 42083,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 43285,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 43966,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 44494,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 46749,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 46814,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 48820,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    }
+  ],
+  "removed_eval": [],
+  "skipped_checks": {},
+  "findings": [
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        274
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        1163
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        1278
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        7341
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        8600
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        10704
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        10793
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        10908
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        13936
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        14292
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        22326
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        23121
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        23239
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        23325
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        23790
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        29112
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        30112
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        30843
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        34037
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        42083
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        43285
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        43966
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        44494
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        46749
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        46814
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        48820
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        26000
+      ],
+      "message": "Satır 19338 ile yakın tekrar grubunda (benzerlik 0.97)"
+    }
+  ]
+}
