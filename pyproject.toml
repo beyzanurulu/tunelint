@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tunelint"
+version = "0.0.1"
+description = "Fine-tune verisini eğitimden önce tarayan ve temizleyen araç."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.9",
+    "rich>=13",
+    "jinja2>=3",
+    "datasketch>=1.5",
+    "transformers>=4.40",
+    "datasets>=2.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[project.scripts]
+tunelint = "tunelint.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]  # typer.Option/Argument varsayılan değer olarak kullanılır
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

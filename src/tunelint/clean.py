@@ -1,0 +1,1 @@
+"""Temiz veri dosyasını yazma."""

@@ -1,0 +1,20 @@
+{"instruction": "Fransa'nın başkenti neresidir?", "input": "", "output": "Fransa'nın başkenti Paris'tir. Paris aynı zamanda ülkenin en kalabalık şehridir."}
+{"instruction": "Python'da bir listeyi nasıl ters çeviririm?", "input": "", "output": "Listeyi yerinde ters çevirmek için liste.reverse() metodunu, yeni bir liste elde etmek için ise liste[::-1] dilimleme ifadesini kullanabilirsin."}
+{"instruction": "python'da bir listeyi  nasıl ters çeviririm? ", "input": "", "output": "Listeyi yerinde ters çevirmek için liste.reverse() metodunu, yeni bir liste elde etmek için ise liste[::-1] dilimleme ifadesini kullanabilirsin."}
+{"instruction": "Fotosentezi kısaca açıkla.", "input": "", "output": ""}
+{"instruction": "Bir haiku yaz.", "input": "", "output": "   "}
+{"instruction": "Düzenli egzersizin sağlığa faydalarını anlat.", "input": "", "output": "Düzenli egzersiz kalp ve damar sağlığını güçlendirir, kan basıncını düzenler, kas ve kemik yapısını korur, uyku kalitesini artırır, stresi azaltır, ruh halini iyileştirir ve kronik hastalık riskini önemli ölçüde düşürür. Haftada en az yüz elli dakika orta yoğunlukta hareket etmek bu faydaların çoğunu sağlamak için genellikle yeterli kabul edilir."}
+{"instruction": "Düzenli egzersizin sağlığa faydalarını anlat.", "input": "", "output": "Düzenli egzersiz kalp ve damar sağlığını güçlendirir, kan basıncını düzenler, kas ve kemik yapısını korur, uyku kalitesini artırır, stresi azaltır, ruh halini iyileştirir ve kronik hastalık riskini önemli ölçüde düşürür. Haftada en az yüz elli dakika orta yoğunlukta hareket etmek bu faydaların çoğunu sağlamak için genellikle yeterli sayılır."}
+{"instruction": "Bir üçgenin iç açılarının toplamı kaç derecedir?", "input": "", "output": "Düzlemde bir üçgenin iç açılarının toplamı her zaman 180 derecedir."}
+{"instruction": "Fransa'nın başkenti neresidir?", "input": "", "output": "Marsilya, ülkenin güneyindeki büyük liman kentidir ve yönetim merkezidir."}
+{"instruction": "Suyun kaynama noktası nedir?", "input": ""}
+{"messages": [{"role": "system", "content": "Sen yardımsever bir asistansın."}, {"role": "user", "content": "Bana kısa bir motivasyon cümlesi söyler misin?"}, {"role": "assistant", "content": "Küçük adımlar da seni hedefine taşır; bugün bir adım at."}]}
+{"messages": [{"role": "assistant", "content": "Merhaba, nasıl yardımcı olabilirim?"}, {"role": "user", "content": "Bugün hava nasıl?"}]}
+{"instruction": "Bu satır bozuk JSON", "output": "kapanmamış tırnak}
+{"instruction": "HTTP ile HTTPS arasındaki farkı açıkla.", "input": "", "output": "HTTP verileri şifrelemeden düz metin olarak iletir, bu yüzden ağdaki biri trafiği okuyabilir veya değiştirebilir. HTTPS ise aynı protokolü TLS katmanı üzerinden çalıştırır; sunucunun kimliği sertifikayla doğrulanır ve istemci ile sunucu arasındaki tüm trafik şifrelenir. Günümüzde parola veya kişisel bilgi içeren her sayfanın HTTPS kullanması beklenir."}
+{"instruction": "Aşağıdaki cümleyi İngilizceye çevir.", "input": "Kitap masanın üstünde duruyor.", "output": "The book is on the table."}
+{"instruction": "Bir sayının asal olup olmadığını kontrol eden kısa bir Python fonksiyonu yaz.", "input": "", "output": "def asal_mi(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True"}
+{"instruction": "Verimli çalışmak için üç öneri ver.", "input": "", "output": "1. Günün en zor işini sabah yap. 2. Bildirimleri belirli saatlerde kontrol et. 3. Her elli dakikada bir kısa mola ver."}
+{"messages": [{"role": "user", "content": "Bir kilogram kaç gramdır?"}, {"role": "assistant", "content": "Bir kilogram 1000 gramdır."}]}
+{"instruction": "Aşağıdaki metnin duygusunu olumlu, olumsuz veya nötr olarak sınıflandır.", "input": "Kargo çok geç geldi ve ürün kırıktı.", "output": "Olumsuz"}
+{"instruction": "Dünyanın en uzun nehri hangisidir?", "input": "", "output": "Genellikle Nil Nehri dünyanın en uzun nehri kabul edilir, ancak bazı ölçümler Amazon'u daha uzun bulur."}

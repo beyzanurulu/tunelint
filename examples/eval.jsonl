@@ -1,0 +1,20 @@
+{"instruction": "Bir üçgenin iç açılarının toplamı kaç derecedir?", "input": "", "output": "Düzlemde bir üçgenin iç açılarının toplamı her zaman 180 derecedir."}
+{"instruction": "HTTP ile HTTPS arasındaki farkı açıkla.", "input": "", "output": "HTTP verileri şifrelemeden düz metin olarak iletir, bu yüzden ağdaki biri trafiği okuyabilir veya değiştirebilir. HTTPS ise aynı protokolü TLS katmanı üzerinden çalıştırır; sunucunun kimliği sertifikayla doğrulanır ve istemci ile sunucu arasındaki tüm trafik şifrelenir. Günümüzde parola veya kişisel bilgi içeren her sayfanın HTTPS kullanması gerekir."}
+{"instruction": "İspanya'nın başkenti neresidir?", "input": "", "output": "İspanya'nın başkenti Madrid'dir."}
+{"instruction": "Bir dairenin alanı nasıl hesaplanır?", "input": "", "output": "Dairenin alanı pi sayısı ile yarıçapın karesinin çarpımıdır: A = πr²."}
+{"instruction": "Aşağıdaki cümleyi İngilizceye çevir.", "input": "Bugün okula yürüyerek gittim.", "output": "I walked to school today."}
+{"instruction": "Python'da bir sözlükteki anahtarları nasıl listelerim?", "input": "", "output": "sozluk.keys() metodu anahtarları verir; liste olarak almak için list(sozluk.keys()) yazabilirsin."}
+{"instruction": "Sağlıklı beslenme için iki öneri ver.", "input": "", "output": "1. Her öğünde sebze tüket. 2. Şekerli içecekleri suyla değiştir."}
+{"messages": [{"role": "user", "content": "Bir saat kaç saniyedir?"}, {"role": "assistant", "content": "Bir saat 3600 saniyedir."}]}
+{"instruction": "Aşağıdaki metnin duygusunu olumlu, olumsuz veya nötr olarak sınıflandır.", "input": "Yemekler sıcak ve lezzetliydi, garson çok ilgiliydi.", "output": "Olumlu"}
+{"instruction": "Işık hızı yaklaşık kaçtır?", "input": "", "output": "Işığın boşluktaki hızı saniyede yaklaşık 300 bin kilometredir."}
+{"instruction": "Bir listenin en büyük elemanını bulan Python kodu yaz.", "input": "", "output": "en_buyuk = max(liste)"}
+{"instruction": "Türkiye'nin en yüksek dağı hangisidir?", "input": "", "output": "Türkiye'nin en yüksek dağı yaklaşık 5137 metre ile Ağrı Dağı'dır."}
+{"instruction": "Fotosentez nedir?", "input": "", "output": "Fotosentez, bitkilerin ışık enerjisini kullanarak karbondioksit ve sudan glikoz ve oksijen üretmesidir."}
+{"instruction": "Bir e-postaya kibar bir kapanış cümlesi öner.", "input": "", "output": "Zaman ayırdığınız için teşekkür eder, iyi çalışmalar dilerim."}
+{"instruction": "Aşağıdaki sayıları küçükten büyüğe sırala.", "input": "7, 2, 9, 4", "output": "2, 4, 7, 9"}
+{"messages": [{"role": "system", "content": "Kısa cevap ver."}, {"role": "user", "content": "Ay'ın Dünya'ya uzaklığı ne kadar?"}, {"role": "assistant", "content": "Ortalama yaklaşık 384 bin kilometre."}]}
+{"instruction": "Yapay zekâ ile makine öğrenmesi arasındaki farkı bir cümleyle açıkla.", "input": "", "output": "Makine öğrenmesi, yapay zekânın veriden öğrenen sistemlerle ilgilenen bir alt alanıdır."}
+{"instruction": "Bir haftada kaç saat vardır?", "input": "", "output": "Bir haftada 168 saat vardır."}
+{"instruction": "Git'te yeni bir dal nasıl oluşturulur?", "input": "", "output": "git switch -c dal_adi komutu yeni bir dal oluşturur ve o dala geçer."}
+{"instruction": "Okyanuslar neden tuzludur?", "input": "", "output": "Yağmur suları kayalardaki mineralleri çözerek denize taşır; su buharlaşırken tuz geride kalır."}
