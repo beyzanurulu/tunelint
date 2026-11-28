@@ -8,6 +8,7 @@ train'den değil eval.clean.jsonl'den çıkarılır.
 """
 
 from collections import defaultdict
+from functools import cache
 
 from ..models import Config, Example, Finding
 from .duplicate import example_hash
@@ -37,15 +38,16 @@ def run(train: list[Example], eval: list[Example] | None, config: Config) -> lis
     if near_candidates:
         threshold = config.near_dup_threshold
         full = {ex.id: shingles(example_text(ex)) for ex in train}
-        responses = {ex.id: shingles(ex.response) for ex in train}
-        lsh = build_index(full, threshold)
+        by_id = {ex.id: ex for ex in train}
+        response = cache(lambda i: shingles(by_id[i].response))  # yalnızca adaylar için
+        lsh, _ = build_index(full, threshold)
         queries = [shingles(example_text(ex)) for ex in near_candidates]
         for ex, q, cands in zip(near_candidates, queries, query_index(lsh, queries), strict=True):
             r = shingles(ex.response)
             matches = sorted(
                 t for t in cands
                 if jaccard(q, full[t]) >= threshold
-                and jaccard(r, responses[t]) >= config.conflict_threshold
+                and jaccard(r, response(t)) >= config.conflict_threshold
             )
             if matches:
                 findings.append(Finding(CHECK, "error", [ex.id],

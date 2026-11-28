@@ -13,7 +13,8 @@ def _ex(i, prompt, response):
 
 def test_shingles():
     assert len(nd.shingles("a b c d e f g")) == 3
-    assert nd.shingles("Kısa  METİN") == {b"k\xc4\xb1sa metin"}
+    assert nd.shingles("Kısa  METİN") == nd.shingles("kısa metin")
+    assert len(nd.shingles("Kısa  METİN")) == 1
 
 
 def test_ornek_dosya(train_path):

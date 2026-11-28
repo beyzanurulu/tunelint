@@ -12,6 +12,10 @@ sayılıp silinmesini önler. Gruplar union-find ile birleştirilir; her grupta 
 Buradaki yardımcılar leakage ve conflict kontrollerinde de kullanılır.
 """
 
+from functools import cache
+from zlib import crc32
+
+import numpy as np
 from datasketch import MinHash, MinHashLSH
 
 from ..models import Config, Example, Finding
@@ -20,43 +24,64 @@ from .duplicate import duplicate_ids, normalize
 CHECK = "near_duplicate"
 NUM_PERM = 128
 SHINGLE_SIZE = 5
-LSH_MARGIN = 0.1  # LSH eşiği biraz düşük tutulur ki eşik civarındaki çiftler kaçmasın
+LSH_MARGIN = 0.2  # LSH eşiği biraz düşük tutulur ki eşik civarındaki çiftler kaçmasın
 
 
-def shingles(text: str, n: int = SHINGLE_SIZE) -> frozenset[bytes]:
-    """Kelime n-gram'ları. n'den kısa metinler tek bir shingle olur."""
+_MULT = np.uint64(1_099_511_628_211)  # kayan hash çarpanı (FNV asal sayısı)
+_MASK = np.uint64(0xFFFFFFFF)
+
+
+def shingles(text: str, n: int = SHINGLE_SIZE) -> frozenset[int]:
+    """Kelime n-gram'larının 32 bit hash değerleri. n'den kısa metinler tek shingle olur.
+
+    Her kelimenin crc32'si bir kez alınır, n'li pencereler numpy ile tek seferde
+    birleştirilir. Bu, datasketch'in her shingle'ı Python'da SHA-1 ile hash'lemesinden
+    çok daha hızlıdır ve çalışmadan çalışmaya aynı sonucu verir. 32 bitte çakışma
+    olasılığı bir metnin birkaç bin shingle'ı için ihmal edilebilir.
+    """
     words = normalize(text).split()
-    if len(words) <= n:
-        return frozenset({" ".join(words).encode("utf-8")})
-    return frozenset(" ".join(words[i : i + n]).encode("utf-8")
-                     for i in range(len(words) - n + 1))
+    w = np.fromiter((crc32(x.encode("utf-8")) for x in words), dtype=np.uint64,
+                    count=len(words))
+    width = min(n, len(words))  # n'den kısa metinde tek pencere
+    count = max(1, len(words) - n + 1)
+    h = np.zeros(count, dtype=np.uint64)
+    for k in range(width):
+        h = h * _MULT + w[k : k + count]
+    return frozenset((h & _MASK).tolist())
+
+
+def _identity(x: int) -> int:
+    return x
+
+
+def _minhashes(sets: list[frozenset[int]]) -> list[MinHash]:
+    return MinHash.bulk(sets, num_perm=NUM_PERM, hashfunc=_identity)
 
 
 def jaccard(a: frozenset, b: frozenset) -> float:
     return len(a & b) / len(a | b) if a or b else 1.0
 
 
-def build_index(sets: dict, threshold: float) -> MinHashLSH:
-    """Anahtar -> shingle kümesi sözlüğünden LSH indeksi."""
+def build_index(sets: dict, threshold: float) -> tuple[MinHashLSH, list[MinHash]]:
+    """Anahtar -> shingle kümesi sözlüğünden LSH indeksi ve sırasıyla MinHash'ler."""
     lsh = MinHashLSH(threshold=max(0.1, threshold - LSH_MARGIN), num_perm=NUM_PERM)
-    hashes = MinHash.bulk(list(sets.values()), num_perm=NUM_PERM)
+    hashes = _minhashes(list(sets.values()))
     with lsh.insertion_session() as session:
         for key, mh in zip(sets, hashes, strict=True):
             session.insert(key, mh)
-    return lsh
+    return lsh, hashes
 
 
 def query_index(lsh: MinHashLSH, queries: list[frozenset]) -> list[list]:
     """Her sorgu kümesi için LSH aday anahtarları."""
-    return [lsh.query(mh) for mh in MinHash.bulk(queries, num_perm=NUM_PERM)]
+    return [lsh.query(mh) for mh in _minhashes(queries)]
 
 
 def similar_pairs(sets: dict, threshold: float):
     """Gerçek Jaccard'ı eşiğin üstünde olan (a, b, benzerlik) çiftleri, a < b."""
-    keys = list(sets)
-    lsh = build_index(sets, threshold)
-    for key, candidates in zip(keys, query_index(lsh, list(sets.values())), strict=True):
-        for other in candidates:
+    lsh, hashes = build_index(sets, threshold)
+    for key, mh in zip(sets, hashes, strict=True):  # MinHash'ler yeniden hesaplanmaz
+        for other in lsh.query(mh):
             if other > key:
                 sim = jaccard(sets[key], sets[other])
                 if sim >= threshold:
@@ -95,12 +120,14 @@ def run(train: list[Example], eval: list[Example] | None, config: Config) -> lis
     if len(candidates) < 2:
         return []
     full = {ex.id: shingles(example_text(ex)) for ex in candidates}
-    responses = {ex.id: shingles(ex.response) for ex in candidates}
+    by_id = {ex.id: ex for ex in candidates}
+    # cevap shingle'ları yalnızca aday çiftler için, gerektikçe hesaplanır
+    response = cache(lambda i: shingles(by_id[i].response))
 
     best: dict[int, float] = {}
     pairs = []
     for a, b, sim in similar_pairs(full, config.near_dup_threshold):
-        if jaccard(responses[a], responses[b]) < config.conflict_threshold:
+        if jaccard(response(a), response(b)) < config.conflict_threshold:
             continue  # ortak metin, farklı cevap: tekrar değil
         pairs.append((a, b))
         for k in (a, b):  # her örneğin gruptaki en yüksek benzerliği
