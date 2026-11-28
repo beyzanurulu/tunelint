@@ -67,3 +67,9 @@ def test_ayni_paragraf_farkli_soru_cevap_tekrar_sayilmaz():
 
 def test_jaccard():
     assert nd.jaccard(frozenset({1, 2}), frozenset({2, 3})) == 1 / 3
+
+
+def test_boyut_elemesi_jaccard_ust_sinirina_uyar():
+    a, b = frozenset(range(10)), frozenset(range(20))
+    assert nd.jaccard(a, b) == 0.5
+    assert nd.size_allows(a, b, 0.5) and not nd.size_allows(a, b, 0.51)

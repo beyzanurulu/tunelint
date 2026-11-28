@@ -25,6 +25,7 @@ CHECK = "near_duplicate"
 NUM_PERM = 128
 SHINGLE_SIZE = 5
 LSH_MARGIN = 0.2  # LSH eşiği biraz düşük tutulur ki eşik civarındaki çiftler kaçmasın
+ESTIMATE_MARGIN = 0.1  # MinHash tahminiyle ön elemede bırakılan pay
 
 
 _MULT = np.uint64(1_099_511_628_211)  # kayan hash çarpanı (FNV asal sayısı)
@@ -59,7 +60,16 @@ def _minhashes(sets: list[frozenset[int]]) -> list[MinHash]:
 
 
 def jaccard(a: frozenset, b: frozenset) -> float:
-    return len(a & b) / len(a | b) if a or b else 1.0
+    if not a and not b:
+        return 1.0
+    inter = len(a & b)  # birleşim kümesi kurmadan: |A∪B| = |A| + |B| - |A∩B|
+    return inter / (len(a) + len(b) - inter)
+
+
+def size_allows(a: frozenset, b: frozenset, threshold: float) -> bool:
+    """Jaccard en fazla küçük/büyük boyut oranı olabilir; bu kesin eleme hiç çift kaçırmaz."""
+    small, large = sorted((len(a), len(b)))
+    return small >= threshold * large
 
 
 def build_index(sets: dict, threshold: float) -> tuple[MinHashLSH, list[MinHash]]:
@@ -72,20 +82,44 @@ def build_index(sets: dict, threshold: float) -> tuple[MinHashLSH, list[MinHash]
     return lsh, hashes
 
 
-def query_index(lsh: MinHashLSH, queries: list[frozenset]) -> list[list]:
-    """Her sorgu kümesi için LSH aday anahtarları."""
-    return [lsh.query(mh) for mh in _minhashes(queries)]
+def query_hashes(queries: list[frozenset]) -> list[MinHash]:
+    return _minhashes(queries)
+
+
+class Signatures:
+    """İndeksteki MinHash'lerin matrisi: adayları gerçek Jaccard'dan önce ucuzca eler.
+
+    Ortak uzun bir metni paylaşan binlerce örnek (ör. aynı görevin farklı dillerdeki
+    çözüm istekleri) LSH'ten milyonlarca aday çift döndürebilir. Her biri için büyük
+    kümelerde Jaccard hesaplamak yerine önce MinHash tahmini numpy ile toplu bakılır.
+    Tahminin sapması ~0.03 olduğu için ESTIMATE_MARGIN payı gerçek çiftleri elemez.
+    """
+
+    def __init__(self, keys, hashes: list[MinHash]):
+        self.pos = {k: i for i, k in enumerate(keys)}
+        self.matrix = np.vstack([mh.hashvalues for mh in hashes])
+
+    def likely(self, candidates: list, mh: MinHash, threshold: float) -> list:
+        if not candidates:
+            return []
+        rows = self.matrix[[self.pos[c] for c in candidates]]
+        estimate = (rows == mh.hashvalues).mean(axis=1)
+        keep = estimate >= threshold - ESTIMATE_MARGIN
+        return [c for c, k in zip(candidates, keep, strict=True) if k]
 
 
 def similar_pairs(sets: dict, threshold: float):
     """Gerçek Jaccard'ı eşiğin üstünde olan (a, b, benzerlik) çiftleri, a < b."""
     lsh, hashes = build_index(sets, threshold)
+    sig = Signatures(sets, hashes)
     for key, mh in zip(sets, hashes, strict=True):  # MinHash'ler yeniden hesaplanmaz
-        for other in lsh.query(mh):
-            if other > key:
-                sim = jaccard(sets[key], sets[other])
-                if sim >= threshold:
-                    yield key, other, sim
+        candidates = [other for other in lsh.query(mh) if other > key]
+        for other in sig.likely(candidates, mh, threshold):
+            if not size_allows(sets[key], sets[other], threshold):
+                continue
+            sim = jaccard(sets[key], sets[other])
+            if sim >= threshold:
+                yield key, other, sim
 
 
 def group_pairs(pairs) -> list[list]:
