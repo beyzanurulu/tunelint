@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">results\tr-dolly-atasoglu\train.jsonl · eval: results\tr-dolly-atasoglu\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">14263</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">128</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">14135</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">0 <span class="muted" style="font-size:15px">/ 751</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge">
+<span class="error">105 error</span>      </span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+    <details>
+      <summary>İlk 20 / 105 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#75</span> <span class="msg">3095 token, sınır 2048</span></div>
+        <div class="text"><b>#75 prompt:</b> HiFI nedir?
+Yüksek doğruluk (genellikle Hi-Fi veya HiFi olarak kısaltılır), sesin yüksek kalitede yeniden üretilmesidir.[1] Odyofiller ve ev ses meraklıları arasında popülerdir. İdeal olarak, yüksek k…
+<b>cevap:</b> Bell Laboratuvarları, 1930&#39;ların başında bir dizi kayıt tekniğini denemeye başladı. Leopold Stokowski ve Philadelphia Orkestrası&#39;nın performansları, 1931 ve 1932&#39;de Philadelphia&#39;daki Müzik Akademisi i…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#686</span> <span class="msg">2864 token, sınır 2048</span></div>
+        <div class="text"><b>#686 prompt:</b> Büyük dil modelleri hakkındaki bu paragraflar göz önüne alındığında, OpenAI&#39;nin GPT serisindeki ilk model ne zaman eğitildi?
+Büyük bir dil modeli (LLM), kendi kendini denetleyen öğrenme kullanılarak b…
+<b>cevap:</b> 2018.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#884</span> <span class="msg">2099 token, sınır 2048</span></div>
+        <div class="text"><b>#884 prompt:</b> Tüplü dalış için birincil solunum cihazları nelerdir?
+Solunum cihazı
+Ana madde: Tüplü dalış seti
+
+Eğlence amaçlı dalgıç dalıştan önce tüplü dalış setini takıyor
+Bir tüplü dalgıç tarafından kullanılan …
+<b>cevap:</b> Scuba Diving için en yaygın solunum cihazı, tek bir gaz tüpüne bağlı açık devre tek hortumlu 2 kademeli talep regülatörüdür. Daha az yaygın olan bir cihaz, Kapalı Devre veya Yarı Kapalı solunum cihazı…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#909</span> <span class="msg">4183 token, sınır 2048</span></div>
+        <div class="text"><b>#909 prompt:</b> Aurora Operasyonu ile ilgili bu makale göz önüne alındığında, saldırılarda hangi şirketler hedef alındı?
+Aurora Operasyonu, Çin&#39;in Pekin kentinde bulunan ve Halk Kurtuluş Ordusu ile bağlantılı Elderwo…
+<b>cevap:</b> Google, Adobe Systems, Akamai Technologies, Juniper Networks, Rackspace, Yahoo, Symantec, Northrop Grumman, Morgan Stanley ve Dow Chemical bu saldırılarda hedef alınmış gibi görünüyor. Bazıları bunu a…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#910</span> <span class="msg">3585 token, sınır 2048</span></div>
+        <div class="text"><b>#910 prompt:</b> Verilen metinden, iPhone Modellerini ve duyuru tarihlerini çıkarın ve bunları {iPhone Modelleri} - {Duyuru Tarihi} biçiminde madde işaretleri kullanarak listeleyin.
+Jobs birinci nesil iPhone&#39;u 9 Ocak …
+<b>cevap:</b> {iPhone Modelleri} - {Duyuru Tarihi} biçimindeki iPhone Modellerinin madde işaretli listesi ve ilgili duyuru tarihleri ​​aşağıda verilmiştir:
+
+{birinci nesil iPhone} - {9 Ocak 2007}
+{iPhone 3G} - {11 …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1141</span> <span class="msg">3154 token, sınır 2048</span></div>
+        <div class="text"><b>#1141 prompt:</b> Beyzbolun genel kuralları nelerdir?
+Beyzbol, o noktada vuruş yapmayan takımdan sahada dokuz oyuncu bulunan iki takım arasında oynanır (vuruş yapan takımın sahada &#34;ev plakasında&#34; oyunda bir vurucusu ol…
+<b>cevap:</b> Beyzbol, 9 kişilik iki takım arasında oynanan bir oyundur. Savunma sahada oynar ve topa sahiptir ve hücum, topa vurarak ve üslerin etrafından dolaşarak gol atabilir. Saha, üsleri içeren iç saha ve dış…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1173</span> <span class="msg">3020 token, sınır 2048</span></div>
+        <div class="text"><b>#1173 prompt:</b> Bu metni kullanarak, lütfen bana New York, Sleepy Hollow&#39;daki Sleepy Hollow Mezarlığı&#39;na gömülen ünlü şahsiyetlerin madde işaretli kısa bir listesini verin.
+Önemli cenaze törenleri
+Aşağıdakiler dahil …
+<b>cevap:</b> Sleepy Hollow, NY&#39;deki Sleepy Hollow Mezarlığı, aşağıdakiler de dahil olmak üzere çok sayıda önemli figürün son dinlenme yeridir:
+- Washington Irving (1783–1859), &#34;The Legend of Sleepy Hollow&#34; ve &#34;Rip…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1342</span> <span class="msg">3179 token, sınır 2048</span></div>
+        <div class="text"><b>#1342 prompt:</b> Bana 3 resmi olmayan safsatanın madde işaretli bir listesini ve her birinin anlamını verin.
+Gayri resmi safsatalar - iyi temellendirilmiş öncüllerin olmaması nedeniyle mantıksal olarak sağlam olmayan …
+<b>cevap:</b> Üç gayri safsata şunlardır:
+- Yanlış Otorite: Bir tartışmayı desteklemek için şüpheli kimlik bilgilerine sahip bir uzman kullanmak
+- Eksik Karşılaştırma: Yeterli bir karşılaştırma yapmak için yeterli …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1436</span> <span class="msg">4359 token, sınır 2048</span></div>
+        <div class="text"><b>#1436 prompt:</b> NSA&#39;nın ANT Kataloğu hakkındaki bu makale göz önüne alındığında, bir hedefin tuş vuruşlarını izlemek için hangi bilgisayar korsanlığı araçları kullanılabilir?
+The ANT catalog[a] (or TAO catalog) is a …
+<b>cevap:</b> SURLYSPAWN, KEYSWEEPER ve TINYALAMO, hedefin tuş vuruşlarını izlemek için kullanılabilen izleme teknolojileridir.
+SURLYSPAWN, internet bağlantısı olmayan uzak bilgisayarlarda kullanılabilen bir tuş vu…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1490</span> <span class="msg">2058 token, sınır 2048</span></div>
+        <div class="text"><b>#1490 prompt:</b> Referans metne dayalı olarak, II. Dünya Savaşı&#39;na neden olan faktörlerin madde işaretli bir listesini sağlayın.
+Dünya Savaşı veya İkinci Dünya Savaşı, genellikle İkinci Dünya Savaşı veya İkinci Dünya …
+<b>cevap:</b> Dünya Savaşı&#39;nın nedenleri tartışılsa da, katkıda bulunan faktörler şunları içerir:
+- Avrupa&#39;da faşizmin yükselişi
+- Birinci Dünya Savaşı sonrası Avrupa gerilimleri
+- İkinci İtalya-Etiyopya Savaşı
+- İ…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1505</span> <span class="msg">2075 token, sınır 2048</span></div>
+        <div class="text"><b>#1505 prompt:</b> Bana Roger Federer&#39;den bahset
+Roger Federer (Almanca: [ˈrɔdʒər ˈfeːdərər]; 8 Ağustos 1981 doğumlu) İsviçreli eski bir profesyonel tenis oyuncusu. Tenis Profesyonelleri Derneği (ATP) tarafından 237 ard…
+<b>cevap:</b> 8 Ağustos 1981 doğumlu Roger Federer, İsviçreli eski bir profesyonel tenis oyuncusu. Tenis Profesyonelleri Derneği (ATP) tarafından 237 ardışık hafta rekoru dahil olmak üzere 310 hafta boyunca dünya 1…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1593</span> <span class="msg">2893 token, sınır 2048</span></div>
+        <div class="text"><b>#1593 prompt:</b> Büyük dil modelleri hakkındaki bu paragraflar göz önüne alındığında, BookCorpus, 2018&#39;de eğitilen OpenAI&#39;nin GPT serisindeki ilk modeli eğitmek için kullanıldığında kaç kelimeye sahipti?
+Büyük bir dil…
+<b>cevap:</b> 985 milyon kelime.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1734</span> <span class="msg">5614 token, sınır 2048</span></div>
+        <div class="text"><b>#1734 prompt:</b> Liang, kariyeri boyunca hangi profesyonel turnuvaları kazandı?
+Career
+Amateur years
+As an amateur, Liang&#39;s major feats were as follows:[6]
+
+2003 IBSF World Snooker Championship, men&#39;s division, quarte…
+<b>cevap:</b> Temmuz 2009&#39;da Liang, ilk profesyonel unvanı olan Beijing International Challenge&#39;ı kazandı. Liang ayrıca 2016 English Open&#39;ı da kazandı.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1787</span> <span class="msg">5924 token, sınır 2048</span></div>
+        <div class="text"><b>#1787 prompt:</b> Video oyunlarında konsol savaşı nedir?
+Video oyun endüstrisinde, bir konsol savaşı, iki veya daha fazla video oyun konsolu üreticisi arasında, daha gelişmiş konsol teknolojisi, geliştirilmiş video oyu…
+<b>cevap:</b> The video game console market started in 1972 with the release of the first home console, the Magnavox Odyssey. As more manufacturers entered the market and technology improved, the market began to co…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1811</span> <span class="msg">3701 token, sınır 2048</span></div>
+        <div class="text"><b>#1811 prompt:</b> Sağlanan bilgilere göre 2021 Abu Dabi Grand Prix&#39;sini çevreleyen tartışma neydi?
+2021 Abu Dabi Grand Prix (resmi adıyla Formula 1 Etihad Airways Abu Dhabi Grand Prix 2021), 12 Aralık 2021&#39;de Birleşik …
+<b>cevap:</b> Ortaya çıkan koşullara bağlı olarak pek çok karmaşıklık olsa da, yarışla ilgili hüküm süren tartışma, tur atmış arabaların pisti yalnızca kısmen geçmesine izin verilmesi gerçeğiyle ilgiliydi. Bu, Max …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1959</span> <span class="msg">2049 token, sınır 2048</span></div>
+        <div class="text"><b>#1959 prompt:</b> LBJ kimdir?
+Lyndon Baines Johnson (/ˈlɪndən ˈbeɪnz/; 27 Ağustos 1908 - 22 Ocak 1973), genellikle baş harfleri LBJ ile anılır, 1963&#39;ten 1969&#39;a kadar Amerika Birleşik Devletleri&#39;nin 36. başkanı olarak g…
+<b>cevap:</b> Lyndon Baines Johnson (/ˈlɪndən ˈbeɪnz/; 27 Ağustos 1908 - 22 Ocak 1973), genellikle baş harfleri LBJ ile anılır, 1963&#39;ten 1969&#39;a kadar Amerika Birleşik Devletleri&#39;nin 36. başkanı olarak görev yapan A…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2058</span> <span class="msg">2138 token, sınır 2048</span></div>
+        <div class="text"><b>#2058 prompt:</b> Bu pasaja dayalı olarak kombinatorikte Burnside lemmasının bazı pratik uygulamaları nelerdir?
+Bazen Burnside&#39;ın sayma teoremi, Cauchy-Frobenius lemması, yörünge sayma teoremi veya Burnside&#39;a ait olmay…
+<b>cevap:</b> * Kolye sayma problemi: Her bir boncuk iki renkten biri olabilen çeşitli uzunluklarda, dönel olarak farklı kolyeleri sayma. Makale, 3 ve 4 uzunluğundaki kolyeleri sayar ve cevap sırasıyla 4 ve 6&#39;dır.
+…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2103</span> <span class="msg">2297 token, sınır 2048</span></div>
+        <div class="text"><b>#2103 prompt:</b> gözlemci yanlılığı nedir
+Observer bias (gözlemci yanlılığı), saptama yanlılığının türlerinden biridir ve araştırmalarda gözlem ve veri ve bilgilerin kaydedilmesi sırasında doğru gerçeklerden her türlü…
+<b>cevap:</b> Observer bias (gözlemci yanlılığı), saptama yanlılığının türlerinden biridir ve çalışmalarda gözlem ve veri ve bilgilerin kaydedilmesi sırasında doğru gerçeklerden her türlü sistematik sapma olarak ta…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2334</span> <span class="msg">2957 token, sınır 2048</span></div>
+        <div class="text"><b>#2334 prompt:</b> Büyük dil modelleri hakkındaki bu paragraflar göz önüne alındığında, yönlendirme paradigması nedir?
+Büyük bir dil modeli (LLM), kendi kendini denetleyen öğrenme kullanılarak büyük miktarlarda etiketle…
+<b>cevap:</b> GPT-3 tarafından popüler hale getirilen yönlendirme paradigmasında, çözülecek problem, modelin bir tamamlama sağlayarak (çıkarım yoluyla) çözmesi gereken bir metin istemi aracılığıyla formüle edilir. …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2455</span> <span class="msg">2934 token, sınır 2048</span></div>
+        <div class="text"><b>#2455 prompt:</b> Büyük dil modelleri hakkındaki bu paragraflar göz önüne alındığında, LLM nedir?
+Büyük bir dil modeli (LLM), kendi kendini denetleyen öğrenme kullanılarak büyük miktarlarda etiketlenmemiş metin üzerind…
+<b>cevap:</b> Büyük bir dil modeli (LLM), kendi kendini denetleyen öğrenme kullanılarak büyük miktarlarda etiketlenmemiş metin üzerinde eğitilmiş, birçok parametreye (tipik olarak milyarlarca ağırlık veya daha fazl…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge">
+<span class="error">17 error</span>      </span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+    <details>
+      <summary>17 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#7299</span> <span class="msg">Satır 264 ile birebir aynı</span></div>
+        <div class="text"><b>#7299 prompt:</b> Satranç oyununa yeni başlayanlar için bazı açılımlar düşünün
+<b>cevap:</b> Satranç açılışları oyunun en önemli kısmıdır, bazıları gelişmiş, bazıları yaygın ve bazıları kolay olanları vardır. Bu, oyuna yeni başlayanlar için açıklıkların bir listesidir:
+- Şah Piyonu Açılışı: B…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6938</span> <span class="msg">Satır 542 ile birebir aynı</span></div>
+        <div class="text"><b>#6938 prompt:</b> Veri mühendisliğinin veri biliminden farkı nedir?
+<b>cevap:</b> Veri Mühendisliği, veri yaşam döngüsünde veri biliminden önce gerçekleşir. Veriler çeşitli kaynaklardan üretilebilir ve bu ham veriler yapılandırılmış, yarı yapılandırılmış ve hatta yapılandırılmamış …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2815</span> <span class="msg">Satır 1068 ile birebir aynı</span></div>
+        <div class="text"><b>#2815 prompt:</b> Gökyüzü neden mavi?
+<b>cevap:</b> Mavi ışık, Dünya atmosferindeki küçük hava molekülleri tarafından her yöne saçılır. Mavi, daha kısa, daha küçük dalgalar halinde hareket ettiği için diğer renklerden daha fazla dağılır. Bu yüzden çoğu…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6177</span> <span class="msg">Satır 1072 ile birebir aynı</span></div>
+        <div class="text"><b>#6177 prompt:</b> Wing Chun kung fu ile geleneksel Shaolin Kung Fu arasındaki farklar nelerdir?
+<b>cevap:</b> Wing Chun, bir yılan ve turna dövüşünü izleyen bir Budist rahibe tarafından icat edildi. Her iki stilden de ilkeler benimsedi. Dövüş stili açısından bunu yin&#39;e karşı yang&#39;a eşitledi.
+Her şey hareket e…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8218</span> <span class="msg">Satır 1959 ile birebir aynı</span></div>
+        <div class="text"><b>#8218 prompt:</b> LBJ kimdir?
+Lyndon Baines Johnson (/ˈlɪndən ˈbeɪnz/; 27 Ağustos 1908 - 22 Ocak 1973), genellikle baş harfleri LBJ ile anılır, 1963&#39;ten 1969&#39;a kadar Amerika Birleşik Devletleri&#39;nin 36. başkanı olarak g…
+<b>cevap:</b> Lyndon Baines Johnson (/ˈlɪndən ˈbeɪnz/; 27 Ağustos 1908 - 22 Ocak 1973), genellikle baş harfleri LBJ ile anılır, 1963&#39;ten 1969&#39;a kadar Amerika Birleşik Devletleri&#39;nin 36. başkanı olarak görev yapan A…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5725</span> <span class="msg">Satır 2961 ile birebir aynı</span></div>
+        <div class="text"><b>#5725 prompt:</b> Pickleball sporu neden bu kadar popüler?
+<b>cevap:</b> Pickleball çok popüler çünkü ekipman pahalı olmadığından ve oynamak için ücretsiz olarak kullanılabilen çok sayıda halka açık kort olduğundan herkes oldukça kolay bir şekilde başlayabilir. Aynı zamand…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7424</span> <span class="msg">Satır 3734 ile birebir aynı</span></div>
+        <div class="text"><b>#7424 prompt:</b> Beatles hangi karşı kültür çağı için çok önemliydi?
+Beatles, 1960 yılında Liverpool&#39;da John Lennon, Paul McCartney, George Harrison ve Ringo Starr&#39;dan oluşan bir İngiliz rock grubuydu. Tüm zamanların …
+<b>cevap:</b> Beatles, 1960&#39;ların karşı kültürünün gelişiminin ayrılmaz bir parçasıydı.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7703</span> <span class="msg">Satır 3943 ile birebir aynı</span></div>
+        <div class="text"><b>#7703 prompt:</b> Nasıl oluyor da bazı yüksek varlıklı bireyler vergi ödemekten tamamen kaçınabiliyor?
+<b>cevap:</b> İç Gelir Servisi (IRS), normal geliri ve yatırım gelirini farklı şekilde vergilendirir. Bir tür ortak yatırım geliri için, yani uzun vadeli sermaye kazançları için vergi oranları, bireyin yıllık gelir…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9710</span> <span class="msg">Satır 4387 ile birebir aynı</span></div>
+        <div class="text"><b>#9710 prompt:</b> Orta Otago&#39;daki dört ana alt bölge nedir?
+&#34;Orta Otago şarap bölgesi, her biri kendi iklimi ve özelliklerine sahip birden fazla alt bölgeye ayrılmıştır.
+
+Bannockburn, Cromwell yakınlarındaki Kawarau Ne…
+<b>cevap:</b> Orta Otago şarap bölgesi birden fazla alt bölgeye ayrılmıştır: Bannockburn, Bendigo, Bendigo ve Wānaka</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6042</span> <span class="msg">Satır 4475 ile birebir aynı</span></div>
+        <div class="text"><b>#6042 prompt:</b> Basketbolda ekran kullanımını açıklar.
+<b>cevap:</b> Basketbolda, bir takım topa sahip olduğunda, bir kişi bir defans oyuncusunu vücuduyla bloke ederek ancak ellerini uzatmadığından emin olarak bir perde oluşturabilir. Bu, topa sahip olan kişinin herhan…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4833</span> <span class="msg">Satır 4729 ile birebir aynı</span></div>
+        <div class="text"><b>#4833 prompt:</b> Amerika Birleşik Devletleri&#39;nin ilk başkanı kimdi?
+<b>cevap:</b> George Washington</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6378</span> <span class="msg">Satır 6348 ile birebir aynı</span></div>
+        <div class="text"><b>#6378 prompt:</b> Kategorizasyon ve Duygu Analizi Nedir?
+<b>cevap:</b> Kategorizasyon ve Duyarlılık Analizi, tipik olarak, müşteri etkileşimi verilerinin, konu kategorileri ve bu etkileşimlerle ilişkili duyarlılık hakkında içgörüler elde etmek için analiz edildiği Müşter…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9195</span> <span class="msg">Satır 6537 ile birebir aynı</span></div>
+        <div class="text"><b>#9195 prompt:</b> esmer saçlı olmak ne demek
+<b>cevap:</b> Esmer saçlı veya esmer, kahverengi veya siyah saç rengine sahip bir kişidir. İnsanlar genellikle sarışın, esmer ve kızıl saçlı kategorisine girer. Bazen sadece kahverengi saç olarak algılanır ama siya…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8751</span> <span class="msg">Satır 7358 ile birebir aynı</span></div>
+        <div class="text"><b>#8751 prompt:</b> CyberPunk 2077&#39;nin kahramanı kimdir?
+Cyberpunk 2077, CD Projekt Red tarafından geliştirilen ve CD Projekt tarafından yayınlanan bir 2020 aksiyon rol yapma video oyunudur. Cyberpunk evreninde geçen bir…
+<b>cevap:</b> Ana hikaye, vücutlarının üzerine başka bir kişinin anılarını yazmakla tehdit eden gizemli bir sibernetik implantla uğraşan kahraman V&#39;nin etrafında dönüyor.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#14031</span> <span class="msg">Satır 8419 ile birebir aynı</span></div>
+        <div class="text"><b>#14031 prompt:</b> Maitum antropomorfik çanak çömleğindeki dört göz şeklini bulun ve bunları virgülle ayırın
+Gözlerin anlamlı olduğuna inanıldığından, Maitum kavanozlarında tasvir edilen gözlere ölüleri tasvir etmede bü…
+<b>cevap:</b> badem, ovaloid, yuvarlak, dikdörtgen</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#11960</span> <span class="msg">Satır 10131 ile birebir aynı</span></div>
+        <div class="text"><b>#11960 prompt:</b> Birinin dünya hakkındaki genel bilgilerini geliştirmek için hangi kitapları okumasını önerirsiniz?
+<b>cevap:</b> İşte kişinin dünya hakkındaki genel bilgisini geliştirmesine yardımcı olabilecek bazı kitaplar:
+
+*Tüfek, Mikrop ve Çelik: Jared Diamond tarafından Gözden Geçirilen İnsan Toplumlarının Kaderleri
+
+* Kör…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#14094</span> <span class="msg">Satır 11878 ile birebir aynı</span></div>
+        <div class="text"><b>#14094 prompt:</b> Dev pandalar ne yer?
+Dev panda, Çin&#39;e özgü bir ayı türüdür. Bu bir Carnivora, dev panda ise diyetinin %99&#39;undan fazlasını bambu filizleri ve yapraklarıyla oluşturan bir yaprakçıdır.
+<b>cevap:</b> Dev panda, diyetinin %99&#39;dan fazlasını bambu filizleri ve yapraklarıyla oluşturan bir yaprakçıktır.</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge">
+<span class="error">7 error</span>      </span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+    <details>
+      <summary>7 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#4009</span> <span class="msg">Satır 2649 ile yakın tekrar grubunda (benzerlik 0.93)</span></div>
+        <div class="text"><b>#4009 prompt:</b> Paragrafta bahsedilen The Last of Us&#39;ta bir oyuncunun kontrol edebileceği karakterlerin adlarını çıkarın ve listeleyin. Ayrıca bu karakterler arasındaki ilişkileri de açıklayın.
+The Last of Us, üçüncü…
+<b>cevap:</b> Last of Us&#39;ta bir oyuncu Joel, Ellie (Amerika Birleşik Devletleri&#39;nde Joel tarafından eşlik ediliyor) ve Sarah&#39;yı (Joel&#39;in kızı) kontrol edebilir.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4711</span> <span class="msg">Satır 4370 ile yakın tekrar grubunda (benzerlik 0.85)</span></div>
+        <div class="text"><b>#4711 prompt:</b> Mart 2004 itibariyle Tesla&#39;nın yönetim kurulu başkanı kimdi?
+Şirket, 1 Temmuz 2003 tarihinde Martin Eberhard ve Marc Tarpenning tarafından Tesla Motors, Inc. olarak kuruldu. Eberhard ve Tarpenning, sı…
+<b>cevap:</b> Elon Musk</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5304</span> <span class="msg">Satır 1681 ile yakın tekrar grubunda (benzerlik 0.88)</span></div>
+        <div class="text"><b>#5304 prompt:</b> Bana Aaron Fenster&#39;ın başarılarının madde işaretli bir listesini ver.
+Aaron Fenster, Londra, Ontario, Kanada&#39;daki Western Ontario Üniversitesi Robarts Araştırma Enstitüsü&#39;nde tıbbi fizikçidir. Tıbbi g…
+<b>cevap:</b> &#34;- Batı Ontario Üniversitesi Robarts Araştırma Enstitüsü&#39;nde tıbbi fizikçi.
+- Elektrik ve Elektronik Mühendisleri Enstitüsü (IEEE) Üyesi.
+- Kanada Sağlık Bilimleri Akademisi Üyesi.
+- Ontario Kanser Ar…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7045</span> <span class="msg">Satır 963 ile yakın tekrar grubunda (benzerlik 0.90)</span></div>
+        <div class="text"><b>#7045 prompt:</b> Aşağıdaki pasaja göre, Kuzey Hindistan havzasında yılın hangi aylarında fırtınalar en çok görülür?
+Yaz geleneksel olarak sıcak veya ılık hava ile ilişkilendirilir. Akdeniz iklimlerinde kuru hava ile i…
+<b>cevap:</b> Kuzey Hindistan havzasında, fırtınalar en çok Nisan&#39;dan Aralık&#39;a kadar görülür ve zirveleri Mayıs ve Kasım&#39;da olur.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7895</span> <span class="msg">Satır 6834 ile yakın tekrar grubunda (benzerlik 0.98)</span></div>
+        <div class="text"><b>#7895 prompt:</b> Arches Ulusal Parkı yaratılışının tarihi.
+İnsanlar, 10.000 yıl önceki son buzul çağından beri bölgeyi işgal etti. Fremont halkı ve Ancestral Puebloans, yaklaşık 700 yıl öncesine kadar bölgede yaşıyord…
+<b>cevap:</b> İlk İnsanlar 10000 yıl önce son buzul çağında bu bölgede ortaya çıktı. İlk yerleşimciler 1775&#39;te başladı, ancak 1855&#39;ten önce çiftçiler, çiftçiler ve maden arayıcıları Moab&#39;a (Arches&#39;e en yakın şehir)…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#11222</span> <span class="msg">Satır 6946 ile yakın tekrar grubunda (benzerlik 0.94)</span></div>
+        <div class="text"><b>#11222 prompt:</b> Paralel evren gerçekten var mı?
+<b>cevap:</b> Birden çok evrenin olasılığından bahsettiğimizde, bizimkiyle birlikte birçok ayrı ve farklı &#34;gerçeklik&#34; veya &#34;dünya&#34;nın bir arada var olabileceği fikrinden bahsediyoruz. Bu evrenler farklı fiziksel ya…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#13350</span> <span class="msg">Satır 4651 ile yakın tekrar grubunda (benzerlik 0.91)</span></div>
+        <div class="text"><b>#13350 prompt:</b> Kdramalar nasıl bu kadar popüler oldu?
+<b>cevap:</b> Kore dizileri veya Kdramalar 20 yılı aşkın süredir popüler. Ancak, popülerlikteki artış pandemi sırasında arttı. Kdramalar başlangıçta Güneydoğu Asya ülkelerinde ve Güney Asya&#39;nın bazı yerlerinde insa…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %0.0&#39;i eğitimde de var</strong></div>  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge">
+<span class="warning">135 warning</span>      </span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+    <details>
+      <summary>İlk 20 / 135 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#25, 3646, 13323</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 25, 3646, 13323 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#25 prompt:</b> fiil nedir?
+<b>cevap:</b> Bir fiil, bir etkinliği tanımlayan bir eylem sözcüğüdür. Fiil örnekleri şunlardır: yüzme, yürüyüş, bisiklet, paten veya hava dalışı. Tüm bu tek ve birleşik kelime örnekleri, herhangi bir canlının yapa…</div>
+        <div class="text"><b>#3646 prompt:</b> fiil nedir?
+<b>cevap:</b> Bir fiil, bir cümlenin öznesinin ne yaptığını açıklayan bir kelimedir. Fiiller (fiziksel veya zihinsel) eylemleri, oluşumları ve varlık durumlarını gösterebilir.</div>
+        <div class="text"><b>#13323 prompt:</b> fiil nedir?
+<b>cevap:</b> Bir fiil, sözdiziminde genellikle bir eylemi, bir oluşumu veya bir varlık durumunu ileten bir kelimedir. İngilizce&#39;nin olağan tanımında, to parçacığı olan veya olmayan temel biçim, mastardır. Birçok d…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#95, 2906, 4824, 7517, 8868</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 95, 2906, 4824, 7517, 8868 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#95 prompt:</b> Evinde gizli bir oda keşfeden bir kişi hakkında kısa bir hikaye yazın. Hikaye, sonunda bir olay örgüsü ve net bir çözüm içermelidir.
+<b>cevap:</b> Uzun bir gün olacaktı. Kayınbiraderi şehir dışında olduğu için Lisa, öğleden sonra yeğeni Stella&#39;ya bakmayı kabul etmişti ve küçük kızın bir avuç dolusu olduğu biliniyordu. Planı, Stella&#39;nın koşup tır…</div>
+        <div class="text"><b>#2906 prompt:</b> Evinde gizli bir oda keşfeden bir kişi hakkında kısa bir hikaye yazın. Hikaye, sonunda bir olay örgüsü ve net bir çözüm içermelidir.
+<b>cevap:</b> Joelle, tepelerde yuvalanmış hayalindeki mahallede yeni bir ev satın aldı. Ev çok eski ama güzeldi ve Joelle&#39;nin dilediği sessiz hayatı yaşaması için mükemmel bir ortamdı. 50 yıl aynı yoğun işte çalış…</div>
+        <div class="text"><b>#4824 prompt:</b> Kütüphanede gizli bir oda keşfeden bir kişi hakkında kısa bir hikaye yazın. Hikaye, sonunda bir olay örgüsü ve net bir çözüm içermelidir.
+<b>cevap:</b> Bir zamanlar Alice adında uzun yıllardır kütüphanede çalışan bir kütüphaneci varmış. Kütüphanedeki gizemli gizli oda her zaman büyülenmişti ama orayı keşfetmeye asla cesaret edememişti. Bir gün içeriy…</div>
+        <div class="text"><b>#7517 prompt:</b> Evinde gizli bir oda keşfeden bir kişi hakkında kısa bir hikaye yazın. Hikaye, sonunda bir olay örgüsü ve net bir çözüm içermelidir.
+<b>cevap:</b> Alice, küçük bir banliyö kasabasında yaşayan bir ev hanımıydı. Bir gün evinin etrafına bakınırken garajın arkasına yakın küçük bir kapı fark etti. Merakla kapıyı açtı ve gizli bir odaya adım attı. Oda…</div>
+        <div class="text"><b>#8868 prompt:</b> Evinde gizli bir oda keşfeden bir kişi hakkında kısa bir hikaye yazın. Hikaye, sonunda bir olay örgüsü ve net bir çözüm içermelidir.
+<b>cevap:</b> Evinde gizli bir oda keşfeden bir kişi hakkında kısa bir hikaye yazın. Hikaye, sonunda bir olay örgüsü ve net bir çözüm içermelidir.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#153, 9743</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 153, 9743 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#153 prompt:</b> EV nedir?
+<b>cevap:</b> EV, Elektrikli Araç anlamına gelir. Elektrikli bir araç bir batarya ile çalıştırılırken, geleneksel araç veya araba gazla çalışır. EV, içten yanmalı bir motorun aksine bir tür elektrik motoru kullanır…</div>
+        <div class="text"><b>#9743 prompt:</b> Ev nedir?
+<b>cevap:</b> Bir ev tipik olarak konut yaşamı için fiziksel bir yapıdır. Girilmesi gereken kapıları vardır ve genellikle farklı amaçlar için farklı şekilde tasarlanmıştır. Ayrıca bir garaj ve birden fazla katlı ol…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#156, 13030</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 156, 13030 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#156 prompt:</b> Kriket oyunu nedir?
+Kriket, ortasında 22 yarda (20 metrelik) bir saha olan ve her iki ucunda birer küçük kapı bulunan, her biri üç kütük üzerinde dengelenmiş iki balyadan oluşan bir sahada on bir oyun…
+<b>cevap:</b> Kriket, her takımda 11 oyuncuyla sopa ve top kullanılarak oynanan bir oyundur. Kriket sahasının ortasındaki yüzey, 22 yarda uzunluğundaki Saha olarak adlandırılır. Vuruş, sahada 2 oyuncu, bir vurucu v…</div>
+        <div class="text"><b>#13030 prompt:</b> Kriket oyunu nedir?
+Kriket, ortasında 22 yarda (20 metrelik) bir saha olan ve her iki ucunda birer küçük kapı bulunan, her biri üç kütük üzerinde dengelenmiş iki balyadan oluşan bir sahada on bir oyun…
+<b>cevap:</b> Kriket, iki takım arasında oynanan bir sopa ve top oyunudur. Bovling tarafından bir bowling oyuncusu, iki kalenin arasından bir top atar. İki topa vuran oyuncu kalede ve bunlardan biri topa bakıyor. T…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#202, 1247, 2232, 3862, 5274, 9561, 11324</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 202, 1247, 2232, 3862, 5274, 9561, 11324 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#202 prompt:</b> hayatın anlamı nedir?
+<b>cevap:</b> Her ne kadar filozofları her zaman meşgul eden derin bir soru olsa da, Douglas Adams &#34;Otostopçunun Evren Rehberi&#34; adlı kitabında mizahi bir şekilde cevabın &#34;42&#34; olduğunu belirtir.</div>
+        <div class="text"><b>#1247 prompt:</b> hayatın anlamı nedir?
+<b>cevap:</b> Bazıları bunun aşk ve aile olduğunu söylüyor, diğerleri ise 42 olduğunu söylüyor. Bence bunu muhtemelen kendin çözmelisin.</div>
+        <div class="text"><b>#2232 prompt:</b> hayatın anlamı nedir?
+<b>cevap:</b> Hayatın anlamı üzerinde çalışılmış, üzerinde düşünülmüş, hakkında yazılmış, uğruna savaşılmış, kanıtlanmış, çürütülmüş, reddedilmiş ve hatta metaverse&#39;de ifade edilmiş bir konudur. Bazı insanlar tüm y…</div>
+        <div class="text"><b>#3862 prompt:</b> hayatın anlamı nedir?
+<b>cevap:</b> Yapmıyorum, git biraz kitap oku</div>
+        <div class="text"><b>#5274 prompt:</b> hayatın anlamı nedir?
+<b>cevap:</b> Yaşamın anlamı, farklı insan kültürleri tarafından farklı şekilde anlaşılır. Bu soru etikle ilgili bir soru olarak çerçevelenebilir ve bireysel inanç ve değerlere bağlıdır. Bazıları hayatın hedeflere …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#274, 10586</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 274, 10586 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#274 prompt:</b> Tüm zamanların en iyi NBA oyuncusu kimdir?
+<b>cevap:</b> Bu tartışılabilir ama çoğu zaman Michael Jordan&#39;ın tüm zamanların en iyi NBA oyuncusu olduğu kabul edilir.</div>
+        <div class="text"><b>#10586 prompt:</b> Tüm zamanların en iyi NBA oyuncusu kimdir?
+<b>cevap:</b> Tüm zamanların en iyi NBA oyuncusunun kim olduğuna ilişkin tartışma, genellikle basketbol oyuncularını sıralamak için hangi kriterlerin kullanılması gerektiğinin tanımlanması etrafında döner. Kazanıla…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#327, 3370</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 327, 3370 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#327 prompt:</b> 1991 Sezonu sonunda hangi takım ligden düştü?
+Waterside Karori, 1990 sezonunun sonunda küme düştü ve yerini kuzey, orta ve güney liglerinden takımlar (sırasıyla Mount Albert-Ponsonby, Nelson United ve…
+<b>cevap:</b> Gisborne Şehri</div>
+        <div class="text"><b>#3370 prompt:</b> 1991 Sezonu sonunda hangi takım ligden düştü?
+Waterside Karori, 1990 sezonunun sonunda küme düştü ve yerini kuzey, orta ve güney liglerinden takımlar (sırasıyla Mount Albert-Ponsonby, Nelson United ve…
+<b>cevap:</b> Gisborne City, 1991 sezonunun sonunda küme düştü.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#333, 5472</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 333, 5472 (en düşük cevap benzerliği 0.06)</span></div>
+        <div class="text"><b>#333 prompt:</b> Size Marty Essen&#39;in &#34;Soğuk Yaratıklar, Sıcak Gezegen: Yedi Kıtayı Keşfetmek&#34; kitabından bir pasaj vereceğim ve şu soruyu yanıtlamanızı isteyeceğim: Batı Hermann&#39;ın kaplumbağaları nerede bulunur?
+
+Gece…
+<b>cevap:</b> Western Hermann&#39;ın kaplumbağaları Fransa&#39;da, Gonfaron yakınlarındaki bir kaplumbağa rehabilitasyon köyü olan Le Village de Tortues&#39;da bulundu.</div>
+        <div class="text"><b>#5472 prompt:</b> Size Marty Essen&#39;in &#34;Soğuk Yaratıklar, Sıcak Gezegen: Yedi Kıtayı Keşfetmek&#34; kitabından bir pasaj vereceğim ve şu soruyu yanıtlamanızı isteyeceğim: Batı Hermann&#39;ın kaplumbağaları nerede bulunur?
+
+Gece…
+<b>cevap:</b> Western Hermann&#39;ın kaplumbağaları, Fransa&#39;da bir bölge olan Massif des Maures&#39;te bulunur. Ayrıca Gonfaron yakınlarındaki bir kaplumbağa rehabilitasyon merkezi olan Le Village de Tortues&#39;da da bulunuyo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#346, 13018</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 346, 13018 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#346 prompt:</b> İngiltere Premier Ligi nedir?
+<b>cevap:</b> İngiltere Premier Ligi, İngiliz futbolunun en iyi uçuşudur.</div>
+        <div class="text"><b>#13018 prompt:</b> İngiltere Premier Ligi nedir?
+<b>cevap:</b> EPL olarak da bilinen İngiltere Premier Ligi, 20 takımdan oluşan İngiltere&#39;nin en iyi profesyonel futbol ligidir. Her 38 maçlık sezonun sonunda, son üç takım küme düşer. Sıralamalar, galibiyetin 3 pua…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#361, 2034</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 361, 2034 (en düşük cevap benzerliği 0.02)</span></div>
+        <div class="text"><b>#361 prompt:</b> Aşağıdaki matematik problemini çözelim. Her tavşanın 4 ayağı vardır ve her ördeğin 2 ayağı vardır. Toplam 25 baş ve 88 ayak olduğuna göre kaç tavşan ve kaç ördek vardır?
+<b>cevap:</b> Bunu çözmek için denklemleri kullanalım!
+Ördek sayısı X tavşan sayısı Y olsun.
+X + Y = 25 ve 2X + 4Y = 88 var.
+İlk denklemi basitleştirerek Y = 25 - X elde ederiz.
+Bunu ikinci denklemde yerine koy, 2X…</div>
+        <div class="text"><b>#2034 prompt:</b> Aşağıdaki matematik problemini çözelim. Her tavşanın 4 ayağı vardır ve her ördeğin 2 ayağı vardır. Toplam 25 baş ve 88 ayak olduğuna göre kaç tavşan ve kaç ördek vardır?
+<b>cevap:</b> Bu sorunu çözmek için denklemleri kullanabiliriz. Ördek sayısı X, tavşan sayısı Y olsun.
+X+Y = 25 (1)
+2X + 4Y = 88 (2).
+Birinci denklemden, X = 25-Y olduğunu biliyoruz ve bunu ikinci denklemde (2) yer…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#520, 3637</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 520, 3637 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#520 prompt:</b> Snowboard yapmayı nasıl öğrenebilirim?
+<b>cevap:</b> En sevdiğiniz snowboard mağazasında bir snowboard, snowboard botu, bağlama, snowboard pantolonu ve ceket satın almak veya kiralamak ilk adımdır. Ardından, seçtiğiniz kayak merkezindeki kar koşullarını…</div>
+        <div class="text"><b>#3637 prompt:</b> Snowboard yapmayı nasıl öğrenebilirim?
+<b>cevap:</b> Snowboard yapmayı öğrenmenin birçok farklı yolu olsa da, en yaygın olanlarından bazıları şunlardır:
+
+1. Profesyonel bir ders alın. Bunlar genellikle yarım gün veya tam gün olarak ve özel ders olarak v…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#562, 5736</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 562, 5736 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#562 prompt:</b> Bana hiç izlemediğim en iyi filmlerin bir listesini ver.
+<b>cevap:</b> Yüzüklerin Efendisini izlemenizi kesinlikle tavsiye ederim. Arkadaşlık ve sonunda nasıl iyinin her zaman galip geldiği hakkında harika bir fantastik film. Filmin ölçeği ve ihtişamı, ayrıca oyuncu kadr…</div>
+        <div class="text"><b>#5736 prompt:</b> Bana hiç izlemediğim en iyi filmlerin bir listesini ver.
+<b>cevap:</b> Şimdiye kadar izlediğim en iyi 10 film, belirli bir sıra olmadan. Baba, Ölü Ozanlar Derneği, Arka Pencere, Yaralı Yüz, Başlangıç, Top Gun, Jaws, Skyfall, Esaretin Bedeli, Birkaç İyi Adam</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#601, 8936, 12829</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 601, 8936, 12829 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#601 prompt:</b> İnsanlar neden seyahat etmeyi sever?
+<b>cevap:</b> İnsanların seyahat etmeyi sevmesinin birçok nedeni vardır ve seyahat etme motivasyonu her zaman her insan için benzersizdir. En yaygın nedenler, dünyaca ünlü simge yapıları, yeni kültürleri, farklı ot…</div>
+        <div class="text"><b>#8936 prompt:</b> İnsanlar neden seyahat etmeyi sever?
+<b>cevap:</b> Tüm insanlar seyahat etmeyi sevmez ama çoğu sever. Yeni yerlere seyahat etmek, insanların dünyanın daha önce hiç görmedikleri bölgelerini görmelerine, yeni yemekler denemelerine ve kendileri için yeni…</div>
+        <div class="text"><b>#12829 prompt:</b> İnsanlar neden seyahat etmeyi sever?
+<b>cevap:</b> Seyahat etmek, birçok nedenden dolayı insan davranışında her zaman doğuştan olmuştur. Basit merakları keşfetme, deneyimleme ve yanıtlama arzusu, birçok insanı yakın ve uzak yerlere seyahat etmeye itiy…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#613, 9194</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 613, 9194 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#613 prompt:</b> Python nedir?
+<b>cevap:</b> Python, üst düzey, genel amaçlı bir programlama dilidir. Tasarım felsefesi, off-side kuralı aracılığıyla önemli girinti kullanımıyla kodun okunabilirliğini vurgular.
+
+Python dinamik olarak yazılır ve …</div>
+        <div class="text"><b>#9194 prompt:</b> Python nedir?
+<b>cevap:</b> Python, kodun okunabilirliğine vurgu yapan ve güçlü bir şekilde yazılan bir programlama dilidir. Uygun kodlama sözdizimi ve semantiğini kullanarak &#39;python kodu&#39; yazarak bu programlama diliyle etkileşi…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#692, 1938</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 692, 1938 (en düşük cevap benzerliği 0.02)</span></div>
+        <div class="text"><b>#692 prompt:</b> Ayılar nerede yaşar?
+<b>cevap:</b> Ayılar, Antarktika dışında dünyadaki her kıtaya özgüdür. Kutup ayıları Kuzey Kutbu&#39;nda, kara ayılar Kuzey Amerika ve Asya&#39;da, boz ayılar Kuzey Amerika, Asya ve Avrupa&#39;da ve Panda ayıları Asya&#39;da yaşar…</div>
+        <div class="text"><b>#1938 prompt:</b> Ayılar nerede yaşar?
+<b>cevap:</b> Dünyanın farklı yerlerinde farklı ayı türleri bulunabilir. Örneğin, kara ayılar Kuzey Amerika ve Asya&#39;da bulunurken kutup ayıları Kuzey Kutbu&#39;nda bulunabilir. Kahverengi ayılar olarak da bilinen boz a…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#725, 12270</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 725, 12270 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#725 prompt:</b> bilgisayar nedir?
+<b>cevap:</b> Bilgisayar, aritmetik veya mantıksal işlem dizilerini (hesaplama) otomatik olarak gerçekleştirmek üzere programlanabilen bir makinedir.</div>
+        <div class="text"><b>#12270 prompt:</b> Bilgisayar nedir?
+<b>cevap:</b> Bilgisayar, kullanıcı tarafından girdilerden çıktı üreten elektronik bir cihazdır. Bir bilgisayar, kullanıcı girişinin yanı sıra çıktıyı da gösteren görsel bir ekrana sahip olabilir. Modern bilgisayar…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#743, 2370</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 743, 2370 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#743 prompt:</b> Kim Kardashian ve Ye neden boşandı?
+<b>cevap:</b> Kim Kardashian ve Ye, birçok nedenden dolayı evlilik stresi yaşadı. Sosyal medya kuruluşları tarafından ayrılmalarının ve daha sonra boşanmalarının yaygın olarak belirtilen ilk nedeni, Ye&#39;nin sosyal m…</div>
+        <div class="text"><b>#2370 prompt:</b> Kim Kardashian ve Ye neden boşandı?
+<b>cevap:</b> Kim ve Ye iki ayrı hayat yaşıyorlardı. Ye, Wyoming&#39;de satın aldığı dönümlerce araziyi geliştirirken Kim, Hidden Hills, CA&#39;da dört çocuğuna bakıyordu. Kim şovunu çekerken ve avukat olmak için okurken Y…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#825, 1188</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 825, 1188 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#825 prompt:</b> İnsanlar golfü neden sever?
+<b>cevap:</b> İnsanlar, oyunun bir kişiyi alçakgönüllü tutma yeteneği nedeniyle golfü sever. Golf doğası gereği bireysel bir spordur, bu nedenle insan temelde kendisine karşı oynar. Bu doğa, insanlara gerçekten kaz…</div>
+        <div class="text"><b>#1188 prompt:</b> İnsanlar golfü neden sever?
+<b>cevap:</b> Golf insanın hayatı boyunca oynayabileceği eğlenceli ve sosyal bir spordur. İnsanlar bundan hoşlanıyor çünkü onlara dışarıda olma ve temiz havanın tadını çıkarma şansı veriyor. Bazı golf sahaları, bul…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#870, 3769</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 870, 3769 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#870 prompt:</b> Bounty İsyanı&#39;ndan sonra Kaptan Bligh&#39;e ne oldu?
+<b>cevap:</b> Kaptan Bligh ve diğer on sekiz adam, isyancılar tarafından okyanusun ortasında sürüklendi. Yalnızca hafıza ve astronomik gözlem yoluyla yön bulan Bligh, küçük tekneyi Hollanda&#39;nın Timor kolonisine kad…</div>
+        <div class="text"><b>#3769 prompt:</b> Bounty İsyanı&#39;ndan sonra Kaptan Bligh&#39;e ne oldu?
+<b>cevap:</b> İsyancılar, Teğmen Bligh ve diğer on sekiz mürettebatı küçük, açık bir tekneye bindirdi ve onları Güney Pasifik okyanusunun ortasına bıraktı. Bligh ve adamlarının az miktarda yiyecek ve suyu vardı. Bl…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#886, 3675, 4125, 4498</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 886, 3675, 4125, 4498 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#886 prompt:</b> İnsanlar neden köpekleri sever?
+<b>cevap:</b> Köpekler çok popüler evcil hayvanlardır. İnsanlar farklı nedenlerle köpekleri sever, ancak köpeklerin çok sadık olduğu bilinir. Ayrıca sahibine koruma sağlamaya yardımcı olabilirler. Göz bozukluğu ola…</div>
+        <div class="text"><b>#3675 prompt:</b> İnsanlar neden köpekleri sever?
+<b>cevap:</b> İnsanlar köpekleri sever çünkü köpekler insanları sever ve onlarla birlikte olmak ister. İnsanlar ve köpekler, -bazen- diğer insanlar da dahil olmak üzere, diğer türlerin eşi benzeri olmayan yakın bir…</div>
+        <div class="text"><b>#4125 prompt:</b> İnsanlar neden köpekleri sever?
+<b>cevap:</b> İnsanlar köpekleri sever çünkü bizi iyi hissettirirler. Bir insan bir köpeği evcilleştirdiğinde, her iki türde de oksitosin seviyeleri yükselir ve bu da her ikisinin de duygusal olarak daha yakın hiss…</div>
+        <div class="text"><b>#4498 prompt:</b> İnsanlar neden köpekleri sever?
+<b>cevap:</b> İnsanlar köpekleri sever çünkü en az 18.000 yılda birlikte evrimleşmişlerdir. Bu süre zarfında köpekler, yüz ipuçları ve ses dili ve perdesi dahil olmak üzere karmaşık insan ifadelerini tanımlamayı ve…</div>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="0.0" width="30.0" height="138.0"><title>4413</title></rect>
+      <rect class="s0" x="33.0" y="31.5" width="30.0" height="106.5"><title>3405</title></rect>
+      <rect class="s0" x="65.0" y="75.7" width="30.0" height="62.3"><title>1991</title></rect>
+      <rect class="s0" x="97.0" y="96.0" width="30.0" height="42.0"><title>1343</title></rect>
+      <rect class="s0" x="129.0" y="111.3" width="30.0" height="26.7"><title>855</title></rect>
+      <rect class="s0" x="161.0" y="119.4" width="30.0" height="18.6"><title>594</title></rect>
+      <rect class="s0" x="193.0" y="125.4" width="30.0" height="12.6"><title>403</title></rect>
+      <rect class="s0" x="225.0" y="129.6" width="30.0" height="8.4"><title>269</title></rect>
+      <rect class="s0" x="257.0" y="131.8" width="30.0" height="6.2"><title>197</title></rect>
+      <rect class="s0" x="289.0" y="133.2" width="30.0" height="4.8"><title>154</title></rect>
+      <rect class="s0" x="321.0" y="134.0" width="30.0" height="4.0"><title>127</title></rect>
+      <rect class="s0" x="353.0" y="135.0" width="30.0" height="3.0"><title>95</title></rect>
+      <rect class="s0" x="385.0" y="135.9" width="30.0" height="2.1"><title>67</title></rect>
+      <rect class="s0" x="417.0" y="136.1" width="30.0" height="1.9"><title>61</title></rect>
+      <rect class="s0" x="449.0" y="137.0" width="30.0" height="1.0"><title>33</title></rect>
+      <rect class="s0" x="481.0" y="137.0" width="30.0" height="1.0"><title>31</title></rect>
+      <rect class="s0" x="513.0" y="137.3" width="30.0" height="0.7"><title>23</title></rect>
+      <rect class="s0" x="545.0" y="137.2" width="30.0" height="0.8"><title>27</title></rect>
+      <rect class="s0" x="577.0" y="137.6" width="30.0" height="0.4"><title>13</title></rect>
+      <rect class="s0" x="609.0" y="132.9" width="30.0" height="5.1"><title>162</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">356</text>
+      <text x="272.0" y="154" text-anchor="middle">712</text>
+      <text x="400.0" y="154" text-anchor="middle">1068</text>
+      <text x="528.0" y="154" text-anchor="middle">1424</text>
+      <text x="624.0" y="154" text-anchor="middle">1691+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="0.0" width="15.0" height="138.0"><title>%30.9</title></rect>
+      <rect class="s0" x="33.0" y="31.5" width="15.0" height="106.5"><title>%23.9</title></rect>
+      <rect class="s0" x="65.0" y="75.7" width="15.0" height="62.3"><title>%14.0</title></rect>
+      <rect class="s0" x="97.0" y="96.0" width="15.0" height="42.0"><title>%9.4</title></rect>
+      <rect class="s0" x="129.0" y="111.3" width="15.0" height="26.7"><title>%6.0</title></rect>
+      <rect class="s0" x="161.0" y="119.4" width="15.0" height="18.6"><title>%4.2</title></rect>
+      <rect class="s0" x="193.0" y="125.4" width="15.0" height="12.6"><title>%2.8</title></rect>
+      <rect class="s0" x="225.0" y="129.6" width="15.0" height="8.4"><title>%1.9</title></rect>
+      <rect class="s0" x="257.0" y="131.8" width="15.0" height="6.2"><title>%1.4</title></rect>
+      <rect class="s0" x="289.0" y="133.2" width="15.0" height="4.8"><title>%1.1</title></rect>
+      <rect class="s0" x="321.0" y="134.0" width="15.0" height="4.0"><title>%0.9</title></rect>
+      <rect class="s0" x="353.0" y="135.0" width="15.0" height="3.0"><title>%0.7</title></rect>
+      <rect class="s0" x="385.0" y="135.9" width="15.0" height="2.1"><title>%0.5</title></rect>
+      <rect class="s0" x="417.0" y="136.1" width="15.0" height="1.9"><title>%0.4</title></rect>
+      <rect class="s0" x="449.0" y="137.0" width="15.0" height="1.0"><title>%0.2</title></rect>
+      <rect class="s0" x="481.0" y="137.0" width="15.0" height="1.0"><title>%0.2</title></rect>
+      <rect class="s0" x="513.0" y="137.3" width="15.0" height="0.7"><title>%0.2</title></rect>
+      <rect class="s0" x="545.0" y="137.2" width="15.0" height="0.8"><title>%0.2</title></rect>
+      <rect class="s0" x="577.0" y="137.6" width="15.0" height="0.4"><title>%0.1</title></rect>
+      <rect class="s0" x="609.0" y="132.9" width="15.0" height="5.1"><title>%1.1</title></rect>
+      <rect class="s1" x="16.0" y="9.1" width="15.0" height="128.9"><title>%28.9</title></rect>
+      <rect class="s1" x="48.0" y="18.0" width="15.0" height="120.0"><title>%26.9</title></rect>
+      <rect class="s1" x="80.0" y="79.8" width="15.0" height="58.2"><title>%13.0</title></rect>
+      <rect class="s1" x="112.0" y="91.1" width="15.0" height="46.9"><title>%10.5</title></rect>
+      <rect class="s1" x="144.0" y="110.7" width="15.0" height="27.3"><title>%6.1</title></rect>
+      <rect class="s1" x="176.0" y="117.8" width="15.0" height="20.2"><title>%4.5</title></rect>
+      <rect class="s1" x="208.0" y="126.7" width="15.0" height="11.3"><title>%2.5</title></rect>
+      <rect class="s1" x="240.0" y="131.5" width="15.0" height="6.5"><title>%1.5</title></rect>
+      <rect class="s1" x="272.0" y="132.7" width="15.0" height="5.3"><title>%1.2</title></rect>
+      <rect class="s1" x="304.0" y="135.6" width="15.0" height="2.4"><title>%0.5</title></rect>
+      <rect class="s1" x="336.0" y="135.6" width="15.0" height="2.4"><title>%0.5</title></rect>
+      <rect class="s1" x="368.0" y="133.8" width="15.0" height="4.2"><title>%0.9</title></rect>
+      <rect class="s1" x="400.0" y="136.2" width="15.0" height="1.8"><title>%0.4</title></rect>
+      <rect class="s1" x="432.0" y="136.8" width="15.0" height="1.2"><title>%0.3</title></rect>
+      <rect class="s1" x="464.0" y="138.0" width="15.0" height="0.0"><title>%0.0</title></rect>
+      <rect class="s1" x="496.0" y="136.8" width="15.0" height="1.2"><title>%0.3</title></rect>
+      <rect class="s1" x="528.0" y="138.0" width="15.0" height="0.0"><title>%0.0</title></rect>
+      <rect class="s1" x="560.0" y="137.4" width="15.0" height="0.6"><title>%0.1</title></rect>
+      <rect class="s1" x="592.0" y="136.8" width="15.0" height="1.2"><title>%0.3</title></rect>
+      <rect class="s1" x="624.0" y="131.5" width="15.0" height="6.5"><title>%1.5</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">356</text>
+      <text x="272.0" y="154" text-anchor="middle">712</text>
+      <text x="400.0" y="154" text-anchor="middle">1068</text>
+      <text x="528.0" y="154" text-anchor="middle">1424</text>
+      <text x="624.0" y="154" text-anchor="middle">1691+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>14263</td><td>5</td><td>154</td>
+          <td>265.6</td><td>848</td><td>6262</td></tr>
+      <tr><td>eval</td><td>751</td><td>5</td><td>153</td>
+          <td>269.3</td><td>791</td><td>9023</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

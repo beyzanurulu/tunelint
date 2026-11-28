@@ -1,0 +1,374 @@
+{
+ "boş cevap": [
+  {
+   "instruction": "Standardize the following date to the ISO 8601 format.",
+   "input": "July 26th, 2021",
+   "output": "",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nStandardize the following date to the ISO 8601 format.\n\n### Input:\nJuly 26th, 2021\n\n### Response:\n"
+  },
+  {
+   "instruction": "Create an illustration for the following text.",
+   "input": "Gun violence in the United States can result in death, injury, destruction of property, and a wide range of other difficulties.",
+   "output": "",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nCreate an illustration for the following text.\n\n### Input:\nGun violence in the United States can result in death, injury, destruction of property, and a wide range of other difficulties.\n\n### Response:\n"
+  },
+  {
+   "instruction": "Convert 20 inches to centimetres",
+   "input": "",
+   "output": "",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nConvert 20 inches to centimetres\n\n### Response:\n"
+  },
+  {
+   "instruction": "Calculate the sum of all the digits in the given number.",
+   "input": "18047",
+   "output": "",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nCalculate the sum of all the digits in the given number.\n\n### Input:\n18047\n\n### Response:\n"
+  },
+  {
+   "instruction": "Use the given data to create a bar chart",
+   "input": "Region  |  Population\nNorth   |    2000\nCentral |    1500\nSouth   |    1000",
+   "output": "",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nUse the given data to create a bar chart\n\n### Input:\nRegion  |  Population\nNorth   |    2000\nCentral |    1500\nSouth   |    1000\n\n### Response:\n"
+  },
+  {
+   "instruction": "Convert the dates into ISO 8601 format",
+   "input": "November 25, 2020",
+   "output": "",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nConvert the dates into ISO 8601 format\n\n### Input:\nNovember 25, 2020\n\n### Response:\n"
+  },
+  {
+   "instruction": "Estimate the sum of (4^4+2^2+9)",
+   "input": "",
+   "output": "",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nEstimate the sum of (4^4+2^2+9)\n\n### Response:\n"
+  },
+  {
+   "instruction": "Write a simple math equation to calculate 10% of 200.",
+   "input": "",
+   "output": "",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nWrite a simple math equation to calculate 10% of 200.\n\n### Response:\n"
+  },
+  {
+   "instruction": "Given a paragraph, summarize it in three sentences.",
+   "input": "The year 2020 has been an incredibly difficult one for many people around the world. With an unprecedented global pandemic upending daily life, people have had to adapt to a new normal. Businesses, schools, and even the way we interact with family and friends have all changed.",
+   "output": "",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGiven a paragraph, summarize it in three sentences.\n\n### Input:\nThe year 2020 has been an incredibly difficult one for many people around the world. With an unprecedented global pandemic upending daily life, people have had to adapt to a new normal. Businesses, schools, and even the way we interact with family and friends have all changed.\n\n### Response:\n"
+  },
+  {
+   "instruction": "Convert 20 minutes into seconds.",
+   "input": "",
+   "output": "",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nConvert 20 minutes into seconds.\n\n### Response:\n"
+  }
+ ],
+ "cevap yer tutucu (<nooutput>, N/A, None)": [
+  {
+   "instruction": "Design a logo for the given company.",
+   "input": "Example Company",
+   "output": "<No output>",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nDesign a logo for the given company.\n\n### Input:\nExample Company\n\n### Response:\n<No output>"
+  },
+  {
+   "instruction": "Create a new logo for the given firm.",
+   "input": "Ferris Consulting",
+   "output": "<noinput>",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nCreate a new logo for the given firm.\n\n### Input:\nFerris Consulting\n\n### Response:\n<noinput>"
+  },
+  {
+   "instruction": "Design a machine learning model to classify emails as spam or not spam.",
+   "input": "N/A",
+   "output": "N/A",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nDesign a machine learning model to classify emails as spam or not spam.\n\n### Input:\nN/A\n\n### Response:\nN/A"
+  },
+  {
+   "instruction": "Design a solution to evaluate a candidate's performance in a programming interview.",
+   "input": "N/A",
+   "output": "N/A",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nDesign a solution to evaluate a candidate's performance in a programming interview.\n\n### Input:\nN/A\n\n### Response:\nN/A"
+  },
+  {
+   "instruction": "Generate a unique algorithm for sorting a list of numbers.",
+   "input": "N/A",
+   "output": "N/A",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGenerate a unique algorithm for sorting a list of numbers.\n\n### Input:\nN/A\n\n### Response:\nN/A"
+  },
+  {
+   "instruction": "Create a comic/cartoon strip based on the following scenario.",
+   "input": "Two twins are arguing about sharing a toy.",
+   "output": "<noinput>",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nCreate a comic/cartoon strip based on the following scenario.\n\n### Input:\nTwo twins are arguing about sharing a toy.\n\n### Response:\n<noinput>"
+  },
+  {
+   "instruction": "Design a 3D model for this structure.",
+   "input": "A modern house with two floors and a front yard",
+   "output": "<noinput>",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nDesign a 3D model for this structure.\n\n### Input:\nA modern house with two floors and a front yard\n\n### Response:\n<noinput>"
+  },
+  {
+   "instruction": "Design a company logo",
+   "input": "",
+   "output": "<nooutput>",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nDesign a company logo\n\n### Response:\n<nooutput>"
+  },
+  {
+   "instruction": "Design an interface where users can easily navigate and select a coffee size for ordering.",
+   "input": "",
+   "output": "<nooutput>",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nDesign an interface where users can easily navigate and select a coffee size for ordering.\n\n### Response:\n<nooutput>"
+  },
+  {
+   "instruction": "Provide a data visualization for the following data.",
+   "input": "Cars per 100 households in 2020 by city\nBoston: 22\nMiami: 17\nAustin: 19",
+   "output": "<noinput>",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nProvide a data visualization for the following data.\n\n### Input:\nCars per 100 households in 2020 by city\nBoston: 22\nMiami: 17\nAustin: 19\n\n### Response:\n<noinput>"
+  }
+ ],
+ "girdi yer tutucu (<noinput>, N/A, None)": [
+  {
+   "instruction": "Find the square root of 156.",
+   "input": "<no input>",
+   "output": "The square root of 156 is 12.48664.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nFind the square root of 156.\n\n### Input:\n<no input>\n\n### Response:\nThe square root of 156 is 12.48664."
+  },
+  {
+   "instruction": "Create a list of 5 innovative ideas for an application with the theme of ‘Environment’.",
+   "input": "<no input>",
+   "output": "1. Develop an app that tracks air quality levels and issues warnings when they are deteriorating.\n2. Create a Virtual Reality application that highlights the effects of climate change on the environment.\n3. Develop an application that uses AI and Machine Learning to detect and repair environmental issues.\n4. Create a messaging app that allows users to share tips and discuss ways to become more environmentally friendly.\n5. Develop an app for tracking plastic waste and making it easier to recycle.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nCreate a list of 5 innovative ideas for an application with the theme of ‘Environment’.\n\n### Input:\n<no input>\n\n### Response:\n1. Develop an app that tracks air quality levels and issues warnings when they are deteriorating.\n2. Create a Virtual Reality application that highlights the effects of climate change on the environment.\n3. Develop an application that uses AI and Machine Learning to detect and repair environmental issues.\n4. Create a messaging app that allows users to share tips and discuss ways to become more environmentally friendly.\n5. Develop an app for tracking plastic waste and making it easier to recycle."
+  },
+  {
+   "instruction": "Cite a poem written by William Wordsworth.",
+   "input": "No input.",
+   "output": "\"Daffodils\" by William Wordsworth.\n\nI wander'd lonely as a cloud\nThat floats on high o'er vales and hills,\nWhen all at once I saw a crowd,\nA host, of golden daffodils;\nBeside the lake, beneath the trees,\nFluttering and dancing in the breeze.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nCite a poem written by William Wordsworth.\n\n### Input:\nNo input.\n\n### Response:\n\"Daffodils\" by William Wordsworth.\n\nI wander'd lonely as a cloud\nThat floats on high o'er vales and hills,\nWhen all at once I saw a crowd,\nA host, of golden daffodils;\nBeside the lake, beneath the trees,\nFluttering and dancing in the breeze."
+  },
+  {
+   "instruction": "What is the weather forecast for tomorrow?",
+   "input": "No input.",
+   "output": "Tomorrow's forecast is for mostly sunny skies with a high of 73 degrees Fahrenheit and a low of 43 degrees Fahrenheit. There is a chance of light thunderstorms in the late afternoon after 3 pm. The wind is expected to be 10 to 15 miles per hour from the west. Humidity should be around 55%.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nWhat is the weather forecast for tomorrow?\n\n### Input:\nNo input.\n\n### Response:\nTomorrow's forecast is for mostly sunny skies with a high of 73 degrees Fahrenheit and a low of 43 degrees Fahrenheit. There is a chance of light thunderstorms in the late afternoon after 3 pm. The wind is expected to be 10 to 15 miles per hour from the west. Humidity should be around 55%."
+  },
+  {
+   "instruction": "List six materials used to construct an umbrella.",
+   "input": "No input.",
+   "output": "The materials used to construct an umbrella are fabric, metal, plastic, foam, wood, and rubber.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nList six materials used to construct an umbrella.\n\n### Input:\nNo input.\n\n### Response:\nThe materials used to construct an umbrella are fabric, metal, plastic, foam, wood, and rubber."
+  },
+  {
+   "instruction": "Give three examples of superstitions.",
+   "input": "No input.",
+   "output": "Three examples of superstitions are: spilling salt brings bad luck, breaking a mirror leads to seven years of bad luck, and crossing paths with a black cat brings misfortune.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive three examples of superstitions.\n\n### Input:\nNo input.\n\n### Response:\nThree examples of superstitions are: spilling salt brings bad luck, breaking a mirror leads to seven years of bad luck, and crossing paths with a black cat brings misfortune."
+  },
+  {
+   "instruction": "Tell me a story about a lovable character.",
+   "input": "No input.",
+   "output": "Once there was a little bear named Bobby who loved nothing more than in having fun. He lived in a small forest with his family and friends, and they would often have all sorts of adventures together. One day, Bobby and his friends went on a quest to find a legendary treasure, only to discover it was a trap set by an evil wizard. Bobby bravely risked his own safety to save his pals and they returned home with the magical treasure, earning them fame and glory. Bobby was so brave and loyal that he was beloved by everyone who knew him.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nTell me a story about a lovable character.\n\n### Input:\nNo input.\n\n### Response:\nOnce there was a little bear named Bobby who loved nothing more than in having fun. He lived in a small forest with his family and friends, and they would often have all sorts of adventures together. One day, Bobby and his friends went on a quest to find a legendary treasure, only to discover it was a trap set by an evil wizard. Bobby bravely risked his own safety to save his pals and they returned home with the magical treasure, earning them fame and glory. Bobby was so brave and loyal that he was beloved by everyone who knew him."
+  },
+  {
+   "instruction": "Write the lyrics for an upbeat song about the joys of summer.",
+   "input": "No input.",
+   "output": "Verse 1:\nLazy days and sunny skies,\nHappiness in the air.\nThe warmth of the summer breeze,\nFeeling happy everywhere.\n\nChorus:\nLet's all seize the summertime,\nGonna have a real good time.\nSummer days, never say goodbye,\nThe joys of summer never die!\n\nVerse 2:\nGood vibes and no stress,\nLiving life to the fullest.\nNot a worry on my mind,\nI'm feeling like nothing can stop me now!\n\nChorus:\nLet's all seize the summertime,\nGonna have a real good time.\nSummer days, never say goodbye,\nThe joys of summer never die!\n\nBridge:\nSpending time with family,\nFriends, the beach, and more.\nLaughing, singing, having fun,\nSummer's something we all look forward to!\n\nChorus:\nLet's all seize the summertime,\nGonna have a real good time.\nSummer days, never say goodbye,\nThe joys of summer never die!",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nWrite the lyrics for an upbeat song about the joys of summer.\n\n### Input:\nNo input.\n\n### Response:\nVerse 1:\nLazy days and sunny skies,\nHappiness in the air.\nThe warmth of the summer breeze,\nFeeling happy everywhere.\n\nChorus:\nLet's all seize the summertime,\nGonna have a real good time.\nSummer days, never say goodbye,\nThe joys of summer never die!\n\nVerse 2:\nGood vibes and no stress,\nLiving life to the fullest.\nNot a worry on my mind,\nI'm feeling like nothing can stop me now!\n\nChorus:\nLet's all seize the summertime,\nGonna have a real good time.\nSummer days, never say goodbye,\nThe joys of summer never die!\n\nBridge:\nSpending time with family,\nFriends, the beach, and more.\nLaughing, singing, having fun,\nSummer's something we all look forward to!\n\nChorus:\nLet's all seize the summertime,\nGonna have a real good time.\nSummer days, never say goodbye,\nThe joys of summer never die!"
+  },
+  {
+   "instruction": "Prices are what and expressed in what?",
+   "input": "No input.",
+   "output": "Prices are expressed in monetary values and typically expressed in the currency of the country in which the purchase is taking place.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nPrices are what and expressed in what?\n\n### Input:\nNo input.\n\n### Response:\nPrices are expressed in monetary values and typically expressed in the currency of the country in which the purchase is taking place."
+  },
+  {
+   "instruction": "Give an example of a mammal that lives in an aquatic environment.",
+   "input": "No input.",
+   "output": "One example of a mammal that lives in an aquatic environment is the Amazon River Dolphin.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGive an example of a mammal that lives in an aquatic environment.\n\n### Input:\nNo input.\n\n### Response:\nOne example of a mammal that lives in an aquatic environment is the Amazon River Dolphin."
+  }
+ ],
+ "görsel veya bağlantı ister (image, photo, url, http)": [
+  {
+   "instruction": "Summarize the following article",
+   "input": "https://www.nytimes.com/2010/07/05/business/global/05phone.html",
+   "output": "This article discusses mobile phones and their unprecedented influence on different aspects of the global economy. After analyzing data from several countries, the article found that mobile phones have enabled economic growth, improved access to financial services, and created a platform for innovation. Mobile phones have also helped reduce poverty and corruption, and have opened the door for new business models.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nSummarize the following article\n\n### Input:\nhttps://www.nytimes.com/2010/07/05/business/global/05phone.html\n\n### Response:\nThis article discusses mobile phones and their unprecedented influence on different aspects of the global economy. After analyzing data from several countries, the article found that mobile phones have enabled economic growth, improved access to financial services, and created a platform for innovation. Mobile phones have also helped reduce poverty and corruption, and have opened the door for new business models."
+  },
+  {
+   "instruction": "Provide a summary for the passage given below.",
+   "input": "Artificial intelligence (AI) is a broad field that seeks to mimic or augment human capabilities through information processing technology and algorithms. AI has been an area of study since the 1950s, but has gained popular attention in recent years due to vast improvements in processing power. While some fear existential threats such as a Terminator-like hypothetical AI takeover, most of the practical applications of AI are in mundane areas such as image recognition, natural language processing, and task automation. AI is used to improve or automate mundane tasks, quickly identify patterns, and predict future events.",
+   "output": "AI is a field of study that aims to replicate or enhance human abilities through technology. Its applications are mostly mundane and revolve around task automation, pattern recognition and prediction of future events. However, there is a fear of possible existential threats due to its increasing capabilities.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nProvide a summary for the passage given below.\n\n### Input:\nArtificial intelligence (AI) is a broad field that seeks to mimic or augment human capabilities through information processing technology and algorithms. AI has been an area of study since the 1950s, but has gained popular attention in recent years due to vast improvements in processing power. While some fear existential threats such as a Terminator-like hypothetical AI takeover, most of the practical applications of AI are in mundane areas such as image recognition, natural language processing, and task automation. AI is used to improve or automate mundane tasks, quickly identify patterns, and predict future events.\n\n### Response:\nAI is a field of study that aims to replicate or enhance human abilities through technology. Its applications are mostly mundane and revolve around task automation, pattern recognition and prediction of future events. However, there is a fear of possible existential threats due to its increasing capabilities."
+  },
+  {
+   "instruction": "Create a tweet summarizing the following news article in 140 characters or less.",
+   "input": "https://www.independent.co.uk/environment/greta-thunberg-climate-change- youth-strike-school-us-crisis-a9271286.html",
+   "output": "Greta Thunberg is inspiring a global youth-led movement to fight climate change, leading students around the world to raise their voices and take action. #ClimateStrike #GretaThunberg",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nCreate a tweet summarizing the following news article in 140 characters or less.\n\n### Input:\nhttps://www.independent.co.uk/environment/greta-thunberg-climate-change- youth-strike-school-us-crisis-a9271286.html\n\n### Response:\nGreta Thunberg is inspiring a global youth-led movement to fight climate change, leading students around the world to raise their voices and take action. #ClimateStrike #GretaThunberg"
+  },
+  {
+   "instruction": "Name the boat depicted in the provided photo.",
+   "input": "Attached photo",
+   "output": "The boat in the photo is a sailboat.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nName the boat depicted in the provided photo.\n\n### Input:\nAttached photo\n\n### Response:\nThe boat in the photo is a sailboat."
+  },
+  {
+   "instruction": "Write down the key points of the given article.",
+   "input": "This article is about the rise of artificial intelligence in the future (https://www.linkedin.com/pulse/rise-artificial-intelligence-yash-goyal/?trackingId=fUBazF33DJTXqrb3U8pl6Q%3D%3D)",
+   "output": "- Artificial Intelligence (AI) is the next big thing in the industry.\n- AI technologies include Machine Learning, Natural Language Processing, and Computer Vision.\n- AI can automate complex tasks and make better decisions.\n- AI can improve customer experience and operational efficiency.\n- It is important for companies to invest in AI technology in order to remain competitive.\n- AI can be used in many different industries, such as healthcare, ecommerce, banking, manufacturing, and more.\n- It is important to develop ethical AI to prevent potential risks and unintended consequences.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nWrite down the key points of the given article.\n\n### Input:\nThis article is about the rise of artificial intelligence in the future (https://www.linkedin.com/pulse/rise-artificial-intelligence-yash-goyal/?trackingId=fUBazF33DJTXqrb3U8pl6Q%3D%3D)\n\n### Response:\n- Artificial Intelligence (AI) is the next big thing in the industry.\n- AI technologies include Machine Learning, Natural Language Processing, and Computer Vision.\n- AI can automate complex tasks and make better decisions.\n- AI can improve customer experience and operational efficiency.\n- It is important for companies to invest in AI technology in order to remain competitive.\n- AI can be used in many different industries, such as healthcare, ecommerce, banking, manufacturing, and more.\n- It is important to develop ethical AI to prevent potential risks and unintended consequences."
+  },
+  {
+   "instruction": "Identify a metaphor used in the given article.",
+   "input": "This is an article about the importance of self-discipline (https://www.psychologytoday.com/us/blog/chaos-and-control/201809/self-discipline).",
+   "output": "The author of the article uses the metaphor of \"floating on a wave\" to describe the positive effects self-discipline can have on an individual. The metaphor implies that a wave can be powerful and unstoppable, but self-discipline can help steer the individual in a constructive direction even when faced with obstacles.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nIdentify a metaphor used in the given article.\n\n### Input:\nThis is an article about the importance of self-discipline (https://www.psychologytoday.com/us/blog/chaos-and-control/201809/self-discipline).\n\n### Response:\nThe author of the article uses the metaphor of \"floating on a wave\" to describe the positive effects self-discipline can have on an individual. The metaphor implies that a wave can be powerful and unstoppable, but self-discipline can help steer the individual in a constructive direction even when faced with obstacles."
+  },
+  {
+   "instruction": "Appraise the following website design.",
+   "input": "https://example.com",
+   "output": "The website design is aesthetically pleasing, with a modern and streamlined look. The font choices are professional and attractive, and the color scheme is eye-catching. There is an intuitive navigation bar that is easy to use, as well as a well-organized layout. Additionally, the images are crisp and the loading times are fast. Overall, the website design is well-done.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nAppraise the following website design.\n\n### Input:\nhttps://example.com\n\n### Response:\nThe website design is aesthetically pleasing, with a modern and streamlined look. The font choices are professional and attractive, and the color scheme is eye-catching. There is an intuitive navigation bar that is easy to use, as well as a well-organized layout. Additionally, the images are crisp and the loading times are fast. Overall, the website design is well-done."
+  },
+  {
+   "instruction": "Generate a funny caption for the following photo.",
+   "input": "",
+   "output": "When your date says they want to stay in but you're already planning your outfit for a night on the town.",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nGenerate a funny caption for the following photo.\n\n### Response:\nWhen your date says they want to stay in but you're already planning your outfit for a night on the town."
+  },
+  {
+   "instruction": "Identify the scientific name for the creature in the photo.",
+   "input": "",
+   "output": "Dendrobates tinctorius (Dyeing Poison Dart frog)",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nIdentify the scientific name for the creature in the photo.\n\n### Response:\nDendrobates tinctorius (Dyeing Poison Dart frog)"
+  },
+  {
+   "instruction": "Summarize an article about the benefits of yoga in the workplace.",
+   "input": "Article: https://werise.simplecast.com/episodes/a0f75bbf-a0f75bbf",
+   "output": "Yoga at work provides many physical and mental health benefits for employees, including improved concentration, less fatigue and stress, reduced anxiety, better posture, greater resilience, and improved communication. It reduces work-related stress and increases productivity. Regular practice can lead to better communication, job satisfaction and relationships in the workplace, as well as improved creativity and problem-solving skills. Yoga can also be used to build teams and create a calmer and more positive environment for employees. Companies that provide workplace yoga classes may benefit from better employee satisfaction and a more positive corporate culture as a result.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nSummarize an article about the benefits of yoga in the workplace.\n\n### Input:\nArticle: https://werise.simplecast.com/episodes/a0f75bbf-a0f75bbf\n\n### Response:\nYoga at work provides many physical and mental health benefits for employees, including improved concentration, less fatigue and stress, reduced anxiety, better posture, greater resilience, and improved communication. It reduces work-related stress and increases productivity. Regular practice can lead to better communication, job satisfaction and relationships in the workplace, as well as improved creativity and problem-solving skills. Yoga can also be used to build teams and create a calmer and more positive environment for employees. Companies that provide workplace yoga classes may benefit from better employee satisfaction and a more positive corporate culture as a result."
+  }
+ ],
+ "cevap çok kısa (3 kelimeden az)": [
+  {
+   "instruction": "Identify the odd one out.",
+   "input": "Twitter, Instagram, Telegram",
+   "output": "Telegram",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nIdentify the odd one out.\n\n### Input:\nTwitter, Instagram, Telegram\n\n### Response:\nTelegram"
+  },
+  {
+   "instruction": "Classify the following incident as a breach of protocol. Output 1 for breach, and 0 for no breach.",
+   "input": "Using a school laptop for personal use",
+   "output": "1",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nClassify the following incident as a breach of protocol. Output 1 for breach, and 0 for no breach.\n\n### Input:\nUsing a school laptop for personal use\n\n### Response:\n1"
+  },
+  {
+   "instruction": "Given the following input, classify the verb as transitive or intransitive.",
+   "input": "improve",
+   "output": "Transitive.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGiven the following input, classify the verb as transitive or intransitive.\n\n### Input:\nimprove\n\n### Response:\nTransitive."
+  },
+  {
+   "instruction": "Classify the following statement as true or false.",
+   "input": "The Supreme Court is the highest court in the US.",
+   "output": "True.",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nClassify the following statement as true or false.\n\n### Input:\nThe Supreme Court is the highest court in the US.\n\n### Response:\nTrue."
+  },
+  {
+   "instruction": "Generate a password of 8 characters.",
+   "input": "",
+   "output": "e9gKyd2D",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nGenerate a password of 8 characters.\n\n### Response:\ne9gKyd2D"
+  },
+  {
+   "instruction": "Conver the temperature from Fahrenheit to Celsius.",
+   "input": "94F",
+   "output": "34.4C",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nConver the temperature from Fahrenheit to Celsius.\n\n### Input:\n94F\n\n### Response:\n34.4C"
+  },
+  {
+   "instruction": "Given an array of integers, return the first repeating element.",
+   "input": "arr = [3, 6, 7, 1, 4, 6, 7]",
+   "output": "6",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nGiven an array of integers, return the first repeating element.\n\n### Input:\narr = [3, 6, 7, 1, 4, 6, 7]\n\n### Response:\n6"
+  },
+  {
+   "instruction": "Find the two non-repeating elements in an array of repeating elements?",
+   "input": "arr = [2, 3, 7, 9, 11, 2, 3, 11]",
+   "output": "7, 9",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nFind the two non-repeating elements in an array of repeating elements?\n\n### Input:\narr = [2, 3, 7, 9, 11, 2, 3, 11]\n\n### Response:\n7, 9"
+  },
+  {
+   "instruction": "Find the maximum profit that can be earned from a given sequence of transactions?",
+   "input": "arr = [100, 180, 260, 310, 40, 535, 695]",
+   "output": "865",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nFind the maximum profit that can be earned from a given sequence of transactions?\n\n### Input:\narr = [100, 180, 260, 310, 40, 535, 695]\n\n### Response:\n865"
+  },
+  {
+   "instruction": "Classify the given input as either a poem, story, or song.",
+   "input": "Once upon a midnight dreary, while I pondered, weak and weary.",
+   "output": "Poem",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nClassify the given input as either a poem, story, or song.\n\n### Input:\nOnce upon a midnight dreary, while I pondered, weak and weary.\n\n### Response:\nPoem"
+  }
+ ],
+ "cevap yarıda kesilmiş gibi (uzun ve noktalamasız bitiyor)": [
+  {
+   "instruction": "Create a Twitter post to promote your new product.",
+   "input": "Alisha's All Natural Jam",
+   "output": "Introducing Alisha's All Natural Jam, handmade with love using only the finest ingredients! Get ready for a delicious treat that will give your tastebuds a flavor explosion! Try our five amazing flavors: Strawberry, Blueberry, Peach, Raspberry, and Blackberry. Buy now and snack with the world! #snacktime #allnatural #jam #tastebuds #freshfruit #homemade #delicious #salttw",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nCreate a Twitter post to promote your new product.\n\n### Input:\nAlisha's All Natural Jam\n\n### Response:\nIntroducing Alisha's All Natural Jam, handmade with love using only the finest ingredients! Get ready for a delicious treat that will give your tastebuds a flavor explosion! Try our five amazing flavors: Strawberry, Blueberry, Peach, Raspberry, and Blackberry. Buy now and snack with the world! #snacktime #allnatural #jam #tastebuds #freshfruit #homemade #delicious #salttw"
+  },
+  {
+   "instruction": "Generate a list of country names in the western hemisphere.",
+   "input": "",
+   "output": "- Canada\n- United States \n- Mexico \n- Brazil\n- Argentina \n- Chile \n- Colombia \n- Venezuela \n- Cuba\n- Jamaica \n- Ecuador\n- Peru \n- Uruguay\n- Paraguay \n- Costa Rica \n- Panama \n- Honduras \n- Nicaragua\n- Guatemala",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nGenerate a list of country names in the western hemisphere.\n\n### Response:\n- Canada\n- United States \n- Mexico \n- Brazil\n- Argentina \n- Chile \n- Colombia \n- Venezuela \n- Cuba\n- Jamaica \n- Ecuador\n- Peru \n- Uruguay\n- Paraguay \n- Costa Rica \n- Panama \n- Honduras \n- Nicaragua\n- Guatemala"
+  },
+  {
+   "instruction": "Calculate the square root of a given number.",
+   "input": "",
+   "output": "def sqrt(n):\n    low = 0\n    high = n\n    \n    while low <= high:\n        mid = (low + high) // 2\n        if mid * mid == n:\n            return mid\n        elif mid * mid < n:\n            low = mid + 1\n        else:\n            high = mid - 1\n            \n    return low - 1",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nCalculate the square root of a given number.\n\n### Response:\ndef sqrt(n):\n    low = 0\n    high = n\n    \n    while low <= high:\n        mid = (low + high) // 2\n        if mid * mid == n:\n            return mid\n        elif mid * mid < n:\n            low = mid + 1\n        else:\n            high = mid - 1\n            \n    return low - 1"
+  },
+  {
+   "instruction": "Design an algorithm to find the maximum profit of a stock buy and sell?",
+   "input": "",
+   "output": "def maxProfit(prices):\n    min_price = float('inf')\n    max_profit = 0\n\n    for price in prices:\n        min_price = min(min_price, price) \n        profit = price - min_price\n        max_profit = max(max_profit, profit)\n\n    return max_profit",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nDesign an algorithm to find the maximum profit of a stock buy and sell?\n\n### Response:\ndef maxProfit(prices):\n    min_price = float('inf')\n    max_profit = 0\n\n    for price in prices:\n        min_price = min(min_price, price) \n        profit = price - min_price\n        max_profit = max(max_profit, profit)\n\n    return max_profit"
+  },
+  {
+   "instruction": "Design a post for a social media account to promote the following product",
+   "input": "Fresh fruit smoothie",
+   "output": "Introducing our new and extra refreshing fruit smoothie! Made from only the freshest fruits, this smoothie is a delicious way to stay energized and get your daily dose of nutrients. Get yours today! #smoothie #fruitsmoothie #refreshing",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nDesign a post for a social media account to promote the following product\n\n### Input:\nFresh fruit smoothie\n\n### Response:\nIntroducing our new and extra refreshing fruit smoothie! Made from only the freshest fruits, this smoothie is a delicious way to stay energized and get your daily dose of nutrients. Get yours today! #smoothie #fruitsmoothie #refreshing"
+  },
+  {
+   "instruction": "Provide the lyrics for the song titled “Yesterday”",
+   "input": "",
+   "output": "Yesterday, all my troubles seemed so far away \nNow it looks as though they're here to stay \nOh, I believe in yesterday \nSuddenly, I'm not half the man I used to be \nThere's a shadow hanging over me \nOh, yesterday came suddenly",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nProvide the lyrics for the song titled “Yesterday”\n\n### Response:\nYesterday, all my troubles seemed so far away \nNow it looks as though they're here to stay \nOh, I believe in yesterday \nSuddenly, I'm not half the man I used to be \nThere's a shadow hanging over me \nOh, yesterday came suddenly"
+  },
+  {
+   "instruction": "Suggest topics for an informal discussion about the given country.",
+   "input": "China",
+   "output": "- The culture and customs of China \n- Recent developments in the Chinese economy \n- The Chinese education system \n- The political landscape in China \n- The comparison between traditional and modern Chinese cuisine \n- China's stance on international relations \n- China's healthcare system \n- Impacts of China's population on its economy",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nSuggest topics for an informal discussion about the given country.\n\n### Input:\nChina\n\n### Response:\n- The culture and customs of China \n- Recent developments in the Chinese economy \n- The Chinese education system \n- The political landscape in China \n- The comparison between traditional and modern Chinese cuisine \n- China's stance on international relations \n- China's healthcare system \n- Impacts of China's population on its economy"
+  },
+  {
+   "instruction": "Create a pop quiz about clouds.",
+   "input": "",
+   "output": "1. What type of cloud is named after a mountain range?\nA. Cirrus\nB. Stratus\nC. Cumulus\nD. Nimbostratus\n\n2. What type of cloud is associated with a rain shower?\nA. Cumulus\nB. Stratus\nC. Cirrus\nD. Altostratus\n\n3. Which type of cloud is often described as looking like a pile of cotton balls?\nA. Stratus\nB. Altostratus\nC. Cumulus\nD. Nimbostratus\n\n4. Which type of cloud has the tallest vertical growth?\nA. Stratus\nB. Cumulus\nC. Altostratus\nD. Nimbostratus\n\n5. What are the two main ingredients clouds are made of?\nA. Dust and water\nB. Wind and water\nC. Air and water\nD. Ice and water",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nCreate a pop quiz about clouds.\n\n### Response:\n1. What type of cloud is named after a mountain range?\nA. Cirrus\nB. Stratus\nC. Cumulus\nD. Nimbostratus\n\n2. What type of cloud is associated with a rain shower?\nA. Cumulus\nB. Stratus\nC. Cirrus\nD. Altostratus\n\n3. Which type of cloud is often described as looking like a pile of cotton balls?\nA. Stratus\nB. Altostratus\nC. Cumulus\nD. Nimbostratus\n\n4. Which type of cloud has the tallest vertical growth?\nA. Stratus\nB. Cumulus\nC. Altostratus\nD. Nimbostratus\n\n5. What are the two main ingredients clouds are made of?\nA. Dust and water\nB. Wind and water\nC. Air and water\nD. Ice and water"
+  },
+  {
+   "instruction": "Construct a timeline for the coronavirus outbreak.",
+   "input": "",
+   "output": "December 2019: Initial Cases Reported in Wuhan, China\n\nJanuary 2020: Coronavirus has Spread to Multiple Countries\n\nFebruary 2020: World Health Organization (WHO) Declares a Public Health Emergency\n\nMarch 2020: COVID-19 Declared a Global Pandemic\n\nApril 2020: Many Countries Begin to Reopen \n\nMay 2020: Vaccine Research & Development Begins\n\nJune 2020: WHO announces start of vaccine distribution to low-income countries \n\nJuly 2020: Vaccinations Begin in Developed Countries\n\nAugust 2020: Vaccine Trials Begin in the US\n\nSeptember 2020: New Virus Strains Appear\n\nOctober 2020: Global Cases Pass 40 Million\n\nNovember 2020: Vaccine Rollout Begins in US\n\nDecember 2020: Virus Cases Reach an All-Time High",
+   "text": "Below is an instruction that describes a task. Write a response that appropriately completes the request.\n\n### Instruction:\nConstruct a timeline for the coronavirus outbreak.\n\n### Response:\nDecember 2019: Initial Cases Reported in Wuhan, China\n\nJanuary 2020: Coronavirus has Spread to Multiple Countries\n\nFebruary 2020: World Health Organization (WHO) Declares a Public Health Emergency\n\nMarch 2020: COVID-19 Declared a Global Pandemic\n\nApril 2020: Many Countries Begin to Reopen \n\nMay 2020: Vaccine Research & Development Begins\n\nJune 2020: WHO announces start of vaccine distribution to low-income countries \n\nJuly 2020: Vaccinations Begin in Developed Countries\n\nAugust 2020: Vaccine Trials Begin in the US\n\nSeptember 2020: New Virus Strains Appear\n\nOctober 2020: Global Cases Pass 40 Million\n\nNovember 2020: Vaccine Rollout Begins in US\n\nDecember 2020: Virus Cases Reach an All-Time High"
+  },
+  {
+   "instruction": "Design a function to count the number of unique characters in a string.",
+   "input": "string = “Butterflies”",
+   "output": "def count_unique_chars(string):\n  char_dict = {}\n  for char in string:\n    if char in char_dict:\n      char_dict[char] += 1\n    else:\n      char_dict[char] = 1\n  return len(char_dict)\n\nprint(count_unique_chars(\"Butterflies\"))\n# Output: 9",
+   "text": "Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.\n\n### Instruction:\nDesign a function to count the number of unique characters in a string.\n\n### Input:\nstring = “Butterflies”\n\n### Response:\ndef count_unique_chars(string):\n  char_dict = {}\n  for char in string:\n    if char in char_dict:\n      char_dict[char] += 1\n    else:\n      char_dict[char] = 1\n  return len(char_dict)\n\nprint(count_unique_chars(\"Butterflies\"))\n# Output: 9"
+  }
+ ]
+}

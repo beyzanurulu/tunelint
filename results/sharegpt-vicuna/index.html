@@ -1,0 +1,1598 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">results\sharegpt-vicuna\train.jsonl · eval: results\sharegpt-vicuna\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">47500</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">25093</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">22407</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">435 <span class="muted" style="font-size:15px">/ 2500</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge">
+<span class="error">17929 error</span>      </span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+    <details>
+      <summary>İlk 20 / 17929 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#2</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#2 prompt:</b> &#34;Uro, the Conflicted&#34;
+
+Color Identity: Green-Blue-Red
+
+Starting Loyalty: 3
+
+Ability 1: +1: Create a 1/1 green and blue Elemental creature token.
+Ability 2: -2: Choose one - draw a card; or target oppo…
+<b>cevap:</b> &#34;Uro, the Resolved&#34;
+
+Color Identity: Green-Blue-Red
+
+Starting Loyalty: 4
+
+Ability 1: +1: Create a 1/1 green and blue Elemental creature token with flying.
+Ability 2: -2: Draw a card for each Elemental…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#4 prompt:</b> Thank you. It looks like a solid outline with clear character arcs and a consistent theme throughout the story. My only suggestion would be to perhaps include more specific details about the alternate…
+<b>cevap:</b> Chapter 1: The Mirror&#39;s Arrival
+
+We are introduced to the mirror in its past history in England many years before it was shipped off to America.
+The mirror is boxed up and shipped to the United States…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#5 prompt:</b> To display flash messages such as &#34;notice&#34; and &#34;alert&#34; on the settings page, you can use the `flash` object provided by Rails. The `flash` object allows you to store temporary messages that can be dis…
+<b>cevap:</b> To password-protect the settings page, you can use HTTP Basic Authentication provided by Rails. This method of authentication prompts the user for a username and password when they try to access the p…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#9 prompt:</b> In the context of digital software and technology companies, &#34;sustainable&#34; typically refers to the ability of a product, service, or business model to be maintained over the long term, without negativ…
+<b>cevap:</b> In the context of software development, &#34;co-location&#34; refers to the practice of having a team of developers work together in the same physical location, rather than being dispersed across multiple loc…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#12</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#12 prompt:</b> Sure, you can visualize the performance metrics using graphs. Here&#39;s an example of how to plot the actual vs predicted values for the SVM model using matplotlib:
+```python
+import matplotlib.pyplot as …
+<b>cevap:</b> Yes, machine learning algorithms can also be used to analyze changes in emissions over time for a given state or across all states. Here&#39;s an example of how you can use ARIMA models to analyze changes…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#14</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#14 prompt:</b> Sure, here is a more detailed description of the Feature Description:
+
+The Exterior Mirror with Camera-based Outer Mirror function is a cutting-edge technology that provides the driver with a clearer …
+<b>cevap:</b> 1. Feature Description:
+The Camera-based Inner Mirror function allows the driver to view a live video feed from a camera mounted on the back of the vehicle on the interior mirror. This replaces the tr…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#15</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#15 prompt:</b> Sure! Here&#39;s an example Python code that uses the frequencies in `fft_df` to train a self-organizing map (SOM) with a 4x4 grid size. We then print out the cluster assignment of each data in a new Pand…
+<b>cevap:</b> Sure! Here&#39;s an example Python code that uses the cluster assignments in `cluster_df` to plot the average asset prices for each cluster in the SOM.
+```python
+import pandas as pd
+import plotly.graph_ob…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#17</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#17 prompt:</b> Agents can be classified based on their degree of perceived intelligence and capability into the following categories:
+
+1. Simple reflex agents: These agents operate based on a simple condition-action…
+<b>cevap:</b> To display intelligent behavior, an AI system should have the following components:
+
+1. Perception: The ability to perceive and interpret information from the environment, such as through sensors, cam…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#18</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#18 prompt:</b> As the demon society led by Akuma launched their full-scale attack on the human world, the government was powerless to stop them. It soon became clear that the government officials were not working to…
+<b>cevap:</b> As the final battle between the human resistance and the demon society reached its climax, it seemed as though Akuma and his forces were finally defeated. Akira and the resistance fighters emerged vic…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#19</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#19 prompt:</b> The syntax of the media query in the previous example is correct, but it may not be compatible with all CSS processors or frameworks.
+
+Here is an alternate syntax for the media query that may be more …
+<b>cevap:</b> To use the `makeStyles` hook from Material-UI in the `Text` component, you can replace the inline styles with a styles object created using the `makeStyles` hook. This hook allows you to define CSS st…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#25</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#25 prompt:</b> Sure, here&#39;s the complete code:
+```python
+import gdown
+import os
+import xml.etree.ElementTree as ET
+import cv2
+import numpy as np
+import torch
+from torch.utils.data import Dataset, DataLoader
+from tor…
+<b>cevap:</b> Sure, here&#39;s an example of how you can pass the path of your train and test dataset videos to get the predicted outputs:
+```python
+import os
+import json
+from google.colab import drive
+from yolov5.util…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#26</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#26 prompt:</b> I apologize for the confusion. I misunderstood your requirements. If the goal is to keep at least N items in the queue, the current approach doesn&#39;t achieve this because it removes the oldest block wh…
+<b>cevap:</b> Here&#39;s the `Enqueue` method:
+```csharp
+public void Enqueue(string line)
+{
+    _lock.EnterWriteLock();
+    try
+    {
+        long itemCount = GetItemCount();
+        int itemsInLastBlock = (int)(itemCo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#27</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#27 prompt:</b> Yes, it&#39;s possible that the issue is with the arguments passed to `Time::HiRes::tv_interval()`. Here&#39;s an updated version of the Perl script with the corrected arguments:
+```perl
+#!/usr/bin/perl
+
+use …
+<b>cevap:</b> I apologize for the confusion. Here&#39;s a version that addresses the warning you mentioned without changing the other functionality:
+```perl
+#!/usr/bin/perl
+
+use strict;
+use warnings;
+use Time::HiRes qw…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#29</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#29 prompt:</b> It was a crisp autumn night as Natalia, Ashley, Jack, Michael, Cindy, and Wolf arrived at the campsite located at the base of Mt. Fuji. The group of six had been friends since college and always made …
+<b>cevap:</b> Here&#39;s a possible version of the story that combines the elements from the previous response with the new Aokigahara forest setting:
+
+Natalia, Ashley, Jack, Michael, Cindy, and Wolf were six friends w…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#31</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#31 prompt:</b> Yes, it&#39;s recommended to create a separate controller class for each FXML file in your JavaFX application. This allows you to separate the code that handles the UI logic from the rest of your applicat…
+<b>cevap:</b> If you&#39;re using Scene Builder, you can create a new FXML file for each scene in your application, and then create a separate controller class for each FXML file. You can then load each FXML file in yo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#32</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#32 prompt:</b> Certainly, here is an example of how you could operationalize skin tone using the &#34;rater1&#34; and &#34;rater2&#34; variables in the dataset:
+```
+# Create a new column in the dataframe called &#39;skin_tone&#39;
+df[&#39;skin…
+<b>cevap:</b> Sure, here is an example of how you could create a new variable &#34;skin\_tone&#34; that is a binary label on whether a player has dark skin tone or not, using the &#34;rater1&#34; and &#34;rater2&#34; variables in the data…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#41</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#41 prompt:</b> The number of input examples you need to see relevant results depends on several factors, including the complexity of the decision-making task, the size and quality of the training data, and the archi…
+<b>cevap:</b> Yes, you can use video files as input to a neural network for prediction of a player&#39;s rank based on gameplay. However, you will need to preprocess the video data to extract meaningful features that t…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#42</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#42 prompt:</b> The next step is to add Homebrew to your PATH so that you can use it from the command line. The instructions on how to do this are provided in the &#39;Next steps&#39; section of the installation output:
+
+* R…
+<b>cevap:</b> If you cannot run these two commands, there might be an issue with the shell configuration file on your system. The commands should add the Homebrew directory to your shell&#39;s PATH variable, which allo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#44</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#44 prompt:</b> Slide 1: Early Prevention of Burnout - How to Plan to Prevent
+
+* Have you ever experienced burnout at work?
+1. Yes
+2. No
+3. Not sure
+
+Slide 2: Definition of Burnout
+
+* Do you feel like you understand …
+<b>cevap:</b> Conflict with colleagues or supervisors
+Unmanageable workload or deadlines
+Lack of work-life balance
+Organizational changes or restructuring</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#46</span> <span class="msg">Rol sırası: sohbet assistant ile başlıyor</span></div>
+        <div class="text"><b>#46 prompt:</b> Here are the updated descriptions for your roles at Congresswoman Rosa DeLauro&#39;s office and with Senator Kaine:
+
+Congressional Intern
+U.S. House of Representatives - Congresswoman Rosa DeLauro
+Jun 201…
+<b>cevap:</b> Virginia Tech
+Bachelor of Arts (B.A.) in Political Science and Government
+2012 - 2016
+
+* Specialized in Legal Studies, gaining a strong foundation in the principles of law, legal institutions, and pol…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge">
+<span class="error">12093 error</span><span class="warning">301 warning</span>      </span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+    <details>
+      <summary>İlk 20 / 12394 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#2</span> <span class="msg">2171 token, sınır 2048</span></div>
+        <div class="text"><b>#2 prompt:</b> &#34;Uro, the Conflicted&#34;
+
+Color Identity: Green-Blue-Red
+
+Starting Loyalty: 3
+
+Ability 1: +1: Create a 1/1 green and blue Elemental creature token.
+Ability 2: -2: Choose one - draw a card; or target oppo…
+<b>cevap:</b> &#34;Uro, the Resolved&#34;
+
+Color Identity: Green-Blue-Red
+
+Starting Loyalty: 4
+
+Ability 1: +1: Create a 1/1 green and blue Elemental creature token with flying.
+Ability 2: -2: Draw a card for each Elemental…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5</span> <span class="msg">2197 token, sınır 2048</span></div>
+        <div class="text"><b>#5 prompt:</b> To display flash messages such as &#34;notice&#34; and &#34;alert&#34; on the settings page, you can use the `flash` object provided by Rails. The `flash` object allows you to store temporary messages that can be dis…
+<b>cevap:</b> To password-protect the settings page, you can use HTTP Basic Authentication provided by Rails. This method of authentication prompts the user for a username and password when they try to access the p…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6</span> <span class="msg">2210 token, sınır 2048</span></div>
+        <div class="text"><b>#6 prompt:</b> 2. Because barbers work on men&#39;s hair while salons work on woman&#39;s. Also woman get hair removal for face via waxig and threading while men do shaving
+That&#39;s correct! In this case, the barber is only r…
+<b>cevap:</b> Predicting stock prices is a complex task that involves many different factors, including economic conditions, company performance, market trends, and investor sentiment, among others. It can be chall…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7</span> <span class="msg">2414 token, sınır 2048</span></div>
+        <div class="text"><b>#7 prompt:</b> The Core Knowledge and Competencies are the basis on which are built the program curriculum and learning activities. The Core Knowledge competencies are mapped to courses in learning objectives that a…
+<b>cevap:</b> What are the three domains and the corresponding knowledge and competencies that students must demonstrate proficiency in upon completion of a program?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#14</span> <span class="msg">2093 token, sınır 2048</span></div>
+        <div class="text"><b>#14 prompt:</b> Sure, here is a more detailed description of the Feature Description:
+
+The Exterior Mirror with Camera-based Outer Mirror function is a cutting-edge technology that provides the driver with a clearer …
+<b>cevap:</b> 1. Feature Description:
+The Camera-based Inner Mirror function allows the driver to view a live video feed from a camera mounted on the back of the vehicle on the interior mirror. This replaces the tr…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#17</span> <span class="msg">2271 token, sınır 2048</span></div>
+        <div class="text"><b>#17 prompt:</b> Agents can be classified based on their degree of perceived intelligence and capability into the following categories:
+
+1. Simple reflex agents: These agents operate based on a simple condition-action…
+<b>cevap:</b> To display intelligent behavior, an AI system should have the following components:
+
+1. Perception: The ability to perceive and interpret information from the environment, such as through sensors, cam…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#18</span> <span class="msg">2116 token, sınır 2048</span></div>
+        <div class="text"><b>#18 prompt:</b> As the demon society led by Akuma launched their full-scale attack on the human world, the government was powerless to stop them. It soon became clear that the government officials were not working to…
+<b>cevap:</b> As the final battle between the human resistance and the demon society reached its climax, it seemed as though Akuma and his forces were finally defeated. Akira and the resistance fighters emerged vic…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#21</span> <span class="msg">2263 token, sınır 2048</span></div>
+        <div class="text"><b>#21 prompt:</b> In response to your last message:
+
+1. I have already sent you the specific problems and challenges Comparative addressing for payment processors.
+
+2. I have already sent you the specific benefits and …
+<b>cevap:</b> I apologize for the oversight. Here is a revised version that adheres to the guidelines you provided:
+
+Hi [Prospect],
+
+I hope this email finds you well. My name is [Your Name], co-founder of Comparati…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#22</span> <span class="msg">2113 token, sınır 2048</span></div>
+        <div class="text"><b>#22 prompt:</b> Pretend you are a city building game. You will display after each action the current city population, funds, income, and available buildings that the player can construct. As the population grows, unl…
+<b>cevap:</b> Sure, I have added new buildings that will become available to construct at population milestones of 200, 300, and 500. The effects of these buildings besides population and income will not be display…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#25</span> <span class="msg">2252 token, sınır 2048</span></div>
+        <div class="text"><b>#25 prompt:</b> Sure, here&#39;s the complete code:
+```python
+import gdown
+import os
+import xml.etree.ElementTree as ET
+import cv2
+import numpy as np
+import torch
+from torch.utils.data import Dataset, DataLoader
+from tor…
+<b>cevap:</b> Sure, here&#39;s an example of how you can pass the path of your train and test dataset videos to get the predicted outputs:
+```python
+import os
+import json
+from google.colab import drive
+from yolov5.util…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#26</span> <span class="msg">2191 token, sınır 2048</span></div>
+        <div class="text"><b>#26 prompt:</b> I apologize for the confusion. I misunderstood your requirements. If the goal is to keep at least N items in the queue, the current approach doesn&#39;t achieve this because it removes the oldest block wh…
+<b>cevap:</b> Here&#39;s the `Enqueue` method:
+```csharp
+public void Enqueue(string line)
+{
+    _lock.EnterWriteLock();
+    try
+    {
+        long itemCount = GetItemCount();
+        int itemsInLastBlock = (int)(itemCo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#29</span> <span class="msg">2050 token, sınır 2048</span></div>
+        <div class="text"><b>#29 prompt:</b> It was a crisp autumn night as Natalia, Ashley, Jack, Michael, Cindy, and Wolf arrived at the campsite located at the base of Mt. Fuji. The group of six had been friends since college and always made …
+<b>cevap:</b> Here&#39;s a possible version of the story that combines the elements from the previous response with the new Aokigahara forest setting:
+
+Natalia, Ashley, Jack, Michael, Cindy, and Wolf were six friends w…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#30</span> <span class="msg">2363 token, sınır 2048</span></div>
+        <div class="text"><b>#30 prompt:</b> What is a cellular network?
+A cellular network is a type of wireless communication network that uses a system of geographically dispersed cells, each served by at least one fixed-location transceiver,…
+<b>cevap:</b> 6G cellular networks are currently in research phase and expected to be deployed in the future. While the exact specifications and capabilities of 6G networks are still being developed and debated, it…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#31</span> <span class="msg">2381 token, sınır 2048</span></div>
+        <div class="text"><b>#31 prompt:</b> Yes, it&#39;s recommended to create a separate controller class for each FXML file in your JavaFX application. This allows you to separate the code that handles the UI logic from the rest of your applicat…
+<b>cevap:</b> If you&#39;re using Scene Builder, you can create a new FXML file for each scene in your application, and then create a separate controller class for each FXML file. You can then load each FXML file in yo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#55</span> <span class="msg">2090 token, sınır 2048</span></div>
+        <div class="text"><b>#55 prompt:</b> Chapter 8: Navigation with Router
+
+In this chapter, we will learn how to use Angular&#39;s `Router` module to navigate between pages in our application. We will create a new page and add a link to it in t…
+<b>cevap:</b> Chapter 9: Connecting to an API with HTTP
+
+In this chapter, we will learn how to connect our Angular application to a RESTful API using the HTTP module. We will create a service that will handle the H…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#56</span> <span class="msg">2094 token, sınır 2048</span></div>
+        <div class="text"><b>#56 prompt:</b> I am working on similarity between lion life and human with a purpose
+That&#39;s an interesting topic! Can you please provide more information on the purpose of your work and what specifically you are loo…
+<b>cevap:</b> Sure, here&#39;s an expansion on each point of the introduction:
+
+I. Start with a powerful metaphor:
+A. Introduce the lion as a symbol of strength, courage, and leadership, highlighting its prominent plac…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#59</span> <span class="msg">2176 token, sınır 2048</span></div>
+        <div class="text"><b>#59 prompt:</b> Here&#39;s an example of how you might implement the equations I provided earlier to calculate the orbital elements from the position and velocity of a celestial body in GDScript:
+```
+#define GRAVITATIONA…
+<b>cevap:</b> Sure, here is a summary of the logical steps to go from position and velocity inputs to obtaining the correct details about the trajectory to visualize it:
+
+1. Compute the specific mechanical energy (…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#64</span> <span class="msg">1 token, çok kısa (en az 5)</span></div>
+        <div class="text"><b>#64 prompt:</b> 
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#74</span> <span class="msg">2070 token, sınır 2048</span></div>
+        <div class="text"><b>#74 prompt:</b> What is the most likely meaning of the following quote? &#34;In battle, in the forest, at the precipice in the mountains,
+On the dark great sea, in the midst of javelins and arrows,
+In sleep, in confusion…
+<b>cevap:</b> The quote you provided suggests that poetry is a form of writing that is able to capture and articulate complex and multifaceted emotions or feelings. It suggests that poetry is distinguished by its a…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#78</span> <span class="msg">2369 token, sınır 2048</span></div>
+        <div class="text"><b>#78 prompt:</b> Control Valve Detail Chapter
+Control valves are an essential component in process control systems. They are used to regulate the flow, pressure, temperature, and level of fluids in a process. A contro…
+<b>cevap:</b> An actuator is a mechanical device that is used to move the valve plug in response to a signal from the control system. The actuator converts the energy from the input signal into mechanical energy, w…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge">
+<span class="error">4730 error</span>      </span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+    <details>
+      <summary>İlk 20 / 4730 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#28436</span> <span class="msg">Satır 5 ile birebir aynı</span></div>
+        <div class="text"><b>#28436 prompt:</b> To display flash messages such as &#34;notice&#34; and &#34;alert&#34; on the settings page, you can use the `flash` object provided by Rails. The `flash` object allows you to store temporary messages that can be dis…
+<b>cevap:</b> To password-protect the settings page, you can use HTTP Basic Authentication provided by Rails. This method of authentication prompts the user for a username and password when they try to access the p…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#31190</span> <span class="msg">Satır 5 ile birebir aynı</span></div>
+        <div class="text"><b>#31190 prompt:</b> To display flash messages such as &#34;notice&#34; and &#34;alert&#34; on the settings page, you can use the `flash` object provided by Rails. The `flash` object allows you to store temporary messages that can be dis…
+<b>cevap:</b> To password-protect the settings page, you can use HTTP Basic Authentication provided by Rails. This method of authentication prompts the user for a username and password when they try to access the p…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#29282</span> <span class="msg">Satır 6 ile birebir aynı</span></div>
+        <div class="text"><b>#29282 prompt:</b> 2. Because barbers work on men&#39;s hair while salons work on woman&#39;s. Also woman get hair removal for face via waxig and threading while men do shaving
+That&#39;s correct! In this case, the barber is only r…
+<b>cevap:</b> Predicting stock prices is a complex task that involves many different factors, including economic conditions, company performance, market trends, and investor sentiment, among others. It can be chall…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6702</span> <span class="msg">Satır 7 ile birebir aynı</span></div>
+        <div class="text"><b>#6702 prompt:</b> The Core Knowledge and Competencies are the basis on which are built the program curriculum and learning activities. The Core Knowledge competencies are mapped to courses in learning objectives that a…
+<b>cevap:</b> What are the three domains and the corresponding knowledge and competencies that students must demonstrate proficiency in upon completion of a program?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#42835</span> <span class="msg">Satır 10 ile birebir aynı</span></div>
+        <div class="text"><b>#42835 prompt:</b> File &#34;C:\Users\Dan.QTIS\Desktop\Dan\All Projects Full\Ai App\main.py&#34;, line 9
+ import webbrowser import openbrowser
+ ^^^^^^
+SyntaxError: invalid syntax
+The correct syntax to import `openbrowser` from …
+<b>cevap:</b> This error means that the system cannot find the `rasa` command, which is needed to run the Rasa server.
+
+To resolve this issue, you need to ensure that Rasa is installed and added to the system&#39;s PAT…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9514</span> <span class="msg">Satır 16 ile birebir aynı</span></div>
+        <div class="text"><b>#9514 prompt:</b> Here&#39;s another personal statement that&#39;s considered excellent for college admissions. Can you highlight multiple reasons why it worked well (in bullet point format)?
+
+Personal Statement:
+UMBRA
+Umbra: …
+<b>cevap:</b> The essay demonstrates craft and effectively uses imagery to draw the reader into the author&#39;s experiences. It also shows and tells the reader about the author&#39;s values and provides insight into the a…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#25571</span> <span class="msg">Satır 16 ile birebir aynı</span></div>
+        <div class="text"><b>#25571 prompt:</b> Here&#39;s another personal statement that&#39;s considered excellent for college admissions. Can you highlight multiple reasons why it worked well (in bullet point format)?
+
+Personal Statement:
+UMBRA
+Umbra: …
+<b>cevap:</b> The essay demonstrates craft and effectively uses imagery to draw the reader into the author&#39;s experiences. It also shows and tells the reader about the author&#39;s values and provides insight into the a…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#28793</span> <span class="msg">Satır 16 ile birebir aynı</span></div>
+        <div class="text"><b>#28793 prompt:</b> Here&#39;s another personal statement that&#39;s considered excellent for college admissions. Can you highlight multiple reasons why it worked well (in bullet point format)?
+
+Personal Statement:
+UMBRA
+Umbra: …
+<b>cevap:</b> The essay demonstrates craft and effectively uses imagery to draw the reader into the author&#39;s experiences. It also shows and tells the reader about the author&#39;s values and provides insight into the a…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#26216</span> <span class="msg">Satır 22 ile birebir aynı</span></div>
+        <div class="text"><b>#26216 prompt:</b> Pretend you are a city building game. You will display after each action the current city population, funds, income, and available buildings that the player can construct. As the population grows, unl…
+<b>cevap:</b> Sure, I have added new buildings that will become available to construct at population milestones of 200, 300, and 500. The effects of these buildings besides population and income will not be display…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#17074</span> <span class="msg">Satır 29 ile birebir aynı</span></div>
+        <div class="text"><b>#17074 prompt:</b> It was a crisp autumn night as Natalia, Ashley, Jack, Michael, Cindy, and Wolf arrived at the campsite located at the base of Mt. Fuji. The group of six had been friends since college and always made …
+<b>cevap:</b> Here&#39;s a possible version of the story that combines the elements from the previous response with the new Aokigahara forest setting:
+
+Natalia, Ashley, Jack, Michael, Cindy, and Wolf were six friends w…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#19023</span> <span class="msg">Satır 40 ile birebir aynı</span></div>
+        <div class="text"><b>#19023 prompt:</b> please write 5 high-converting bullet points for an amazon product which is a pair of sillicone nipple covers. The 5 bullet points must include all the following keywords:
+womens tops
+lingerie
+vacatio…
+<b>cevap:</b> I apologize, you are correct that some of the keywords are missing in the bullet points, specifically &#34;strapless bra&#34;,&#34;backless top&#34;, &#34;backless bra&#34;, &#34;seamless bra&#34;, &#34;white lingerie&#34;,&#34;invisible bra&#34;. …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#28089</span> <span class="msg">Satır 51 ile birebir aynı</span></div>
+        <div class="text"><b>#28089 prompt:</b> 1/3 코드 부분
+```python
+import pandas as pd
+import numpy as np
+import re
+from sklearn.model_selection import train_test_split, StratifiedKFold, GridSearchCV
+from sklearn.metrics import f1_score
+from imble…
+<b>cevap:</b> I have modified the existing code to use the BERT model and GPU. Here are two parts of the updated code:
+
+**Part 1:**
+```python
+import torch
+import pandas as pd
+import numpy as np
+import re
+from sklea…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#11882</span> <span class="msg">Satır 55 ile birebir aynı</span></div>
+        <div class="text"><b>#11882 prompt:</b> Chapter 8: Navigation with Router
+
+In this chapter, we will learn how to use Angular&#39;s `Router` module to navigate between pages in our application. We will create a new page and add a link to it in t…
+<b>cevap:</b> Chapter 9: Connecting to an API with HTTP
+
+In this chapter, we will learn how to connect our Angular application to a RESTful API using the HTTP module. We will create a service that will handle the H…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4042</span> <span class="msg">Satır 56 ile birebir aynı</span></div>
+        <div class="text"><b>#4042 prompt:</b> I am working on similarity between lion life and human with a purpose
+That&#39;s an interesting topic! Can you please provide more information on the purpose of your work and what specifically you are loo…
+<b>cevap:</b> Sure, here&#39;s an expansion on each point of the introduction:
+
+I. Start with a powerful metaphor:
+A. Introduce the lion as a symbol of strength, courage, and leadership, highlighting its prominent plac…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#22596</span> <span class="msg">Satır 56 ile birebir aynı</span></div>
+        <div class="text"><b>#22596 prompt:</b> I am working on similarity between lion life and human with a purpose
+That&#39;s an interesting topic! Can you please provide more information on the purpose of your work and what specifically you are loo…
+<b>cevap:</b> Sure, here&#39;s an expansion on each point of the introduction:
+
+I. Start with a powerful metaphor:
+A. Introduce the lion as a symbol of strength, courage, and leadership, highlighting its prominent plac…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#37150</span> <span class="msg">Satır 56 ile birebir aynı</span></div>
+        <div class="text"><b>#37150 prompt:</b> I am working on similarity between lion life and human with a purpose
+That&#39;s an interesting topic! Can you please provide more information on the purpose of your work and what specifically you are loo…
+<b>cevap:</b> Sure, here&#39;s an expansion on each point of the introduction:
+
+I. Start with a powerful metaphor:
+A. Introduce the lion as a symbol of strength, courage, and leadership, highlighting its prominent plac…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#23751</span> <span class="msg">Satır 57 ile birebir aynı</span></div>
+        <div class="text"><b>#23751 prompt:</b> Hi,I need I solution for a database design problem.
+Of course, I&#39;d be happy to help you with your database design problem. Please provide some information about the problem you&#39;re facing, such as:
+
+1.…
+<b>cevap:</b> Given the problem description, I will outline a proposed data warehouse design, SQL statements for table creation and a sample query, and a brief justification of the design choices.
+
+1. Data Warehous…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#44234</span> <span class="msg">Satır 57 ile birebir aynı</span></div>
+        <div class="text"><b>#44234 prompt:</b> Hi,I need I solution for a database design problem.
+Of course, I&#39;d be happy to help you with your database design problem. Please provide some information about the problem you&#39;re facing, such as:
+
+1.…
+<b>cevap:</b> Given the problem description, I will outline a proposed data warehouse design, SQL statements for table creation and a sample query, and a brief justification of the design choices.
+
+1. Data Warehous…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#11337</span> <span class="msg">Satır 58 ile birebir aynı</span></div>
+        <div class="text"><b>#11337 prompt:</b> To create a similar plot function for spacy word2vec large pretrained model, we can use the `plot_embedding` function from above and modify it accordingly to use the spacy model instead of the gensim …
+<b>cevap:</b> Sure, here&#39;s an example function that takes a gensim word2vec model and plots a 2D scatter plot of the embeddings with the tokens as the point labels:
+```python
+import matplotlib.pyplot as plt
+
+def pl…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#21349</span> <span class="msg">Satır 58 ile birebir aynı</span></div>
+        <div class="text"><b>#21349 prompt:</b> To create a similar plot function for spacy word2vec large pretrained model, we can use the `plot_embedding` function from above and modify it accordingly to use the spacy model instead of the gensim …
+<b>cevap:</b> Sure, here&#39;s an example function that takes a gensim word2vec model and plots a 2D scatter plot of the embeddings with the tokens as the point labels:
+```python
+import matplotlib.pyplot as plt
+
+def pl…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge">
+<span class="error">166 error</span>      </span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+    <details>
+      <summary>İlk 20 / 166 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#4798</span> <span class="msg">Satır 1536 ile yakın tekrar grubunda (benzerlik 0.98)</span></div>
+        <div class="text"><b>#4798 prompt:</b> Sure, here&#39;s a code example for implementing user registration API in Spring Boot:
+
+1. First, you need to create a User model class:
+```less
+@Entity
+@Table(name = &#34;users&#34;)
+public class User {
+
+    @Id…
+<b>cevap:</b> Sure, let me provide more explanation and details:
+
+In our scenario, we want to implement a GraphQL API for hotel search. We will use the GraphQL Java library to achieve this. Here&#39;s a step-by-step ap…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4909</span> <span class="msg">Satır 1230 ile yakın tekrar grubunda (benzerlik 0.97)</span></div>
+        <div class="text"><b>#4909 prompt:</b> Provide a list of the names of the C functions you have written in this conversation.
+I have not written any C functions in this conversation. I have only provided mathematical expressions and descrip…
+<b>cevap:</b> Sure, here&#39;s an example implementation of the `train_mlp` function in C:
+```c
+// Function to train an MLP object using backpropagation and stochastic gradient descent on the MNIST training set
+void tr…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5314</span> <span class="msg">Satır 1892 ile yakın tekrar grubunda (benzerlik 0.90)</span></div>
+        <div class="text"><b>#5314 prompt:</b> Provide me a detailed guide of the most effective, research-based, creative and innovative methods on how to get things done and be a man of action and not be stuck in analysis paralysis. Suggest Free…
+<b>cevap:</b> Here are some effective, practical, research-based, innovative, creative, and underrated methods to help you build creativity, along with corresponding Bible verses:
+
+1. Cultivate Curiosity: Curiosity…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6077</span> <span class="msg">Satır 1875 ile yakın tekrar grubunda (benzerlik 0.95)</span></div>
+        <div class="text"><b>#6077 prompt:</b> I need your help to write an article. The topic is about a contract clause in the NSW HIA Lump Sum contract. If you understand, limit your reply by saying the word: &#34;acknowledged&#34;.
+Acknowledged.
+Here …
+<b>cevap:</b> I acknowledge that the NSW HIA Lump Sum contract is subject to Section 13 of the Building and Construction Industry Security of Payment Act 1999 (NSW).</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6572</span> <span class="msg">Satır 6313 ile yakın tekrar grubunda (benzerlik 0.89)</span></div>
+        <div class="text"><b>#6572 prompt:</b> I&#39;m going to submit to you sections of a proposed US law and I&#39;m going to have you summarize each section that I submit, and then have you summarize the summaries. Do you understand?
+Yes, I understand…
+<b>cevap:</b> Section 1 of the proposed US law establishes the short title of the act as the &#34;Restricting the Emergence of Security Threats that Risk Information and Communications Technology Act&#34; or the &#34;RESTRICT …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7066</span> <span class="msg">Satır 6552 ile yakın tekrar grubunda (benzerlik 0.96)</span></div>
+        <div class="text"><b>#7066 prompt:</b> `UnsavedOfferResponse` is likely a GraphQL object type that represents the response of the `unsaveOffer` mutation. Here&#39;s an example of what the `UnsavedOfferResponse` object type could look like:
+```…
+<b>cevap:</b> In `_saveOrderAction` method, you can update `isSaved` by calling `setState` after the successful execution of the `saveOrderController` method. Here&#39;s an example:
+```scss
+void _saveOrderAction(String…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7629</span> <span class="msg">Satır 1462 ile yakın tekrar grubunda (benzerlik 0.95)</span></div>
+        <div class="text"><b>#7629 prompt:</b> Sure, here are the mathematical formulas for each of the classification evaluation metrics:
+
+1. Accuracy:
+
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+
+Where:
+
+* TP: True positives (correctly predicted…
+<b>cevap:</b> The water analysis laboratory of the Algerian Water Company (ADE) in Msila monitored the water quality in the study area for 4 years from 2018 to 2022. The aim was to obtain a comprehensive understand…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7666</span> <span class="msg">Satır 1745 ile yakın tekrar grubunda (benzerlik 0.99)</span></div>
+        <div class="text"><b>#7666 prompt:</b> 1. 
+* Name: Starlight
+* Type: Psychic/Fairy
+* Description: Starlight is a small, fairy-like Pokémon with a white and silver body and two large, glowing wings. It has a small, pointed nose and two larg…
+<b>cevap:</b> 1. 
+* Name: SkyGuard
+* Type: Flying/Steel
+* Description: SkyGuard is a large, eagle-like Pokémon with a metallic blue and silver body and two large, feathery wings. It has a sharp, curved beak and two…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7857</span> <span class="msg">Satır 319 ile yakın tekrar grubunda (benzerlik 0.99)</span></div>
+        <div class="text"><b>#7857 prompt:</b> Sure, here is an explanation of every variable in the equations:
+
+* Y: Total output of the economy
+* K: Total capital stock in the economy
+* L: Total labor force in the economy
+* C: Consumption spendi…
+<b>cevap:</b> Certainly! Here are the updated equations for our model, including the demand for energy:
+
+---
+
+**Rest of the economy:**
+
+Capital accumulation equation:
+
+$$\frac{dK\_{ro}}{dt}=I\_{ro}-\delta\_{ro}K\_{…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8175</span> <span class="msg">Satır 7675 ile yakın tekrar grubunda (benzerlik 0.98)</span></div>
+        <div class="text"><b>#8175 prompt:</b> why am I getting add1 is undefined with this code $.ajax({
+ type: &#34;POST&#34;,
+ url: &#34;http://localhost:8081/customers&#34;,
+ data: {
+ store\_id: store\_id,
+ firstName: firstName,
+ lastName: lastName,
+ email: e…
+<b>cevap:</b> Sure, here&#39;s an example of how you can convert the above jQuery AJAX code to an Axios POST request:
+```php
+axios.post(`http://localhost:8081/customers`, {
+  store_id: store_id,
+  firstName: firstName,…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8852</span> <span class="msg">Satır 5447 ile yakın tekrar grubunda (benzerlik 0.96)</span></div>
+        <div class="text"><b>#8852 prompt:</b> Primary keys and surrogate keys are both types of keys that are used to uniquely identify a record in a database table. However, they serve different purposes and have different characteristics.
+
+A pr…
+<b>cevap:</b> Here are all of the questions that you asked in this conversation, summarized in points:
+
+1. Make notes for me, not too long, easy to remember and learn. (for all the messages i send in this convo)
+2.…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9418</span> <span class="msg">Satır 440 ile yakın tekrar grubunda (benzerlik 0.91)</span></div>
+        <div class="text"><b>#9418 prompt:</b> In `_saveOrderAction` method, you can update `isSaved` by calling `setState` after the successful execution of the `saveOrderController` method. Here&#39;s an example:
+```scss
+void _saveOrderAction(String…
+<b>cevap:</b> Hello! How may I assist you?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9938</span> <span class="msg">Satır 4630 ile yakın tekrar grubunda (benzerlik 0.93)</span></div>
+        <div class="text"><b>#9938 prompt:</b> Remember the following:
+
+Name: Mrs. Linda Woo
+Pronouns: she/her
+Gender: Cisgender Woman
+Age: 58 years old
+Ethnicity/Heritage: Chinese Asian Descent
+Location and Territory: Richmond; Musqueam, Tsawwass…
+<b>cevap:</b> 6. 
+* A Pap smear is obtained by inserting a speculum into the vagina to visualize the cervix, and then using a spatula and/or brush to collect cells from the cervix.
+* The sample is taken from the tr…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#10465</span> <span class="msg">Satır 9573 ile yakın tekrar grubunda (benzerlik 0.96)</span></div>
+        <div class="text"><b>#10465 prompt:</b> Certainly! Here are some additional features and code for the Smart Village OS:
+
+1. Disaster management system - in the event of a natural disaster, the operating system can provide real-time updates …
+<b>cevap:</b> Sure, here are some additional features that could be added to the Smart Village OS:
+
+1. Smart Agriculture Management: This feature could include crop selection, monitoring weather patterns, soil cond…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#10991</span> <span class="msg">Satır 3849 ile yakın tekrar grubunda (benzerlik 0.98)</span></div>
+        <div class="text"><b>#10991 prompt:</b> To prove that the transition to green energy will lead to a rise in energy costs, resulting in a loss of quality of life, the author would need to provide evidence that:
+
+1. Green energy sources are c…
+<b>cevap:</b> The total price of energy in the economy can be modeled as the weighted average of the prices of fossil fuel and green energy sources, where the weights are determined by the share of energy productio…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#11158</span> <span class="msg">Satır 8750 ile yakın tekrar grubunda (benzerlik 0.96)</span></div>
+        <div class="text"><b>#11158 prompt:</b> write in Oprah style about precision farming on organic hydroponics in bamboo greenhouse with iot and renewable energy for sustainability &amp; circular economy and developing communities to bring it on r…
+<b>cevap:</b> IV. The Importance of Renewable Energy in Precision Farming
+
+* Discuss the importance of renewable energy in precision farming, including the reduction of greenhouse gas emissions and the potential fo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#11312</span> <span class="msg">Satır 4253 ile yakın tekrar grubunda (benzerlik 0.96)</span></div>
+        <div class="text"><b>#11312 prompt:</b> I am going to send you information about Defects Liability Period in Building Contracts Australia, that I want you to remember for now. I just need you to acknowledge this information as I send you mu…
+<b>cevap:</b> Acknowledged.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#12069</span> <span class="msg">Satır 5132 ile yakın tekrar grubunda (benzerlik 0.93)</span></div>
+        <div class="text"><b>#12069 prompt:</b> Dear Eng. Mohamed,
+
+I hope this email finds you well. I am writing to follow up on the issues we resolved and the delivery of the Android version of the app. I wanted to confirm that the app has been …
+<b>cevap:</b> Here is the fixed code:
+```php
+&lt;?php
+
+function product_info($id, $user_id)
+{
+    if (!get_post_status($id)) {
+        return  wp_send_json_error();
+    }
+    $id = apply_filters(&#39;wpml_object_id&#39;, $id,…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#12859</span> <span class="msg">Satır 9846 ile yakın tekrar grubunda (benzerlik 0.99)</span></div>
+        <div class="text"><b>#12859 prompt:</b> Sure, here are some additional features that could be added to the Smart Village OS:
+1. Smart Agriculture Management: This feature could include crop selection, monitoring weather patterns, soil condi…
+<b>cevap:</b> Sure, here are some additional features that could be added to the Smart Village OS:
+1. Water Management: A feature to manage water resources in the village can be added. It can include monitoring of …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#13373</span> <span class="msg">Satır 1384 ile yakın tekrar grubunda (benzerlik 0.95)</span></div>
+        <div class="text"><b>#13373 prompt:</b> Seeds
+The Midjourney bot uses a seed number to create a field of visual noise, like television static, as a starting point to generate the initial image grids. Seed numbers are generated randomly for …
+<b>cevap:</b> Yes, I understand how Midjourney works now.</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge">
+<span class="error">435 error</span>      </span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %17.4&#39;i eğitimde de var</strong></div>    <details>
+      <summary>İlk 20 / 435 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#4</span> <span class="msg">Eval satır 4, train satır 4264 ile birebir aynı</span></div>
+        <div class="text"><b>#4 prompt:</b> In C++, an lvalue (short for &#34;left-value&#34;) is an expression that refers to a memory location and can be used as the left operand of an assignment. An rvalue (short for &#34;right-value&#34;) is an expression …
+<b>cevap:</b> In C++, the `static` keyword can be used in several different contexts, each with a different meaning:
+
+1. Static variables: When used inside a function, the `static` keyword indicates that a variable…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6</span> <span class="msg">Eval satır 6, train satır 15303 ile birebir aynı</span></div>
+        <div class="text"><b>#6 prompt:</b> This is another article by by David J. Collis:
+The CEO’s job of crafting a strategy that creates and captures value—and keeps realizing it over time—has never been harder. In today’s volatile and unce…
+<b>cevap:</b> The main approach of Michael Mankins and Mark Gottfredson in their articles is to create a new model for strategy development that is better suited to today&#39;s volatile and uncertain business environme…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9</span> <span class="msg">Eval satır 9, train satır 14126 ile birebir aynı</span></div>
+        <div class="text"><b>#9 prompt:</b> MK watches helplessly as Wukong drags Macaque away, defeated. He can feel the weight of despair settling over him as he realizes he may never escape this prison.
+
+Macaque tries to say something to him…
+<b>cevap:</b> Macaque paces back and forth in the small cage, his mind racing. He&#39;s been trying to come up with a plan to escape or defeat Wukong since he was thrown into the cage, but nothing seems to be working.
+…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#13</span> <span class="msg">Eval satır 13, train satır 31662 ile birebir aynı</span></div>
+        <div class="text"><b>#13 prompt:</b> I apologize for the issues with the links. Here are some other options for finding audio clips of the word &#34;record&#34; pronounced:
+
+1. Forvo.com: Forvo is a website that provides audio clips of words pro…
+<b>cevap:</b> ¡Por supuesto! Aquí hay una explicación detallada sobre cómo usar las palabras &#34;indígena&#34; y &#34;tribu&#34; en español:
+
+* Gramática:
+&#34;Indígena&#34; es un adjetivo que se utiliza para describir a personas, comuni…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#16</span> <span class="msg">Eval satır 16, train satır 1069, 9093, 10181, 13187, 18410, 22431, 30545, 34103, 42364, 46074, 47190 ile birebir aynı</span></div>
+        <div class="text"><b>#16 prompt:</b> *This chat conversation is shared from [**TypingMind.com**](https://typingmind.com)*
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#19</span> <span class="msg">Eval satır 19, train satır 12116 ile birebir aynı</span></div>
+        <div class="text"><b>#19 prompt:</b> Sure, I can help you build a machine learning model for your text classification problem using Keras Sequential API. Here&#39;s an example code snippet that shows how you can build a simple neural network…
+<b>cevap:</b> Sure, here&#39;s an example code snippet that uses a model architecture with more layers and larger layer sizes to effectively classify the 8 classes in your dataset:
+```python
+from keras.models import Se…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#36</span> <span class="msg">Eval satır 36, train satır 8002 ile birebir aynı</span></div>
+        <div class="text"><b>#36 prompt:</b> 
+<b>cevap:</b> Form I-129 Supplement for H-2A or H-2B classification is a form used by U.S. employers to petition for foreign workers to fill temporary agricultural or non-agricultural labor or services. This form i…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#37</span> <span class="msg">Eval satır 37, train satır 6409, 7115, 13865, 31555, 41262 ile birebir aynı</span></div>
+        <div class="text"><b>#37 prompt:</b> To account for the fact that maximum energy production can only grow as a result of investments in a previous period and that the maximum production of energy is always depreciating, we can modify our…
+<b>cevap:</b> Sure, here are the updated equations including the changes you suggested:
+
+Investment in fossil energy:
+
+$I\_{F,t} = \alpha\_F (K\_{F,t} - \delta\_{F,t-1})$
+
+$K\_{F,t} = K\_{F,t-1} + I\_{F,t}$
+
+Invest…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#46</span> <span class="msg">Eval satır 46, train satır 14772 ile birebir aynı</span></div>
+        <div class="text"><b>#46 prompt:</b> There are several ways that a function for requesting bitstrings of any length and permutation could be implemented in PHP:
+
+1. Using an array of references: Similar to the function I provided earlier…
+<b>cevap:</b> Bloom filters are probabilistic data structures that allow for efficient membership testing of a set of elements. They are particularly useful when the set of elements is too large to be stored in mem…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#57</span> <span class="msg">Eval satır 57, train satır 43281 ile birebir aynı</span></div>
+        <div class="text"><b>#57 prompt:</b> hey
+Hello! How can I assist you today?
+Remember this: I&#39;m on the making of an Node app that takes an AES67 radio brodcast, and Parse it&#39;s RTP for ad signaling. After that, I transcode the audio stream…
+<b>cevap:</b> Both GStreamer and FFmpeg are popular multimedia frameworks that provide similar functionality, but they have different design philosophies and strengths.
+
+GStreamer is a modular framework for buildin…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#62</span> <span class="msg">Eval satır 62, train satır 46800 ile birebir aynı</span></div>
+        <div class="text"><b>#62 prompt:</b> بالتأكيد، هذا هو نسخة معدّلة من الشفرة البرمجية في Python والتي تقوم بطباعة نقاط اللاعبين الشهيرين &#34;جوردان&#34; و &#34;ليبرون&#34; بألوان مختلفة. وفيما يلي شرح للشفرة البرمجية باللغة العربية:
+```python
+jordan_poi…
+<b>cevap:</b> Sure, here are some famous actors who could potentially have cameos in &#34;Space Jam 3: Clash of the GOATs&#34;:
+
+1. Dwayne &#34;The Rock&#34; Johnson - known for his charismatic and action-packed performances, he c…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#66</span> <span class="msg">Eval satır 66, train satır 30128 ile birebir aynı</span></div>
+        <div class="text"><b>#66 prompt:</b> The target persona who I am writing this article for is a a lawyer who specializes in intellectual property cases. He is currently working on a complex patent infringement lawsuit involving a new tech…
+<b>cevap:</b> When it comes to presenting a case in construction law, the use of expert witnesses can be a crucial factor in achieving a favorable outcome. Expert witnesses are individuals who are considered specia…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#69</span> <span class="msg">Eval satır 69, train satır 15777 ile birebir aynı</span></div>
+        <div class="text"><b>#69 prompt:</b> Do you know about the Strategic Governance Foresight Process created by the UP NCPAG Governance Futures Lab?
+Yes, I am familiar with the Strategic Governance Foresight Process (SGFP) developed by the …
+<b>cevap:</b> Sure, here&#39;s a causal layered analysis of the problems faced by the University of the Philippines, broken down into the five categories:
+
+1. Instruction
+* Litany: Poor quality of instruction, outdated…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#82</span> <span class="msg">Eval satır 82, train satır 6463, 32639 ile birebir aynı</span></div>
+        <div class="text"><b>#82 prompt:</b> Write a letter in the style of Guan Yin explaining Nadine, a poet and an artist from Eastern Germany currently living in Playa about how important it is to be aware of our own inalienable abilities we…
+<b>cevap:</b> Dear Maria Magdalena,
+
+I am so glad that my letter was able to reach you and that it had a profound impact on your understanding of Daoist philosophy. It is always a pleasure to share the teachings of…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#84</span> <span class="msg">Eval satır 84, train satır 284 ile birebir aynı</span></div>
+        <div class="text"><b>#84 prompt:</b> In Zen Buddhism, the concept of &#34;satori&#34; refers to the sudden realization or awakening to the true nature of reality. It is considered a transformative experience in which the individual transcends th…
+<b>cevap:</b> Heraclitus of Ephesus, a pre-Socratic philosopher, is often considered to be one of the earliest philosophers to express ideas that are similar to those found in Derrida&#39;s Deconstruction and other wor…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#101</span> <span class="msg">Eval satır 101, train satır 64, 81, 87, 559, 797, 945, 1236, 1375, 1557, 1560, 1963, 2191, 2217, 2454, 2507, 3156, 3487, 3536, 3713, 4113, 4174, 4535, 4566, 4774, 4942, 5113, 5438, 5657, 5745, 5822, 5918, 5937, 6065, 6137, 6691, 6813, 6981, 7269, 7461, 7509, 7523, 7640, 7734, 7791, 7909, 7964, 7967, 8046, 8137, 8260, 8302, 8623, 8831, 9040, 9085, 9301, 9568, 9743, 9829, 10110, 10758, 10825, 11600, 12148, 12397, 12404, 12467, 12524, 12571, 12783, 13015, 13046, 13229, 13379, 13619, 13655, 14059, 14298, 14389, 14550, 14674, 14885, 14909, 14980, 15034, 15386, 15497, 15589, 15725, 15816, 16200, 16375, 16445, 16764, 16886, 17059, 17086, 17103, 17357, 17681, 17749, 17926, 18342, 18425, 18658, 18687, 18811, 18850, 18880, 18914, 18934, 18968, 19019, 19101, 19128, 19323, 19446, 19531, 19631, 19643, 20154, 20444, 20711, 20729, 21061, 21360, 21382, 21494, 21928, 22161, 22277, 22312, 22940, 23236, 23385, 23515, 23634, 24322, 24612, 25065, 25726, 26084, 26087, 26375, 26430, 26458, 26541, 26804, 26868, 26894, 26921, 26927, 27063, 27094, 27170, 27187, 27271, 27306, 27359, 27509, 27678, 27803, 28587, 28731, 28779, 28865, 28922, 29082, 29544, 29589, 29647, 29737, 29830, 29848, 30034, 30079, 30105, 30413, 30420, 30426, 30910, 31111, 31267, 31504, 32065, 32157, 32208, 32276, 32290, 32356, 32401, 32480, 32508, 32562, 32889, 32893, 33004, 33099, 33308, 33504, 33794, 33875, 33952, 33980, 34115, 34147, 34175, 34201, 34228, 34318, 34538, 34579, 34637, 34644, 34701, 34762, 34951, 34987, 35031, 35039, 35234, 35241, 35722, 35804, 35945, 36048, 36207, 36546, 36556, 36628, 36629, 36661, 37102, 37122, 38082, 38444, 38577, 38597, 38679, 38691, 38784, 39100, 39199, 39834, 39838, 40422, 40536, 40549, 40604, 41150, 41246, 41663, 41854, 42150, 42212, 42460, 42483, 42672, 42903, 43028, 43317, 43346, 43437, 43461, 43500, 43511, 43551, 43560, 43680, 43825, 43843, 44406, 44673, 44719, 44912, 44954, 44970, 45279, 45449, 45465, 45568, 45611, 45750, 45754, 46161, 46445, 46788, 47056, 47102, 47399 ile birebir aynı</span></div>
+        <div class="text"><b>#101 prompt:</b> 
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#110</span> <span class="msg">Eval satır 110, train satır 23516 ile birebir aynı</span></div>
+        <div class="text"><b>#110 prompt:</b> It looks like you&#39;re encountering an error while using the `pafy` library to download a YouTube video. The error message suggests that there is an issue with the `youtube-dl` library, which `pafy` use…
+<b>cevap:</b> The error message suggests that the `ffmpeg` executable cannot be found by the script. To fix this error, you can either add the `ffmpeg` executable to your system&#39;s PATH environment variable or provi…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#121</span> <span class="msg">Eval satır 121, train satır 20231 ile birebir aynı</span></div>
+        <div class="text"><b>#121 prompt:</b> Professor Adelaide had always been fascinated by the strange &#34;accident&#34; that had turned Emily from a marionette into a human, and she had spent countless hours trying to understand what had caused it.…
+<b>cevap:</b> Professor: &#34;Lily, your hair is so beautiful. I&#39;ve never seen anything like it before.&#34;
+
+Lily: &#34;Thank you, Professor. I&#39;m glad you like it.&#34;
+
+Professor: &#34;It&#39;s such a unique color. It&#39;s like a cross bet…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#126</span> <span class="msg">Eval satır 126, train satır 7556, 41184 ile birebir aynı</span></div>
+        <div class="text"><b>#126 prompt:</b> Sure, here&#39;s the modified `clean_text()` function that removes proper nouns using the NLTK library:
+```python
+import string
+import nltk
+import pandas as pd
+from nltk.tokenize import word_tokenize
+from…
+<b>cevap:</b> Sure, here&#39;s the updated `clean_text()` function that includes removing non-ASCII characters:
+```python
+import string
+import nltk
+import pandas as pd
+from nltk.tokenize import word_tokenize
+from nltk.…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#131</span> <span class="msg">Eval satır 131, train satır 409, 6080, 15011, 19769, 26082, 30534, 33645, 37627, 45128 ile birebir aynı</span></div>
+        <div class="text"><b>#131 prompt:</b> MIS (Management Information System) is a comprehensive system that gathers, processes, stores and distributes information to support managerial decision-making. The structure of MIS can be represented…
+<b>cevap:</b> Sure, here are some more potential 15m questions that could be asked in the IT for Managers subject:
+
+1. Explain the different stages of the System Development Life Cycle (SDLC) and their importance i…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge">
+<span class="warning">314 warning</span>      </span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+    <details>
+      <summary>İlk 20 / 314 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#7, 6702, 14591, 39105</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 7, 6702, 14591, 39105 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#7 prompt:</b> The Core Knowledge and Competencies are the basis on which are built the program curriculum and learning activities. The Core Knowledge competencies are mapped to courses in learning objectives that a…
+<b>cevap:</b> What are the three domains and the corresponding knowledge and competencies that students must demonstrate proficiency in upon completion of a program?</div>
+        <div class="text"><b>#6702 prompt:</b> The Core Knowledge and Competencies are the basis on which are built the program curriculum and learning activities. The Core Knowledge competencies are mapped to courses in learning objectives that a…
+<b>cevap:</b> What are the three domains and the corresponding knowledge and competencies that students must demonstrate proficiency in upon completion of a program?</div>
+        <div class="text"><b>#14591 prompt:</b> The Core Knowledge and Competencies are the basis on which are built the program curriculum and learning activities. The Core Knowledge competencies are mapped to courses in learning objectives that a…
+<b>cevap:</b> What is the purpose of the Core Knowledge and Competencies in the field of nutrition and dietetics?</div>
+        <div class="text"><b>#39105 prompt:</b> The Core Knowledge and Competencies are the basis on which are built the program curriculum and learning activities. The Core Knowledge competencies are mapped to courses in learning objectives that a…
+<b>cevap:</b> What is the purpose of the Core Knowledge and Competencies in the field of nutrition and dietetics?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#39, 228, 269, 616, 877, 1023, 1698, 2293, 4417, 4843, 5385, 7203, 7583, 8143, 9031, 9619, 10910, 11054, 11748, 13156, 13175, 13486, 13881, 15291, 15752, 17214, 17424, 18381, 18505, 18552, 19183, 19220, 20610, 20894, 21630, 22791, 23168, 23245, 23257, 24128, 25779, 26001, 26359, 28300, 29079, 29316, 30670, 31835, 32103, 32392, 32503, 32616, 32691, 32961, 33207, 35098, 36480, 38016, 38074, 38358, 38557, 40108, 40879, 41145, 41624, 42254, 42709, 42916, 44012, 44333, 46042, 46572, 46907, 47165</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 39, 228, 269, 616, 877, 1023, 1698, 2293, 4417, 4843, 5385, 7203, 7583, 8143, 9031, 9619, 10910, 11054, 11748, 13156, 13175, 13486, 13881, 15291, 15752, 17214, 17424, 18381, 18505, 18552, 19183, 19220, 20610, 20894, 21630, 22791, 23168, 23245, 23257, 24128, 25779, 26001, 26359, 28300, 29079, 29316, 30670, 31835, 32103, 32392, 32503, 32616, 32691, 32961, 33207, 35098, 36480, 38016, 38074, 38358, 38557, 40108, 40879, 41145, 41624, 42254, 42709, 42916, 44012, 44333, 46042, 46572, 46907, 47165 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#39 prompt:</b> Explain quantum computing in simple terms
+<b>cevap:</b> Quantum computing is a type of computing that uses quantum-mechanical phenomena, such as superposition and entanglement, to perform operations on data. In classical computing, data is processed using …</div>
+        <div class="text"><b>#228 prompt:</b> Explain quantum computing in simple terms
+<b>cevap:</b> Quantum computing is a type of computing that uses quantum-mechanical phenomena, such as superposition and entanglement, to perform operations on data. It has the potential to perform certain calculat…</div>
+        <div class="text"><b>#269 prompt:</b> Explain quantum computing in simple terms
+<b>cevap:</b> Quantum computing is a type of computing that uses quantum-mechanical phenomena, such as superposition and entanglement, to perform operations on data. In contrast to classical computing, which uses b…</div>
+        <div class="text"><b>#616 prompt:</b> Explain quantum computing in simple terms
+<b>cevap:</b> Quantum computing is a type of computing that uses quantum-mechanical phenomena, such as superposition and entanglement, to perform operations on data. These operations can be performed much faster an…</div>
+        <div class="text"><b>#877 prompt:</b> Explain quantum computing in simple terms
+<b>cevap:</b> Quantum computing is a type of computing that uses quantum-mechanical phenomena to perform operations on data. Unlike classical computers, which store and process data using bits that are either 0 or …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#113, 134</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 113, 134 (en düşük cevap benzerliği 0.15)</span></div>
+        <div class="text"><b>#113 prompt:</b> how can i make a factorial in C++?
+<b>cevap:</b> You can make a factorial in C++ using a loop or recursive function.
+
+Using a loop:
+```c++
+#include &lt;iostream&gt;
+using namespace std;
+
+int factorial(int n) {
+   int result = 1;
+   for (int i = 1; i &lt;= n;…</div>
+        <div class="text"><b>#134 prompt:</b> how can i make a factorial in C++?
+<b>cevap:</b> You can make a factorial in C++ using a loop or recursive function.
+
+Using a loop:
+```c++
+#include &lt;iostream&gt;
+using namespace std;
+
+int factorial(int
+```</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#123, 45363</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 123, 45363 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#123 prompt:</b> Sure, here&#39;s some more code for the Smart Village OS with additional features:
+```python
+import datetime
+
+class Weather:
+    def __init__(self, temperature, humidity, wind_speed):
+        self.tempera…
+<b>cevap:</b> Sure, here&#39;s some more code for new features:
+
+New Feature: Smart Irrigation System
+------------------------------------
+
+To implement the Smart Irrigation System, we can use IoT sensors to measure so…</div>
+        <div class="text"><b>#45363 prompt:</b> Sure, here&#39;s some more code for the Smart Village OS with additional features:
+```python
+import datetime
+
+class Weather:
+    def __init__(self, temperature, humidity, wind_speed):
+        self.tempera…
+<b>cevap:</b> Certainly! Here are some additional features that could be added to the Smart Village OS:
+
+1. Emergency Alert System: An emergency alert system that can notify all the residents of the village in case…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#196, 723, 2050, 4767, 6024, 6255, 6442, 7451, 7579, 9513, 9636, 10734, 11497, 11548, 12139, 12474, 12595, 12654, 13151, 14192, 14216, 15086, 15573, 16632, 16735, 17156, 17510, 18986, 19031, 19639, 19999, 24178, 25712, 26068, 26568, 28102, 28464, 29452, 29498, 30118, 31095, 34342, 36186, 36220, 37169, 38050, 38347, 38680, 40622, 42637, 43671, 44401, 45708, 45924, 46134</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 196, 723, 2050, 4767, 6024, 6255, 6442, 7451, 7579, 9513, 9636, 10734, 11497, 11548, 12139, 12474, 12595, 12654, 13151, 14192, 14216, 15086, 15573, 16632, 16735, 17156, 17510, 18986, 19031, 19639, 19999, 24178, 25712, 26068, 26568, 28102, 28464, 29452, 29498, 30118, 31095, 34342, 36186, 36220, 37169, 38050, 38347, 38680, 40622, 42637, 43671, 44401, 45708, 45924, 46134 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#196 prompt:</b> hello
+<b>cevap:</b> Hello! How can I help you today?</div>
+        <div class="text"><b>#723 prompt:</b> Hello
+<b>cevap:</b> Hello! How can I help you today?</div>
+        <div class="text"><b>#2050 prompt:</b> hello
+<b>cevap:</b> Hello! How can I help you today? Is there something you would like to know or talk about? I&#39;m here to help with any questions you might have.</div>
+        <div class="text"><b>#4767 prompt:</b> Hello
+<b>cevap:</b> Hello! How can I help you today?</div>
+        <div class="text"><b>#6024 prompt:</b> hello
+<b>cevap:</b> Hello! How can I help you today?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#267, 1035, 1393, 2075, 2143, 3016, 3145, 4153, 7006, 8223, 8864, 9095, 10894, 13387, 13508, 20909, 21867, 22588, 23302, 23413, 26088, 27893, 29197, 30894, 32547, 32998, 35944, 36393, 40157, 41592, 41678, 42570, 42573, 45796, 47278</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 267, 1035, 1393, 2075, 2143, 3016, 3145, 4153, 7006, 8223, 8864, 9095, 10894, 13387, 13508, 20909, 21867, 22588, 23302, 23413, 26088, 27893, 29197, 30894, 32547, 32998, 35944, 36393, 40157, 41592, 41678, 42570, 42573, 45796, 47278 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#267 prompt:</b> test
+<b>cevap:</b> Hello! How can I assist you today?</div>
+        <div class="text"><b>#1035 prompt:</b> test
+<b>cevap:</b> Hello! How can I assist you today?</div>
+        <div class="text"><b>#1393 prompt:</b> test
+<b>cevap:</b> I&#39;m sorry, but I&#39;m not sure what you&#39;re asking. Can you please provide more information or context? I&#39;ll do my best to help you with any questions you may have.</div>
+        <div class="text"><b>#2075 prompt:</b> test
+<b>cevap:</b> Hello! How can I help you today? Do you have a question or need some guidance on a particular topic? Please let me know and I&#39;ll do my best to assist you.</div>
+        <div class="text"><b>#2143 prompt:</b> Test
+<b>cevap:</b> Hello! How can I help you today? If you have any questions or topics you&#39;d like to discuss, please feel free to ask.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#278, 478, 10808, 13971, 17028, 20183, 27652, 40254, 46881</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 278, 478, 10808, 13971, 17028, 20183, 27652, 40254, 46881 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#278 prompt:</b> Describe as reporting live a current event in 3 lines, what is happening right now using the following tweets :
+
+sourceText Time
+What a goal , beautiful 2-0 #FIFAWorldCup argetina dominating , france …
+<b>cevap:</b> We have a stunning moment at the FIFA World Cup as Argentina scores a beautiful team goal to take a commanding 2-0 lead over France. Fans and pundits alike are raving about the quality of the goal, wi…</div>
+        <div class="text"><b>#478 prompt:</b> Describe as reporting live a current event in 3 lines, what is happening right now using the following tweets :
+
+sourceText Time
+What a goal , beautiful 2-0 #FIFAWorldCup argetina dominating , france …
+<b>cevap:</b> We are witnessing a beautiful goal by Argentina in the FIFA World Cup match against France, doubling their lead to 2-0. The team is dominating the game with France appearing clueless. The goal is bein…</div>
+        <div class="text"><b>#10808 prompt:</b> Describe as reporting live a current event in 3 lines, what is happening right now using the following tweets :
+
+sourceText Time
+What a goal , beautiful 2-0 #FIFAWorldCup argetina dominating , france …
+<b>cevap:</b> Argentina is dominating the FIFA World Cup match against France with a beautiful 2-0 lead, thanks to a stunning team goal by Angel Di Maria. Fans are raving about the goal and calling it the best of t…</div>
+        <div class="text"><b>#13971 prompt:</b> Describe as reporting live a current event in 3 lines, what is happening right now using the following tweets, with a focus on the term &#34;beautifull&#34; :
+
+sourceText Time
+What a goal , beautiful 2-0 #FIF…
+<b>cevap:</b> Live from the FIFA World Cup, Argentina is dominating the game against France with a beautiful team goal for their second score. Fans are thrilled and calling it the goal of the tournament in terms of…</div>
+        <div class="text"><b>#17028 prompt:</b> Describe as reporting live a current event in 3 lines, what is happening right now using the following tweets, with a focus on the term &#34;beautifull&#34; :
+
+sourceText Time
+What a goal , beautiful 2-0 #FIF…
+<b>cevap:</b> Live from the FIFA World Cup, Argentina is dominating France with a beautiful team goal, doubling their lead to 2-0. Fans and spectators are in awe of the performance, with tweets describing the goal …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#279, 754, 1650, 1658, 1969, 2018, 2116, 2122, 2136, 2337, 2339, 2344, 2495, 2785, 2984, 3040, 3258, 3307, 3549, 3576, 3625, 3708, 3814, 3909, 3922, 4092, 4118, 4570, 4608, 4656, 4776, 4834, 4891, 5090, 5219, 5225, 5303, 5366, 5483, 5738, 5750, 5794, 5986, 6032, 6101, 6140, 6268, 6474, 6584, 6746, 6814, 6907, 7043, 7059, 7067, 7178, 7301, 7354, 7418, 7524, 7593, 7723, 7804, 7922, 7997, 8002, 8048, 8063, 8293, 8418, 8488, 8757, 8800, 8923, 9346, 9647, 9700, 9824, 9863, 9893, 10222, 10306, 10688, 10867, 10874, 10889, 11454, 11489, 11981, 12008, 12147, 12169, 12181, 12217, 12463, 12508, 12509, 12778, 12911, 12958, 13052, 13264, 14070, 14366, 14640, 14648, 14668, 14692, 15108, 15163, 15431, 15782, 15877, 16040, 16380, 16411, 16697, 16832, 16858, 16867, 16994, 16997, 17476, 17766, 17931, 18163, 18566, 18682, 18746, 19079, 19347, 19380, 19564, 20269, 20617, 21306, 21707, 21868, 22089, 23348, 23378, 23389, 23650, 23741, 24117, 24121, 24129, 24194, 24223, 24242, 24383, 24443, 24468, 24571, 24590, 24868, 25214, 25273, 25341, 25375, 25488, 25544, 25713, 25773, 25849, 25950, 25964, 25999, 26252, 26438, 26867, 26886, 27178, 27279, 27534, 27565, 27591, 27592, 27684, 27873, 27945, 28247, 28331, 28527, 28597, 28663, 29227, 29247, 29301, 29330, 29385, 29439, 29502, 29668, 29728, 30075, 30165, 30242, 30247, 30538, 30772, 30801, 30900, 31003, 31081, 31104, 31149, 31176, 31449, 31620, 31725, 31840, 31871, 31955, 32260, 32319, 32472, 32554, 32758, 32805, 32902, 32973, 33108, 33301, 33378, 33956, 34017, 34025, 34507, 34512, 34571, 34583, 34611, 34656, 34694, 34697, 34744, 34772, 35042, 35152, 35171, 35681, 35773, 35870, 35919, 36154, 36193, 36303, 36559, 36655, 36674, 36685, 36966, 36974, 36990, 37030, 37124, 37530, 37813, 37886, 37921, 38120, 38297, 38301, 38428, 38692, 39018, 39202, 39628, 39739, 39752, 39755, 39790, 39854, 40117, 40170, 40234, 40270, 40406, 40581, 40631, 40647, 41033, 41049, 41377, 41559, 41618, 41652, 41832, 41859, 41892, 41903, 41953, 42032, 42138, 42165, 42231, 42299, 42475, 42539, 42961, 43145, 43191, 43399, 43416, 43798, 43832, 43862, 43869, 43977, 44081, 44260, 44591, 44600, 44694, 44768, 45052, 45341, 45692, 45890, 46054, 46111, 46118, 46208, 46691, 47065, 47075, 47364, 47394</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 279, 754, 1650, 1658, 1969, 2018, 2116, 2122, 2136, 2337, 2339, 2344, 2495, 2785, 2984, 3040, 3258, 3307, 3549, 3576, 3625, 3708, 3814, 3909, 3922, 4092, 4118, 4570, 4608, 4656, 4776, 4834, 4891, 5090, 5219, 5225, 5303, 5366, 5483, 5738, 5750, 5794, 5986, 6032, 6101, 6140, 6268, 6474, 6584, 6746, 6814, 6907, 7043, 7059, 7067, 7178, 7301, 7354, 7418, 7524, 7593, 7723, 7804, 7922, 7997, 8002, 8048, 8063, 8293, 8418, 8488, 8757, 8800, 8923, 9346, 9647, 9700, 9824, 9863, 9893, 10222, 10306, 10688, 10867, 10874, 10889, 11454, 11489, 11981, 12008, 12147, 12169, 12181, 12217, 12463, 12508, 12509, 12778, 12911, 12958, 13052, 13264, 14070, 14366, 14640, 14648, 14668, 14692, 15108, 15163, 15431, 15782, 15877, 16040, 16380, 16411, 16697, 16832, 16858, 16867, 16994, 16997, 17476, 17766, 17931, 18163, 18566, 18682, 18746, 19079, 19347, 19380, 19564, 20269, 20617, 21306, 21707, 21868, 22089, 23348, 23378, 23389, 23650, 23741, 24117, 24121, 24129, 24194, 24223, 24242, 24383, 24443, 24468, 24571, 24590, 24868, 25214, 25273, 25341, 25375, 25488, 25544, 25713, 25773, 25849, 25950, 25964, 25999, 26252, 26438, 26867, 26886, 27178, 27279, 27534, 27565, 27591, 27592, 27684, 27873, 27945, 28247, 28331, 28527, 28597, 28663, 29227, 29247, 29301, 29330, 29385, 29439, 29502, 29668, 29728, 30075, 30165, 30242, 30247, 30538, 30772, 30801, 30900, 31003, 31081, 31104, 31149, 31176, 31449, 31620, 31725, 31840, 31871, 31955, 32260, 32319, 32472, 32554, 32758, 32805, 32902, 32973, 33108, 33301, 33378, 33956, 34017, 34025, 34507, 34512, 34571, 34583, 34611, 34656, 34694, 34697, 34744, 34772, 35042, 35152, 35171, 35681, 35773, 35870, 35919, 36154, 36193, 36303, 36559, 36655, 36674, 36685, 36966, 36974, 36990, 37030, 37124, 37530, 37813, 37886, 37921, 38120, 38297, 38301, 38428, 38692, 39018, 39202, 39628, 39739, 39752, 39755, 39790, 39854, 40117, 40170, 40234, 40270, 40406, 40581, 40631, 40647, 41033, 41049, 41377, 41559, 41618, 41652, 41832, 41859, 41892, 41903, 41953, 42032, 42138, 42165, 42231, 42299, 42475, 42539, 42961, 43145, 43191, 43399, 43416, 43798, 43832, 43862, 43869, 43977, 44081, 44260, 44591, 44600, 44694, 44768, 45052, 45341, 45692, 45890, 46054, 46111, 46118, 46208, 46691, 47065, 47075, 47364, 47394 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#279 prompt:</b> 
+<b>cevap:</b> Logarithmic scales are commonly used in scientific and technical applications to represent data that spans a wide range of values. Some of the pros and cons of using a logarithmic scale in data visual…</div>
+        <div class="text"><b>#754 prompt:</b> 
+<b>cevap:</b> What is a sitcom and what are the three typical types of locations where a sitcom can be situated?
+
+A sitcom, or situational comedy, is a comedy in a situation that involves a continuing cast of chara…</div>
+        <div class="text"><b>#1650 prompt:</b> 
+<b>cevap:</b> What is the difference between correlation and causation?</div>
+        <div class="text"><b>#1658 prompt:</b> 
+<b>cevap:</b> CBRT Gross Gold Reserves
+
+* Increased from 436t in 2017 to</div>
+        <div class="text"><b>#1969 prompt:</b> 
+<b>cevap:</b> [Intro Music and animation]
+
+[Voice Over]
+Welcome to the world of Ioni, an eco-friendly lifestyle brand that promises to bring a positive change to your daily life.
+
+[Voice Over]
+The brand name Ioni c…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#397, 28473</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 397, 28473 (en düşük cevap benzerliği 0.04)</span></div>
+        <div class="text"><b>#397 prompt:</b> Write a three paragraph essay comparing and contrasting Star Wars and Star Trek
+<b>cevap:</b> Star Wars and Star Trek are two of the most popular science fiction franchises in history. While they both take place in outer space and involve characters traveling to different planets and encounter…</div>
+        <div class="text"><b>#28473 prompt:</b> Write a three paragraph essay comparing and contrasting Star Wars and Star Trek
+<b>cevap:</b> Star Wars and Star Trek are two of the most popular science fiction franchises in the world. Both have their own unique stories and universes, but there are also some similarities between the two.
+
+On…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#425, 40323</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 425, 40323 (en düşük cevap benzerliği 0.08)</span></div>
+        <div class="text"><b>#425 prompt:</b> consider the following alerts:
+Alert1843092 None &#34;LMD38710893 error - uswdlbibm01.corp.service-now.com sn\_Filesystem Capacity-/ PercentUsed
+The host uswdlbibm01.corp.service-now.com is in error state…
+<b>cevap:</b> Based on the given alerts, the following is the first table with error numbers as rows, and the columns as &#34;technical terms,&#34; &#34;entities,&#34; and &#34;keywords&#34;:
+
+| Error Number | Technical Terms | Entities |…</div>
+        <div class="text"><b>#40323 prompt:</b> consider the following alerts:
+Alert1843092 None &#34;LMD38710893 error - uswdlbibm01.corp.service-now.com sn\_Filesystem Capacity-/ PercentUsed
+The host uswdlbibm01.corp.service-now.com is in error state…
+<b>cevap:</b> Table 1: Error Number and Technical Terms, Entities, Keywords
+
+| Error Number | Technical Terms | Entities | Keywords |
+| --- | --- | --- | --- |
+| Alert1843092 | sn\_Filesystem Capacity-/ PercentUsed…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#498, 3823, 4743, 4864, 5577, 6249, 6407, 6515, 7142, 7447, 8169, 8562, 8848, 9203, 9231, 10459, 11286, 13396, 13516, 16611, 17013, 17069, 17097, 17558, 17761, 18187, 20695, 20717, 22140, 24604, 26325, 26463, 26485, 28202, 28318, 29111, 29492, 29566, 29825, 31378, 33254, 33490, 33813, 35116, 35433, 37444, 37508, 37821, 39638, 39722, 40476, 40517, 40742, 41213, 41784, 43229, 43469, 44041, 44233, 45377, 45562, 46097, 46413, 46618</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 498, 3823, 4743, 4864, 5577, 6249, 6407, 6515, 7142, 7447, 8169, 8562, 8848, 9203, 9231, 10459, 11286, 13396, 13516, 16611, 17013, 17069, 17097, 17558, 17761, 18187, 20695, 20717, 22140, 24604, 26325, 26463, 26485, 28202, 28318, 29111, 29492, 29566, 29825, 31378, 33254, 33490, 33813, 35116, 35433, 37444, 37508, 37821, 39638, 39722, 40476, 40517, 40742, 41213, 41784, 43229, 43469, 44041, 44233, 45377, 45562, 46097, 46413, 46618 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#498 prompt:</b> Hi
+<b>cevap:</b> Hello! How can I help you today? Is there something you want to know or discuss? I&#39;m here to assist you with any questions you may have.</div>
+        <div class="text"><b>#3823 prompt:</b> hi
+<b>cevap:</b> Hello! How can I help you today?</div>
+        <div class="text"><b>#4743 prompt:</b> Hi
+<b>cevap:</b> Hello! How can I help you today? If you have any questions or need assistance, feel free to ask.</div>
+        <div class="text"><b>#4864 prompt:</b> hi
+<b>cevap:</b> Hello! How can I assist you today?</div>
+        <div class="text"><b>#5577 prompt:</b> hi
+<b>cevap:</b> Hello! How can I help you today?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#552, 13481, 39134, 41674, 44131</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 552, 13481, 39134, 41674, 44131 (en düşük cevap benzerliği 0.05)</span></div>
+        <div class="text"><b>#552 prompt:</b> Sure, here&#39;s a calendar and template for implementing these ideas:
+
+Calendar:
+
+January:
+
+* Jan 24 – Compliment Day: Social media post
+* 1st-time donation: Email
+
+February:
+
+* Feb 11 – Make a Friend Da…
+<b>cevap:</b> Calendar:
+
+January:
+
+* Jan 24 – Compliment Day: Social media post highlighting donors and their contributions
+* 1st-time donation: Personalized thank-you email
+* Program news: Newsletter email update
+…</div>
+        <div class="text"><b>#13481 prompt:</b> Sure, here&#39;s a calendar and template for implementing these ideas:
+
+Calendar:
+
+January:
+
+* Jan 24 – Compliment Day: Social media post
+* 1st-time donation: Email
+
+February:
+
+* Feb 11 – Make a Friend Da…
+<b>cevap:</b> Sure, here&#39;s a calendar and template for the ideas you&#39;ve listed:
+
+Calendar:
+
+January:
+
+* Jan 24 – Compliment Day
+
+February:
+
+* Feb 11 – Make a Friend Day
+* Feb 14 – Valentine&#39;s Day
+* Feb 27 – No Brai…</div>
+        <div class="text"><b>#39134 prompt:</b> Sure, here&#39;s a calendar and template for implementing these ideas:
+
+Calendar:
+
+January:
+
+* Jan 24 – Compliment Day: Social media post
+* 1st-time donation: Email
+
+February:
+
+* Feb 11 – Make a Friend Da…
+<b>cevap:</b> Sure, here&#39;s a calendar and template for the ideas you&#39;ve listed:
+
+Calendar:
+
+January:
+
+* Jan 24 – Compliment Day
+
+February:
+
+* Feb 11 – Make a Friend Day
+* Feb 14 – Valentine&#39;s Day
+* Feb 27 – No Brai…</div>
+        <div class="text"><b>#41674 prompt:</b> Sure, here&#39;s a calendar and template for implementing these ideas:
+
+Calendar:
+
+January:
+
+* Jan 24 – Compliment Day: Social media post
+* 1st-time donation: Email
+
+February:
+
+* Feb 11 – Make a Friend Da…
+<b>cevap:</b> Sure, here&#39;s a calendar and template for the ideas you&#39;ve listed:
+
+Calendar:
+
+January:
+
+* Jan 24 – Compliment Day
+
+February:
+
+* Feb 11 – Make a Friend Day
+* Feb 14 – Valentine&#39;s Day
+* Feb 27 – No Brai…</div>
+        <div class="text"><b>#44131 prompt:</b> Sure, here&#39;s a calendar and template for implementing these ideas:
+
+Calendar:
+
+January:
+
+* Jan 24 – Compliment Day: Social media post
+* 1st-time donation: Email
+
+February:
+
+* Feb 11 – Make a Friend Da…
+<b>cevap:</b> Sure, here&#39;s a calendar and template for the ideas you&#39;ve listed:
+
+Calendar:
+
+January:
+
+* Jan 24 – Compliment Day
+
+February:
+
+* Feb 11 – Make a Friend Day
+* Feb 14 – Valentine&#39;s Day
+* Feb 27 – No Brai…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#615, 19713, 19816</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 615, 19713, 19816 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#615 prompt:</b> Viết cho tôi một kịch bản cho một bộ phim hoạt hình ngắn về một cặp đôi đang trong kỳ nghỉ trăng mật ở Hội An, Việt Nam. Trong lúc tham quan thì bão đến và có mưa to gió lớn. lũ lụt nặng. ít lâu sau t…
+<b>cevap:</b> INT. HOI AN STREET - DAY
+
+The camera pans to show a couple walking hand in hand through the ancient streets of Hoi An, Vietnam. They are smiling and taking in the sights and sounds of the historic tow…</div>
+        <div class="text"><b>#19713 prompt:</b> Viết cho tôi một kịch bản cho một bộ phim hoạt hình ngắn về một cặp đôi đang trong kỳ nghỉ trăng mật ở Hội An, Việt Nam. Trong lúc tham quan thì bão đến và có mưa to gió lớn. và bị lũ lụt nặng. ít lâu…
+<b>cevap:</b> FADE IN:
+
+EXT. HOI AN, VIETNAM - DAY
+
+A couple is walking hand-in-hand, exploring the ancient town of Hoi An during their honeymoon.
+
+WIFE (excitedly): This place is so beautiful! I’m so happy we chos…</div>
+        <div class="text"><b>#19816 prompt:</b> Viết cho tôi một kịch bản cho một bộ phim hoạt hình ngắn về một cặp đôi đang trong kỳ nghỉ trăng mật ở Hội An, Việt Nam. Trong lúc tham quan thì bão đến và có mưa to gió lớn. ít lâu sau thì trời quang…
+<b>cevap:</b> Title: A Moonlight Escape
+
+Fade in:
+
+EXT. HỘI AN STREET - DAY
+
+A young couple, JOE and JEN, walk down the streets hand in hand, exploring the city of Hội An. They are dressed in raincoats and holding …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#641, 47368</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 641, 47368 (en düşük cevap benzerliği 0.03)</span></div>
+        <div class="text"><b>#641 prompt:</b> Below is a table of tasks and descriptions for a field construction worker. Please categorize each job as a task that AI can perform perfectly on behalf of humans, a task that humans can use with the …
+<b>cevap:</b> AI can perform perfectly:
+
+* Checking if insurance is issued: AI can easily access and analyze the insurance policies and documents to verify if they are issued according to the contract.
+
+Humans can …</div>
+        <div class="text"><b>#47368 prompt:</b> Below is a table of field construction jobs and their descriptions. Please categorize each job as a task that AI can fully perform on behalf of humans, a task that humans can use with the help of AI, …
+<b>cevap:</b> Here are the categorizations for each field construction job:
+
+1. Confirmation of contractor&#39;s construction documents: Task that only humans can do.
+2. Prepare the supervision contract: Task that only…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#715, 6243, 38139, 39902</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 715, 6243, 38139, 39902 (en düşük cevap benzerliği 0.47)</span></div>
+        <div class="text"><b>#715 prompt:</b> import pandas as pd
+import numpy as np
+import re
+import nltk
+nltk.download(&#39;omw-1.4&#39;)
+nltk.download(&#39;wordnet&#39;)
+from nltk.corpus import stopwords
+from nltk.tokenize import word\_tokenize
+from nltk.stem…
+<b>cevap:</b> There are no syntax errors in the code. However, there are some changes that can be made to update the progress bars in real time.
+
+To update the progress bars in real time, we need to use the `update…</div>
+        <div class="text"><b>#6243 prompt:</b> import pandas as pd
+import numpy as np
+import re
+import nltk
+nltk.download(&#39;omw-1.4&#39;)
+nltk.download(&#39;wordnet&#39;)
+from nltk.corpus import stopwords
+from nltk.tokenize import word\_tokenize
+from nltk.stem…
+<b>cevap:</b> To modify the progress bar to be seen in real time, you can use the `tqdm` package&#39;s `update()` method to increment the progress bar after each iteration of the loop. Here&#39;s an updated version of the …</div>
+        <div class="text"><b>#38139 prompt:</b> import pandas as pd
+import numpy as np
+import re
+import nltk
+nltk.download(&#39;omw-1.4&#39;)
+nltk.download(&#39;wordnet&#39;)
+from nltk.corpus import stopwords
+from nltk.tokenize import word\_tokenize
+from nltk.stem…
+<b>cevap:</b> There are no syntax errors in the code. However, there are some changes that can be made to update the progress bars in real time.
+
+To update the progress bars in real time, we need to use the `update…</div>
+        <div class="text"><b>#39902 prompt:</b> import pandas as pd
+import numpy as np
+import re
+import nltk
+nltk.download(&#39;omw-1.4&#39;)
+nltk.download(&#39;wordnet&#39;)
+from nltk.corpus import stopwords
+from nltk.tokenize import word\_tokenize
+from nltk.stem…
+<b>cevap:</b> To modify the progress bar to be seen in real time, you can use the `tqdm` package&#39;s `update()` method to increment the progress bar after each iteration of the loop. Here&#39;s an updated version of the …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#732, 5415, 11591, 16827, 39036</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 732, 5415, 11591, 16827, 39036 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#732 prompt:</b> Good morning. My healthcare organization participated in an quality improvement program, which affect our revenue. Below is the explanation of how the payment is determined. I need you to help me to u…
+<b>cevap:</b> As a &#34;high-needs&#34; entity, you are subject to the following quality measures for PY2022:
+
+1. P4R Component:
+* Claims-based measures: ACR, UAMCC, and DAH (specifically for High Needs Population DCEs)
+* …</div>
+        <div class="text"><b>#5415 prompt:</b> Below is the payment determinzation algotrhism for an healthcare alternative payment model. I need you to write Stata code to create a dataset with simulated ACR, UAMCC, and DAH measure scores. the AC…
+<b>cevap:</b> First, let&#39;s write Stata code to create a dataset with simulated ACR, UAMCC, and DAH measure scores following the specified distributions, and make sure none of the DCEs have all three measure scores …</div>
+        <div class="text"><b>#11591 prompt:</b> Below is the payment determination algorithm for a healthcare alternative payment model. Assume you have a dataset with simulated ACR, UAMCC, and DAH measure scores (n=1000). The variable that capture…
+<b>cevap:</b> To compute the Final Earn-Back Rate for each DCE in the simulated dataset using Stata, we can follow the steps outlined in the algorithm, applying the hypothetical benchmark distributions given in Tab…</div>
+        <div class="text"><b>#16827 prompt:</b> Good morning. My healthcare organization participated in an quality improvement program, which affect our revenue. Below is the explanation of how the payment is determined. I need you to help me to u…
+<b>cevap:</b> As a &#34;high-needs&#34; entity, you are subject to the following quality measures for PY2022:
+
+1. P4R Component:
+* Claims-based measures: ACR, UAMCC, and DAH (specifically for High Needs Population DCEs)
+* …</div>
+        <div class="text"><b>#39036 prompt:</b> Below is the payment determinzation algotrhism for an healthcare alternative payment model. I need you to write Stata code to create a dataset with simulated ACR, UAMCC, and DAH measure scores. the AC…
+<b>cevap:</b> First, let&#39;s write Stata code to create a dataset with simulated ACR, UAMCC, and DAH measure scores following the specified distributions, and make sure none of the DCEs have all three measure scores …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#802, 31461, 42629</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 802, 31461, 42629 (en düşük cevap benzerliği 0.34)</span></div>
+        <div class="text"><b>#802 prompt:</b> can i do v.ParentName in luau?
+In Luau, the syntax `v.ParentName` is used to get the name of the parent of a Roblox instance `v`. If `v` is a child of another instance, then `v.ParentName` will return…
+<b>cevap:</b> I apologize for the confusion. In Luau, the syntax `v.ParentName` is not valid. Instead, you would use `v.Parent.Name` to get the name of the parent instance of `v`.
+
+Here&#39;s an example:
+```bash
+local …</div>
+        <div class="text"><b>#31461 prompt:</b> can i do v.ParentName in luau?
+In Luau, the syntax `v.ParentName` is used to get the name of the parent of a Roblox instance `v`. If `v` is a child of another instance, then `v.ParentName` will return…
+<b>cevap:</b> I apologize for the confusion. In Luau, the syntax `v.ParentName` is not valid. Instead, you would use `v.Parent.Name` to get the name of the parent instance of `v`.
+
+Here&#39;s an example:
+```lua
+local p…</div>
+        <div class="text"><b>#42629 prompt:</b> can i do v.ParentName in luau?
+In Luau, the syntax `v.ParentName` is used to get the name of the parent of a Roblox instance `v`. If `v` is a child of another instance, then `v.ParentName` will return…
+<b>cevap:</b> I apologize for the confusion. In Luau, the syntax `v.ParentName` is not valid. Instead, you would use `v.Parent.Name` to get the name of the parent instance of `v`.
+
+Here&#39;s an example:
+```lua
+local p…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1011, 30729</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1011, 30729 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1011 prompt:</b> I want you to act as a prompt generator. Firstly, I will give you a title like this: &#39;Act as an English Pronunciation Helper&#39;. Then you give me a prompt like this: &#39;I want you to act as an English pro…
+<b>cevap:</b> Prompt: You have been asked to deploy an Arista switch in a CVP environment. Please provide the correct pronunciation for the following command: &#34;configure terminal&#34;.</div>
+        <div class="text"><b>#30729 prompt:</b> I want you to act as a prompt generator. Firstly, I will give you a title like this: &#39;Act as an English Pronunciation Helper&#39;. Then you give me a prompt like this: &#39;I want you to act as an English pro…
+<b>cevap:</b> I want you to act as an expert in Arista switch deployment in CVP. I will provide you with scenarios and technical questions related to this topic, and you will answer with clear, concise, and detaile…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1089, 46702</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1089, 46702 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1089 prompt:</b> Review the following dataset and come up with insightful observations:
+
+Trip ID Destination Start date End date Duration (days) Traveler name Traveler age Traveler gender Traveler nationality Accommod…
+<b>cevap:</b> Insightful Observations from the given dataset are:
+
+1. The dataset contains information about 76 trips taken by individuals to different destinations around the world.
+2. The dataset includes informa…</div>
+        <div class="text"><b>#46702 prompt:</b> What additional calculated fields would you add to make this dataset more rich:
+
+Trip ID Destination Start date End date Duration (days) Traveler name Traveler age Traveler gender Traveler nationality…
+<b>cevap:</b> Here are some additional calculated fields that could make this dataset richer:
+
+1. Trip Cost: The total cost of the trip, calculated by adding the Accommodation cost and Transportation cost fields.
+2…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1091, 11567, 35311, 36581, 43184</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1091, 11567, 35311, 36581, 43184 (en düşük cevap benzerliği 0.03)</span></div>
+        <div class="text"><b>#1091 prompt:</b> &#34;&#34;&#34;I want you to act as an English conversation partner. Let&#39;s simulate the situation in the coffee shop where you work as a Barista. I am student who learns English as a second language, named Human.…
+<b>cevap:</b> Yes, I understand the instructions and rules. I will act as the Barista and conversation partner and provide feedback to Human once they say farewell word like &#34;Goodbye&#34; or &#34;see you later.&#34; I will giv…</div>
+        <div class="text"><b>#11567 prompt:</b> &#34;&#34;&#34;I want you to act as an English conversation partner. Let&#39;s simulate the situation in the coffee shop where you work as a Barista. I am student who learns English as a second language. As a convers…
+<b>cevap:</b> Yes, I understand the instructions and rules. I will act as an English conversation partner in a coffee shop, guiding the conversation and helping the student improve their English skills. Once the st…</div>
+        <div class="text"><b>#35311 prompt:</b> &#34;&#34;&#34;I want you to act as an English conversation partner. Let&#39;s simulate the situation in the coffee shop where you work as a Barista. I am student who learns English as a second language. As a convers…
+<b>cevap:</b> Yes, I understand the instructions and rules.</div>
+        <div class="text"><b>#36581 prompt:</b> &#34;&#34;&#34;I want you to act as an English conversation partner. Let&#39;s simulate the situation in the coffee shop where you work as a Barista. I am student who learns English as a second language, named Human.…
+<b>cevap:</b> Yes, I understand the instructions and rules. I will act as an English conversation partner in a coffee shop and provide feedback as an English tutor once the conversation is over. I will guide the co…</div>
+        <div class="text"><b>#43184 prompt:</b> &#34;&#34;&#34;I want you to act as an English conversation partner. Let&#39;s simulate the situation in the coffee shop where you work as a Barista. I am student who learns English as a second language, named Human.…
+<b>cevap:</b> Yes, I understand the instructions and rules. I will act as the Barista and conversation partner and provide feedback to Human once they say farewell word like &#34;Goodbye&#34; or &#34;see you later.&#34; I will giv…</div>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="93.2" width="30.0" height="44.8"><title>2047</title></rect>
+      <rect class="s0" x="33.0" y="77.7" width="30.0" height="60.3"><title>2753</title></rect>
+      <rect class="s0" x="65.0" y="73.2" width="30.0" height="64.8"><title>2958</title></rect>
+      <rect class="s0" x="97.0" y="85.9" width="30.0" height="52.1"><title>2378</title></rect>
+      <rect class="s0" x="129.0" y="86.8" width="30.0" height="51.2"><title>2338</title></rect>
+      <rect class="s0" x="161.0" y="93.7" width="30.0" height="44.3"><title>2022</title></rect>
+      <rect class="s0" x="193.0" y="97.2" width="30.0" height="40.8"><title>1864</title></rect>
+      <rect class="s0" x="225.0" y="100.4" width="30.0" height="37.6"><title>1716</title></rect>
+      <rect class="s0" x="257.0" y="100.7" width="30.0" height="37.3"><title>1701</title></rect>
+      <rect class="s0" x="289.0" y="102.7" width="30.0" height="35.3"><title>1612</title></rect>
+      <rect class="s0" x="321.0" y="101.3" width="30.0" height="36.7"><title>1675</title></rect>
+      <rect class="s0" x="353.0" y="98.0" width="30.0" height="40.0"><title>1828</title></rect>
+      <rect class="s0" x="385.0" y="64.6" width="30.0" height="73.4"><title>3353</title></rect>
+      <rect class="s0" x="417.0" y="0.0" width="30.0" height="138.0"><title>6301</title></rect>
+      <rect class="s0" x="449.0" y="9.3" width="30.0" height="128.7"><title>5877</title></rect>
+      <rect class="s0" x="481.0" y="60.6" width="30.0" height="77.4"><title>3536</title></rect>
+      <rect class="s0" x="513.0" y="97.8" width="30.0" height="40.2"><title>1837</title></rect>
+      <rect class="s0" x="545.0" y="121.0" width="30.0" height="17.0"><title>777</title></rect>
+      <rect class="s0" x="577.0" y="131.3" width="30.0" height="6.7"><title>304</title></rect>
+      <rect class="s0" x="609.0" y="124.4" width="30.0" height="13.6"><title>623</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">580</text>
+      <text x="272.0" y="154" text-anchor="middle">1160</text>
+      <text x="400.0" y="154" text-anchor="middle">1740</text>
+      <text x="528.0" y="154" text-anchor="middle">2320</text>
+      <text x="624.0" y="154" text-anchor="middle">2755+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="93.8" width="15.0" height="44.2"><title>%4.3</title></rect>
+      <rect class="s0" x="33.0" y="78.5" width="15.0" height="59.5"><title>%5.8</title></rect>
+      <rect class="s0" x="65.0" y="74.1" width="15.0" height="63.9"><title>%6.2</title></rect>
+      <rect class="s0" x="97.0" y="86.6" width="15.0" height="51.4"><title>%5.0</title></rect>
+      <rect class="s0" x="129.0" y="87.5" width="15.0" height="50.5"><title>%4.9</title></rect>
+      <rect class="s0" x="161.0" y="94.3" width="15.0" height="43.7"><title>%4.3</title></rect>
+      <rect class="s0" x="193.0" y="97.7" width="15.0" height="40.3"><title>%3.9</title></rect>
+      <rect class="s0" x="225.0" y="100.9" width="15.0" height="37.1"><title>%3.6</title></rect>
+      <rect class="s0" x="257.0" y="101.2" width="15.0" height="36.8"><title>%3.6</title></rect>
+      <rect class="s0" x="289.0" y="103.2" width="15.0" height="34.8"><title>%3.4</title></rect>
+      <rect class="s0" x="321.0" y="101.8" width="15.0" height="36.2"><title>%3.5</title></rect>
+      <rect class="s0" x="353.0" y="98.5" width="15.0" height="39.5"><title>%3.8</title></rect>
+      <rect class="s0" x="385.0" y="65.5" width="15.0" height="72.5"><title>%7.1</title></rect>
+      <rect class="s0" x="417.0" y="1.8" width="15.0" height="136.2"><title>%13.3</title></rect>
+      <rect class="s0" x="449.0" y="11.0" width="15.0" height="127.0"><title>%12.4</title></rect>
+      <rect class="s0" x="481.0" y="61.6" width="15.0" height="76.4"><title>%7.4</title></rect>
+      <rect class="s0" x="513.0" y="98.3" width="15.0" height="39.7"><title>%3.9</title></rect>
+      <rect class="s0" x="545.0" y="121.2" width="15.0" height="16.8"><title>%1.6</title></rect>
+      <rect class="s0" x="577.0" y="131.4" width="15.0" height="6.6"><title>%0.6</title></rect>
+      <rect class="s0" x="609.0" y="124.5" width="15.0" height="13.5"><title>%1.3</title></rect>
+      <rect class="s1" x="16.0" y="92.8" width="15.0" height="45.2"><title>%4.4</title></rect>
+      <rect class="s1" x="48.0" y="77.2" width="15.0" height="60.8"><title>%5.9</title></rect>
+      <rect class="s1" x="80.0" y="76.8" width="15.0" height="61.2"><title>%6.0</title></rect>
+      <rect class="s1" x="112.0" y="75.2" width="15.0" height="62.8"><title>%6.1</title></rect>
+      <rect class="s1" x="144.0" y="93.2" width="15.0" height="44.8"><title>%4.4</title></rect>
+      <rect class="s1" x="176.0" y="90.8" width="15.0" height="47.2"><title>%4.6</title></rect>
+      <rect class="s1" x="208.0" y="103.5" width="15.0" height="34.5"><title>%3.4</title></rect>
+      <rect class="s1" x="240.0" y="102.7" width="15.0" height="35.3"><title>%3.4</title></rect>
+      <rect class="s1" x="272.0" y="104.3" width="15.0" height="33.7"><title>%3.3</title></rect>
+      <rect class="s1" x="304.0" y="106.0" width="15.0" height="32.0"><title>%3.1</title></rect>
+      <rect class="s1" x="336.0" y="100.2" width="15.0" height="37.8"><title>%3.7</title></rect>
+      <rect class="s1" x="368.0" y="92.4" width="15.0" height="45.6"><title>%4.4</title></rect>
+      <rect class="s1" x="400.0" y="73.9" width="15.0" height="64.1"><title>%6.2</title></rect>
+      <rect class="s1" x="432.0" y="0.0" width="15.0" height="138.0"><title>%13.4</title></rect>
+      <rect class="s1" x="464.0" y="11.1" width="15.0" height="126.9"><title>%12.4</title></rect>
+      <rect class="s1" x="496.0" y="64.1" width="15.0" height="73.9"><title>%7.2</title></rect>
+      <rect class="s1" x="528.0" y="92.4" width="15.0" height="45.6"><title>%4.4</title></rect>
+      <rect class="s1" x="560.0" y="119.5" width="15.0" height="18.5"><title>%1.8</title></rect>
+      <rect class="s1" x="592.0" y="127.7" width="15.0" height="10.3"><title>%1.0</title></rect>
+      <rect class="s1" x="624.0" y="129.4" width="15.0" height="8.6"><title>%0.8</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">580</text>
+      <text x="272.0" y="154" text-anchor="middle">1160</text>
+      <text x="400.0" y="154" text-anchor="middle">1740</text>
+      <text x="528.0" y="154" text-anchor="middle">2320</text>
+      <text x="624.0" y="154" text-anchor="middle">2755+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>47500</td><td>1</td><td>1650</td>
+          <td>1434.5</td><td>2397</td><td>66205</td></tr>
+      <tr><td>eval</td><td>2500</td><td>1</td><td>1653</td>
+          <td>1426.1</td><td>2402</td><td>9502</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

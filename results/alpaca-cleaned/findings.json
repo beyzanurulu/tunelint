@@ -1,0 +1,290 @@
+{
+  "train": "results\\alpaca-cleaned\\train.jsonl",
+  "eval": "results\\alpaca-cleaned\\eval.jsonl",
+  "train_lines": 49172,
+  "removed_train": [
+    {
+      "id": 21594,
+      "reasons": [
+        "duplicate: Satır 8120 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 34307,
+      "reasons": [
+        "duplicate: Satır 48 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 48118,
+      "reasons": [
+        "duplicate: Satır 47862 ile birebir aynı"
+      ]
+    }
+  ],
+  "removed_eval": [
+    280,
+    477
+  ],
+  "skipped_checks": {},
+  "findings": [
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        5112
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        5115
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11921
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        12714
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        27876
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        30294
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        30297
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        30950
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        32702
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        33084
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44883
+      ],
+      "message": "Girdi yer tutucu: 'none' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44885
+      ],
+      "message": "Girdi yer tutucu: 'none' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44886
+      ],
+      "message": "Girdi yer tutucu: 'none' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44887
+      ],
+      "message": "Girdi yer tutucu: 'none' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47453
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47456
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47457
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        34307
+      ],
+      "message": "Satır 48 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        21594
+      ],
+      "message": "Satır 8120 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        48118
+      ],
+      "message": "Satır 47862 ile birebir aynı"
+    },
+    {
+      "check": "leakage",
+      "severity": "error",
+      "example_ids": [
+        280
+      ],
+      "message": "Eval satır 280, train satır 49136 ile birebir aynı"
+    },
+    {
+      "check": "leakage",
+      "severity": "error",
+      "example_ids": [
+        477
+      ],
+      "message": "Eval satır 477, train satır 31950 ile yakın tekrar"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        50,
+        85
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 50, 85 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        59,
+        1343
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 59, 1343 (en düşük cevap benzerliği 0.10)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        327,
+        8140
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 327, 8140 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        733,
+        20309
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 733, 20309 (en düşük cevap benzerliği 0.10)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        847,
+        24279
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 847, 24279 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        5695,
+        20144
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 5695, 20144 (en düşük cevap benzerliği 0.08)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        6705,
+        7133,
+        7970
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 6705, 7133, 7970 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        15762,
+        34590
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 15762, 34590 (en düşük cevap benzerliği 0.06)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        17167,
+        43893
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 17167, 43893 (en düşük cevap benzerliği 0.01)"
+    }
+  ]
+}

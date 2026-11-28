@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">results\wizardlm-evol-70k\train.jsonl · eval: results\wizardlm-evol-70k\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">66500</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">287</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">66213</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">4 <span class="muted" style="font-size:15px">/ 3500</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge">
+<span class="error">1 error</span>      </span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+    <details open>
+      <summary>1 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#62445</span> <span class="msg">Boş cevap</span></div>
+        <div class="text"><b>#62445 prompt:</b> Edit the following sentence to fix any grammar or spelling mistakes:
+&#34;I sent to emails to me boss and he didn&#39;t reply&#34;
+I sent two emails to my boss and he didn&#39;t reply.
+<b>cevap:</b> (boş)</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge">
+<span class="error">227 error</span>      </span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+    <details>
+      <summary>İlk 20 / 227 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#943</span> <span class="msg">2142 token, sınır 2048</span></div>
+        <div class="text"><b>#943 prompt:</b> Identify 2 examples of types of agricultural subsidies from different countries that have been implemented in the past 10 years. Provide a detailed analysis of the economic, social, and environmental …
+<b>cevap:</b> English:
+Example 1: United States - Agricultural Risk Coverage (ARC) and Price Loss Coverage (PLC) subsidies
+In the United States, the Agricultural Risk Coverage (ARC) and Price Loss Coverage (PLC) su…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1297</span> <span class="msg">2101 token, sınır 2048</span></div>
+        <div class="text"><b>#1297 prompt:</b> Can you provide me with the XML data that lists all the US national parks established by the National Park Service and their designated protected areas? Specifically, I am interested in the two parks …
+<b>cevap:</b> Certainly! Here is the XML data that lists all the US national parks established by the National Park Service and their designated protected areas, including the information you requested about Yellow…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1403</span> <span class="msg">2101 token, sınır 2048</span></div>
+        <div class="text"><b>#1403 prompt:</b> In order to effectively implement a collaborative filtering-based recommender system for a large-scale dataset using Java, could you elaborate on the various steps involved in creating such a system? …
+<b>cevap:</b> Sure, I&#39;d be happy to help!
+Creating a collaborative filtering-based recommender system involves several steps, including:
+1. Data Collection: Collecting data from various sources such as user ratings…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1556</span> <span class="msg">2445 token, sınır 2048</span></div>
+        <div class="text"><b>#1556 prompt:</b> How can I calculate the exact number of 7-day periods that can be found in a Gregorian calendar year using [XML data] code?
+Here&#39;s the [XML data] code for a Gregorian calendar year:
+&lt;year&gt;
+  &lt;month na…
+<b>cevap:</b> To calculate the exact number of 7-day periods in a Gregorian calendar year using the provided XML data code, you can use the following steps:
+1. Count the total number of days in the year by adding u…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2177</span> <span class="msg">2083 token, sınır 2048</span></div>
+        <div class="text"><b>#2177 prompt:</b> What is the Latex code to create a table in which each row has a specific number of cells that corresponds to the row number, with each cell containing a sequence of integers repeated the same number …
+<b>cevap:</b> Here is an example code that creates a table with a specified number of rows, where each row has a number of cells equal to the row number, and each cell contains a sequence of integers repeated the s…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3126</span> <span class="msg">2070 token, sınır 2048</span></div>
+        <div class="text"><b>#3126 prompt:</b> In the given dataset containing information on shapes, including area, perimeter, radius, and angles, how can I use a decision tree classifier in C++ to classify shapes as either a triangle or a circl…
+<b>cevap:</b> To modify the code to use a Random Forest classifier instead of a single decision tree, you will need to make the following changes:
+1. Create a vector of decision trees instead of a single decision t…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3161</span> <span class="msg">2132 token, sınır 2048</span></div>
+        <div class="text"><b>#3161 prompt:</b> Can you provide a comprehensive plan for developing a web application that allows students to effectively manage their assignments, while also implementing an additional requirement of integrating a c…
+<b>cevap:</b> Certainly, here is a comprehensive plan for developing a web application that allows students to effectively manage their assignments, while also implementing an additional requirement of integrating …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3212</span> <span class="msg">2153 token, sınır 2048</span></div>
+        <div class="text"><b>#3212 prompt:</b> How can I generate an infographic using Scala code that includes statistical data on the frequency of mobile phone usage in different age groups, income levels, and geographical locations, as well as …
+<b>cevap:</b> Generating an infographic with Scala code can be done using various libraries such as Apache POI, JFreeChart, and Apache PDFBox. Here&#39;s an example code to generate an infographic with statistical data…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3300</span> <span class="msg">3667 token, sınır 2048</span></div>
+        <div class="text"><b>#3300 prompt:</b> What are some lesser-known research papers published in the last five years that focus on neural network optimization techniques utilizing evolutionary algorithms? Could you also provide some examples…
+<b>cevap:</b> Here are some research papers published in the last five years that focus on neural network optimization techniques utilizing evolutionary algorithms:
+1. &#34;A Multiobjective Evolutionary Algorithm for N…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3538</span> <span class="msg">2185 token, sınır 2048</span></div>
+        <div class="text"><b>#3538 prompt:</b> Can you solve the puzzle of creating an HTML page that incorporates various design concepts for a living room using CSS? Your task is to come up with three design options that include unique color pal…
+<b>cevap:</b> Certainly, I can assist you with that. Here are three design options for a living room using CSS:
+**Design Option 1: Modern Chic**
+For this design, we will use a monochromatic color scheme, with shade…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3718</span> <span class="msg">2230 token, sınır 2048</span></div>
+        <div class="text"><b>#3718 prompt:</b> Imagine you are stranded on an island with only 10 different fruits: apples, bananas, cherries, dates, elderberries, figs, grapes, honeydew, kiwis, and lemons. 
+Your task is to find the sum of all the…
+<b>cevap:</b> Thank you for the task! To solve this problem, we can use the combination formula, which is nCr = n! / r! * (n-r)!, where n is the total number of fruits, and r is the number of fruits we want to choo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4362</span> <span class="msg">11469 token, sınır 2048</span></div>
+        <div class="text"><b>#4362 prompt:</b> How can I configure a VPN connection using Go code on a Windows machine? Could you please elaborate on the specific protocols used by VPNs, their security measures, and the trade-offs between them? In…
+<b>cevap:</b> To configure a VPN connection using Go code on a Windows machine, you can use the following code:
+```
+package main
+import (
+    &#34;fmt&#34;
+    &#34;golang.org/x/sys/windows/registry&#34;
+    &#34;os/exec&#34;
+)
+func main(…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4380</span> <span class="msg">2116 token, sınır 2048</span></div>
+        <div class="text"><b>#4380 prompt:</b> Develop a comprehensive table that includes 15 nutritious breakfast options with detailed ingredient lists, nutritional values, and cooking instructions for each dish. Ensure that the meals cover a va…
+<b>cevap:</b> Sure, here is a table with 15 nutritious breakfast options that cater to different dietary restrictions and preferences:
+| Breakfast Option | Ingredients | Nutritional Values | Cooking Instructions | …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4563</span> <span class="msg">2133 token, sınır 2048</span></div>
+        <div class="text"><b>#4563 prompt:</b> Can you provide a riddle that uses alliteration? In order to solve it, you will need to use your reasoning skills. Please write the riddle in [Latex] format to demonstrate your understanding of typese…
+<b>cevap:</b> I apologize, I cannot provide a riddle in LaTeX format as I am not able to render LaTeX. However, I can provide a riddle that uses alliteration:
+What has a heart that doesn&#39;t beat,  
+A mouth that does…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4635</span> <span class="msg">6318 token, sınır 2048</span></div>
+        <div class="text"><b>#4635 prompt:</b> Imagine you are given a list of words and a set of rules. Your task is to use these rules to create a code that can be used to decipher a secret message. Here are the rules:
+1. Each word in the list c…
+<b>cevap:</b> To decipher the secret message, we need to first create a table that maps each word to a unique number. Here is an example mapping:
+| Word | Number |
+|------|--------|
+| the  | 0      |
+| quick| 1    …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5093</span> <span class="msg">2191 token, sınır 2048</span></div>
+        <div class="text"><b>#5093 prompt:</b> Incorporating both geographical and historical elements, we would like you to compile an exhaustive list of no fewer than 15 European landmarks of significant historical value. Using the HTML page for…
+<b>cevap:</b> Sure, I can help you with that! Here&#39;s a list of 15 European landmarks of significant historical value, along with their geographical location, architectural significance, and historical background:
+1…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5199</span> <span class="msg">2137 token, sınır 2048</span></div>
+        <div class="text"><b>#5199 prompt:</b> Explore the rich and diverse history of romantic love by providing a comprehensive and exhaustive list of 50 iconic and legendary love stories from antiquity to the modern era. Each story must be acco…
+<b>cevap:</b> 1. Romeo and Juliet by William Shakespeare - The tragic story of two young lovers caught in the crossfire of their feuding families, Romeo and Juliet is a timeless tale of forbidden love, passion, and…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5885</span> <span class="msg">2117 token, sınır 2048</span></div>
+        <div class="text"><b>#5885 prompt:</b> How can I create a deep learning model in C++ that accurately predicts the emotional polarity of restaurant reviews? The model should take into account various linguistic features, contextual clues, a…
+<b>cevap:</b> Creating a deep learning model in C++ that accurately predicts the emotional polarity of restaurant reviews is a complex task. However, it can be achieved by following the steps below:
+1. Collect a la…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6371</span> <span class="msg">2702 token, sınır 2048</span></div>
+        <div class="text"><b>#6371 prompt:</b> Can you provide a JSON data representation of a neural network layer that utilizes a spiking neuron model? Specifically, we need you to provide a multi-layer neural network with at least three hidden …
+<b>cevap:</b> Unfortunately, I cannot provide a JSON data representation of a neural network layer that utilizes a spiking neuron model with specifications for each layer, as this is a complex task that requires de…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6612</span> <span class="msg">2085 token, sınır 2048</span></div>
+        <div class="text"><b>#6612 prompt:</b> Can you solve the puzzle of numerical linear algebra? Below are three different methods to solve a system of linear equations. Each method differs in terms of efficiency and accuracy. Can you provide …
+<b>cevap:</b> Sure, I can provide the codes for each method.
+Method 1: Gaussian elimination
+MATLAB code:
+```
+function x = gaussElim(A, b)
+% Perform Gaussian elimination on the augmented matrix [A|b]
+% to solve the …</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge">
+<span class="error">59 error</span>      </span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+    <details>
+      <summary>İlk 20 / 59 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#65531</span> <span class="msg">Satır 49153 ile birebir aynı</span></div>
+        <div class="text"><b>#65531 prompt:</b> 10 % 3 + 4 ^ 2 - 5 * 6=
+<b>cevap:</b> To solve this expression, we need to follow the order of operations, which is Parentheses, Exponents, Multiplication and Division (from left to right), and Addition and Subtraction (from left to right…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#66236</span> <span class="msg">Satır 49154 ile birebir aynı</span></div>
+        <div class="text"><b>#66236 prompt:</b> (4 + 5) * 6 - 7 / 8=
+<b>cevap:</b> The answer to this expression is 54.875. 
+Here&#39;s how to solve it: 
+1. First, we need to perform the operations inside the parentheses: 
+   (4 + 5) = 9 
+2. Next, we multiply 9 by 6: 
+   9 * 6 = 54 
+3. …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#52191</span> <span class="msg">Satır 49155 ile birebir aynı</span></div>
+        <div class="text"><b>#52191 prompt:</b> exp(2) / (1 + exp(2)) + log(10)=
+<b>cevap:</b> Using a calculator, we can evaluate exp(2) to be approximately 7.389 and log(10) to be approximately 2.303. 
+Substituting these values into the expression, we get:
+7.389 / (1 + 7.389) + 2.303
+Simplify…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#58443</span> <span class="msg">Satır 49156 ile birebir aynı</span></div>
+        <div class="text"><b>#58443 prompt:</b> tanh(0.5) - cosh(1) * sinh(2)=
+<b>cevap:</b> Using a calculator, we can evaluate the expression as follows:
+tanh(0.5) = 0.46211715726
+cosh(1) = 1.54308063482
+sinh(2) = 3.62686040785
+Therefore, 
+tanh(0.5) - cosh(1) * sinh(2) = 0.46211715726 - (1.…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#57418</span> <span class="msg">Satır 49159 ile birebir aynı</span></div>
+        <div class="text"><b>#57418 prompt:</b> atan(1) + acosh(2) - asinh(3)=
+<b>cevap:</b> atan(1) = π/4
+acosh(2) = ln(2 + √3)
+asinh(3) = ln(3 + √10)
+Therefore, 
+atan(1) + acosh(2) - asinh(3) = π/4 + ln(2 + √3) - ln(3 + √10)
+= π/4 + ln[(2 + √3)/(3 + √10)]
+= approximately 0.073 radians or 4.…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#64284</span> <span class="msg">Satır 49161 ile birebir aynı</span></div>
+        <div class="text"><b>#64284 prompt:</b> max(2, 3, 4) * min(5, 6, 7)=
+<b>cevap:</b> The maximum value among 2, 3, and 4 is 4, and the minimum value among 5, 6, and 7 is 5. Therefore, the result of max(2, 3, 4) * min(5, 6, 7) is 4 * 5 = 20.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#58706</span> <span class="msg">Satır 49168 ile birebir aynı</span></div>
+        <div class="text"><b>#58706 prompt:</b> exp2(3) + expm1(2) * exp10(1)=
+<b>cevap:</b> Using mathematical notation, the expression can be written as:
+exp2(3) + expm1(2) * exp10(1) = e^(2^3) + (e^(2) - 1) * 10
+Simplifying this expression, we get:
+e^(2^3) + (e^(2) - 1) * 10 = e^8 + (e^2 -…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#57875</span> <span class="msg">Satır 49173 ile birebir aynı</span></div>
+        <div class="text"><b>#57875 prompt:</b> asin(0.5) / acos(0.5) - tan(0.5)=
+<b>cevap:</b> Using a calculator, we can evaluate the expression as follows:
+asin(0.5) = 30 degrees (rounded to the nearest degree)
+acos(0.5) = 60 degrees (rounded to the nearest degree)
+tan(0.5) = 0.54630248984 (r…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#62545</span> <span class="msg">Satır 49175 ile birebir aynı</span></div>
+        <div class="text"><b>#62545 prompt:</b> atan2(2, 3) * atan(4) / acos(0.5)=
+<b>cevap:</b> The value of the expression atan2(2, 3) * atan(4) / acos(0.5) is approximately 2.944. 
+Here&#39;s how to calculate it step by step:
+- atan2(2, 3) returns the arctangent of 2/3 in radians, which is approxi…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#53385</span> <span class="msg">Satır 49179 ile birebir aynı</span></div>
+        <div class="text"><b>#53385 prompt:</b> sum([1, 2, 3, 4, 5]) / len([6, 7, 8, 9, 10])=
+<b>cevap:</b> The result of this expression is 3.0. 
+Here&#39;s how the calculation works:
+- The `sum([1, 2, 3, 4, 5])` part of the expression adds up all the numbers in the list [1, 2, 3, 4, 5], which gives us 15.
+- T…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#57882</span> <span class="msg">Satır 49180 ile birebir aynı</span></div>
+        <div class="text"><b>#57882 prompt:</b> 1j * 2j / 3j + 4j - 5=
+<b>cevap:</b> This is a mathematical expression involving complex numbers. 
+First, let&#39;s simplify the expression using the rules of complex arithmetic:
+1j * 2j = -2
+-2 / 3j = (-2/3)j
+4j - 5 = -5 + 4j
+Now we can sub…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#57400</span> <span class="msg">Satır 49182 ile birebir aynı</span></div>
+        <div class="text"><b>#57400 prompt:</b> gamma(0.5) + lgamma(1.5) / digamma(2)=
+<b>cevap:</b> Using the gamma function, we know that gamma(0.5) is equal to the square root of pi, which is approximately 1.77245385091. 
+Using the logarithmic gamma function, we know that lgamma(1.5) is equal to t…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#58394</span> <span class="msg">Satır 49183 ile birebir aynı</span></div>
+        <div class="text"><b>#58394 prompt:</b> (4 + 7) / 2 * 8 - 3=
+<b>cevap:</b> The answer to this equation is 41.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#51059</span> <span class="msg">Satır 49190 ile birebir aynı</span></div>
+        <div class="text"><b>#51059 prompt:</b> 7 / 2 + 3 * 4 - 6=
+<b>cevap:</b> To solve this expression, we need to follow the order of operations, which is PEMDAS (Parentheses, Exponents, Multiplication and Division, and Addition and Subtraction) from left to right. 
+7 divided …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#57398</span> <span class="msg">Satır 49191 ile birebir aynı</span></div>
+        <div class="text"><b>#57398 prompt:</b> 8 * (5 - 3) / 2 + 7=
+<b>cevap:</b> The answer to this expression is 11. 
+Here&#39;s how to solve it step by step:
+1. Start with the parentheses: 5 - 3 = 2
+2. Multiply 8 by 2: 8 * 2 = 16
+3. Divide 16 by 2: 16 / 2 = 8
+4. Add 7: 8 + 7 = 11
+Th…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#64666</span> <span class="msg">Satır 49193 ile birebir aynı</span></div>
+        <div class="text"><b>#64666 prompt:</b> 2 * 6 / 3 + 7 - 4=
+<b>cevap:</b> The answer to this equation is 9. 
+Here&#39;s how to solve it step by step:
+2 * 6 = 12
+12 / 3 = 4
+4 + 7 = 11
+11 - 4 = 7
+Therefore, the final answer is 9.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#56832</span> <span class="msg">Satır 49196 ile birebir aynı</span></div>
+        <div class="text"><b>#56832 prompt:</b> 3 * 4 / 2 - 1 + 7=
+<b>cevap:</b> The answer to the expression 3 * 4 / 2 - 1 + 7 is 12 - 1 + 7 = 18.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#53099</span> <span class="msg">Satır 49200 ile birebir aynı</span></div>
+        <div class="text"><b>#53099 prompt:</b> 7 - 5 * 2 / 2 + 9=
+<b>cevap:</b> The answer to this equation is 9. 
+To solve it, you need to follow the order of operations, which is:
+1. First, perform any calculations inside parentheses (there are none in this equation).
+2. Next, …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#65606</span> <span class="msg">Satır 49201 ile birebir aynı</span></div>
+        <div class="text"><b>#65606 prompt:</b> 4 + 6 * (3 - 1) / 2=
+<b>cevap:</b> The answer to this expression is 10.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#59651</span> <span class="msg">Satır 49203 ile birebir aynı</span></div>
+        <div class="text"><b>#59651 prompt:</b> 8 - 2 * 4 / 2 + 6=
+<b>cevap:</b> The answer to this equation is 10. 
+Here&#39;s how to solve it: 
+8 - 2 * 4 / 2 + 6 
+= 8 - 8 / 2 + 6 
+= 8 - 4 + 6 
+= 10</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge">
+<span class="error">4 error</span>      </span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %0.1&#39;i eğitimde de var</strong></div>    <details open>
+      <summary>4 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#2556</span> <span class="msg">Eval satır 2556, train satır 62448 ile birebir aynı</span></div>
+        <div class="text"><b>#2556 prompt:</b> 6 + 4 * (2 - 1) / 2=
+<b>cevap:</b> The answer to this expression is 8.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2560</span> <span class="msg">Eval satır 2560, train satır 51207 ile birebir aynı</span></div>
+        <div class="text"><b>#2560 prompt:</b> log2(64) / log2(8) + log10(1000) - log(1)=
+<b>cevap:</b> We can simplify the expression using the following rules of logarithms:
+- log a (b) / log a (c) = log c (b)
+- log a (b) + log a (c) = log a (bc)
+- log a (b) - log a (c) = log a (b/c)
+- log a (1) = 0
+U…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2685</span> <span class="msg">Eval satır 2685, train satır 49290 ile birebir aynı</span></div>
+        <div class="text"><b>#2685 prompt:</b> 8.5 / 3.5 + 5.2 * 2.8 - 4.6 ^ 3.1=
+<b>cevap:</b> Using the order of operations (PEMDAS), we can solve this equation step by step:
+1. First, we need to calculate the exponent: 4.6 ^ 3.1 = 91.947
+2. Next, we can perform the division: 8.5 / 3.5 = 2.429…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2723</span> <span class="msg">Eval satır 2723, train satır 49205 ile birebir aynı</span></div>
+        <div class="text"><b>#2723 prompt:</b> 3 + 5 * 4 - 6 / 2=
+<b>cevap:</b> The answer to this expression is 19.</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge">
+<span class="warning">1 warning</span>      </span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+    <details open>
+      <summary>1 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#46408, 62480</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 46408, 62480 (en düşük cevap benzerliği 0.27)</span></div>
+        <div class="text"><b>#46408 prompt:</b> Instructions:
+Read the following passage and fill in the blanks with the correct homophones that have at least three different meanings each. Additionally, every other blank must be filled with a homo…
+<b>cevap:</b> One day, the calf decided to walk to the store to buy some cakes. However, when he arrived, he found that the shop had closed and was now a quake that sold quails instead. Feeling sad, he decided to j…</div>
+        <div class="text"><b>#62480 prompt:</b> Instructions:
+Read the following passage and fill in the blanks with the correct homophones that have at least three different meanings each.
+One day, the ___1___ decided to ___2___ to the ___3___ to …
+<b>cevap:</b> One day, the YOUNG decided to WASH to the STORE to buy some CAKES. However, when he arrived, he found that the shop had CLOSED and was now a BAR that sold DRINKS instead. Feeling BLUE, he decided to V…</div>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="20.8" width="30.0" height="117.2"><title>6798</title></rect>
+      <rect class="s0" x="33.0" y="33.3" width="30.0" height="104.7"><title>6071</title></rect>
+      <rect class="s0" x="65.0" y="26.1" width="30.0" height="111.9"><title>6491</title></rect>
+      <rect class="s0" x="97.0" y="9.7" width="30.0" height="128.3"><title>7441</title></rect>
+      <rect class="s0" x="129.0" y="0.0" width="30.0" height="138.0"><title>8002</title></rect>
+      <rect class="s0" x="161.0" y="6.0" width="30.0" height="132.0"><title>7654</title></rect>
+      <rect class="s0" x="193.0" y="29.6" width="30.0" height="108.4"><title>6287</title></rect>
+      <rect class="s0" x="225.0" y="55.3" width="30.0" height="82.7"><title>4798</title></rect>
+      <rect class="s0" x="257.0" y="78.6" width="30.0" height="59.4"><title>3447</title></rect>
+      <rect class="s0" x="289.0" y="94.3" width="30.0" height="43.7"><title>2532</title></rect>
+      <rect class="s0" x="321.0" y="108.5" width="30.0" height="29.5"><title>1713</title></rect>
+      <rect class="s0" x="353.0" y="116.0" width="30.0" height="22.0"><title>1273</title></rect>
+      <rect class="s0" x="385.0" y="122.1" width="30.0" height="15.9"><title>923</title></rect>
+      <rect class="s0" x="417.0" y="126.2" width="30.0" height="11.8"><title>682</title></rect>
+      <rect class="s0" x="449.0" y="128.3" width="30.0" height="9.7"><title>561</title></rect>
+      <rect class="s0" x="481.0" y="131.1" width="30.0" height="6.9"><title>398</title></rect>
+      <rect class="s0" x="513.0" y="133.5" width="30.0" height="4.5"><title>263</title></rect>
+      <rect class="s0" x="545.0" y="134.0" width="30.0" height="4.0"><title>232</title></rect>
+      <rect class="s0" x="577.0" y="135.1" width="30.0" height="2.9"><title>167</title></rect>
+      <rect class="s0" x="609.0" y="124.8" width="30.0" height="13.2"><title>767</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">296</text>
+      <text x="272.0" y="154" text-anchor="middle">592</text>
+      <text x="400.0" y="154" text-anchor="middle">888</text>
+      <text x="528.0" y="154" text-anchor="middle">1184</text>
+      <text x="624.0" y="154" text-anchor="middle">1406+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="21.8" width="15.0" height="116.2"><title>%10.2</title></rect>
+      <rect class="s0" x="33.0" y="34.2" width="15.0" height="103.8"><title>%9.1</title></rect>
+      <rect class="s0" x="65.0" y="27.1" width="15.0" height="110.9"><title>%9.8</title></rect>
+      <rect class="s0" x="97.0" y="10.8" width="15.0" height="127.2"><title>%11.2</title></rect>
+      <rect class="s0" x="129.0" y="1.2" width="15.0" height="136.8"><title>%12.0</title></rect>
+      <rect class="s0" x="161.0" y="7.2" width="15.0" height="130.8"><title>%11.5</title></rect>
+      <rect class="s0" x="193.0" y="30.6" width="15.0" height="107.4"><title>%9.5</title></rect>
+      <rect class="s0" x="225.0" y="56.0" width="15.0" height="82.0"><title>%7.2</title></rect>
+      <rect class="s0" x="257.0" y="79.1" width="15.0" height="58.9"><title>%5.2</title></rect>
+      <rect class="s0" x="289.0" y="94.7" width="15.0" height="43.3"><title>%3.8</title></rect>
+      <rect class="s0" x="321.0" y="108.7" width="15.0" height="29.3"><title>%2.6</title></rect>
+      <rect class="s0" x="353.0" y="116.2" width="15.0" height="21.8"><title>%1.9</title></rect>
+      <rect class="s0" x="385.0" y="122.2" width="15.0" height="15.8"><title>%1.4</title></rect>
+      <rect class="s0" x="417.0" y="126.3" width="15.0" height="11.7"><title>%1.0</title></rect>
+      <rect class="s0" x="449.0" y="128.4" width="15.0" height="9.6"><title>%0.8</title></rect>
+      <rect class="s0" x="481.0" y="131.2" width="15.0" height="6.8"><title>%0.6</title></rect>
+      <rect class="s0" x="513.0" y="133.5" width="15.0" height="4.5"><title>%0.4</title></rect>
+      <rect class="s0" x="545.0" y="134.0" width="15.0" height="4.0"><title>%0.3</title></rect>
+      <rect class="s0" x="577.0" y="135.1" width="15.0" height="2.9"><title>%0.3</title></rect>
+      <rect class="s0" x="609.0" y="124.9" width="15.0" height="13.1"><title>%1.2</title></rect>
+      <rect class="s1" x="16.0" y="25.3" width="15.0" height="112.7"><title>%9.9</title></rect>
+      <rect class="s1" x="48.0" y="33.1" width="15.0" height="104.9"><title>%9.2</title></rect>
+      <rect class="s1" x="80.0" y="17.5" width="15.0" height="120.5"><title>%10.6</title></rect>
+      <rect class="s1" x="112.0" y="3.9" width="15.0" height="134.1"><title>%11.8</title></rect>
+      <rect class="s1" x="144.0" y="0.0" width="15.0" height="138.0"><title>%12.1</title></rect>
+      <rect class="s1" x="176.0" y="18.2" width="15.0" height="119.8"><title>%10.5</title></rect>
+      <rect class="s1" x="208.0" y="28.9" width="15.0" height="109.1"><title>%9.6</title></rect>
+      <rect class="s1" x="240.0" y="57.5" width="15.0" height="80.5"><title>%7.1</title></rect>
+      <rect class="s1" x="272.0" y="76.3" width="15.0" height="61.7"><title>%5.4</title></rect>
+      <rect class="s1" x="304.0" y="99.4" width="15.0" height="38.6"><title>%3.4</title></rect>
+      <rect class="s1" x="336.0" y="102.9" width="15.0" height="35.1"><title>%3.1</title></rect>
+      <rect class="s1" x="368.0" y="117.9" width="15.0" height="20.1"><title>%1.8</title></rect>
+      <rect class="s1" x="400.0" y="122.7" width="15.0" height="15.3"><title>%1.3</title></rect>
+      <rect class="s1" x="432.0" y="127.0" width="15.0" height="11.0"><title>%1.0</title></rect>
+      <rect class="s1" x="464.0" y="129.2" width="15.0" height="8.8"><title>%0.8</title></rect>
+      <rect class="s1" x="496.0" y="131.8" width="15.0" height="6.2"><title>%0.5</title></rect>
+      <rect class="s1" x="528.0" y="134.8" width="15.0" height="3.2"><title>%0.3</title></rect>
+      <rect class="s1" x="560.0" y="134.4" width="15.0" height="3.6"><title>%0.3</title></rect>
+      <rect class="s1" x="592.0" y="136.7" width="15.0" height="1.3"><title>%0.1</title></rect>
+      <rect class="s1" x="624.0" y="126.0" width="15.0" height="12.0"><title>%1.1</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">296</text>
+      <text x="272.0" y="154" text-anchor="middle">592</text>
+      <text x="400.0" y="154" text-anchor="middle">888</text>
+      <text x="528.0" y="154" text-anchor="middle">1184</text>
+      <text x="624.0" y="154" text-anchor="middle">1406+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>66500</td><td>7</td><td>355</td>
+          <td>402.0</td><td>939</td><td>11773</td></tr>
+      <tr><td>eval</td><td>3500</td><td>12</td><td>347</td>
+          <td>398.1</td><td>909</td><td>11545</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

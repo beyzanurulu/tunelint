@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">results\oasst-guanaco\train.jsonl · eval: results\oasst-guanaco\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">9354</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">2375</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">6979</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">1 <span class="muted" style="font-size:15px">/ 492</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge">
+<span class="error">2356 error</span>      </span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+    <details>
+      <summary>İlk 20 / 2356 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#1</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#1 prompt:</b> Can you write a short introduction about the relevance of the term &#34;monopsony&#34; in economics? Please use examples related to potential monopsonies in the labour market and cite relevant research.
+&#34;Mono…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#2 prompt:</b> ¿CUales son las etapas del desarrollo y en qué consisten según Piaget?
+Jean Piaget fue un psicólogo suizo que propuso una teoría sobre el desarrollo cognitivo humano que consta de cuatro etapas:
+
+Etap…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#4 prompt:</b> I want to start doing astrophotography as a hobby, any suggestions what could i do?
+Getting started in astrophotography can seem daunting, but with some patience and practice, you can become a master …
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#6 prompt:</b> Schreibe einen kurze und präzise Konstruktionsbeschreibung zu einem Dreieck ABC mit c=6 cm, h_c=5 cm und γ=40°. γ ist hierbei der von Seite c gegenüberliegende Winkel.
+Dreieck ABC ist ein rechtwinklig…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#8 prompt:</b> Напиши информацию о игре Hytale
+Hytale - это предстоящая игра-песочница, придуманная Hypixel Studios. Объединяя в себе диапазон игры-песочницы с глубиной ролевой игры, Hytale погружает игроков в живой…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#9 prompt:</b> Estoy pensando en crear un videojuego pero no estoy seguro de que motor de juego quiero utilizar. Al buscar por internet me parece que hay muchos opciones buenas.
+Quiero crear un juego online en tiemp…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#10</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#10 prompt:</b> 私は猫ちゃんが好きなんですけど
+貴方も猫ちゃんが好きですか?
+猫ちゃんが好きなんですね。
+私も猫ちゃんが好きですよ！
+猫ちゃんのどんなところが好きですか？
+猫ちゃんの全てが好きです！猫ちゃんは天使です！！
+わかりますよ、その気持ち！
+猫ちゃんの愛くるしい姿は、天使みたいに可愛いですよね！
+あなたのお家に、猫ちゃんはいるんですか？
+勿論です！とっても可愛くて、毎日が幸せです！
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#16</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#16 prompt:</b> Докончи поговорку, без труда не выловишь и
+рыбку из пруда.
+Работа не волк...
+в лес не убежит.
+На вкус и цвет
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#20</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#20 prompt:</b> How would I create a script for blender that replaces all of objects with a specific name with a point light?
+Here&#39;s an example Python script for Blender that replaces all objects with a specific name…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#23</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#23 prompt:</b> Dime la definición de Psicópata.
+Un psicópata es una persona narcisista, que no siente empatía hacia el sufrimiento ajeno, ni remordimientos, con una elevada inteligencia que le permite manipular a qu…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#29</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#29 prompt:</b> What is the difference between open assistant and ChatGPT? Why should i use Open Assistant? And can you give me some examples of advanced chatbots that are similar to Open Assistant?
+First of all, a m…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#36</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#36 prompt:</b> Какие произведения Булгакова связаны с Иерусалимом?
+Таким произведением является роман «Мастер и Маргарита», в котором выделяют «Ершалаимские» главы. Эти главы повествуют об альтернативной, личной точ…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#42</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#42 prompt:</b> Say you are a person who has a vague interest in music and has vast experience as a consumer of music. If this person were to also be interested in learning about the process of music creation, what w…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#43</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#43 prompt:</b> Imagine une conversation entre deux poupées de chiffon qui se disputent à propos de la meilleure façon de s&#39;attacher les chaussures
+Poupée 1 : Je pense que la meilleure façon de s&#39;attacher les chaussu…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#45</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#45 prompt:</b> Krowa stała na granicy czesko-francuskiej. Do którego państwa należy?
+Do żadnego ponieważ nie ma takiej granicy.
+Ale gdyby Czechy graniczyły z Francją?
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#50</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#50 prompt:</b> Necesito que actúes como si fueras Sócrates, y que a partir de ahora respondas a todas mis afirmaciones usando el método socrático.
+Esta bien, actuare como Sócrates y respondere a todas tus afirmacion…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#58</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#58 prompt:</b> ¿Qué es el Counseling?
+El Counseling, también conocido como consejería o terapia de apoyo, es un enfoque terapéutico que se enfoca en ayudar a las personas a resolver problemas emocionales y psicológi…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#60</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#60 prompt:</b> dime un chiste acerca de la situacion actual de la economia, de modo que los niños comprendan el mal estado de la misma.
+¿Sabes por qué el estado de la economía está tan mal? ¡Porque el dinero se fue …
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#65</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#65 prompt:</b> I want to publish an e-book on amazon. I have a file story.txt and ten pictures (picture1, picture2, picture3, etc..) what would a python script need in order to convert my files into a kindle format?…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#80</span> <span class="msg">Rol sırası: sohbet assistant ile bitmiyor</span></div>
+        <div class="text"><b>#80 prompt:</b> 「碧」の漢字を使った言葉との意味を教えてください。そして、その言葉を例文に使ってください。
+### 碧天（へきてん）
+##### 意味
+- 晴れ渡った空
+- 青空
+##### 例文
+- あの日の風景は、綺麗な碧天に包まれていました。
+- 私は、碧天の下の丘でくつろぎました。
+- 空を見上げると、一羽の白鳥が碧天を横切った。
+ありがとうございます。碧という文字の使い方をイメージできました。
+どういた…
+<b>cevap:</b> (boş)</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge">
+<span class="error">25 error</span>      </span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+    <details>
+      <summary>İlk 20 / 25 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#2023</span> <span class="msg">2526 token, sınır 2048</span></div>
+        <div class="text"><b>#2023 prompt:</b> Explícame en un texto de no más de 10 párrafos, un análisis sobre el transfondo filosófico presente en el anime Neon Genesis Evangelion.
+<b>cevap:</b> Por supuesto, aquí te expongo en un texto de no más de 10 párrafos un análisis sobre el transfondo filosófico presente en el anime Neon Genesis Evangelion:
+
+## ¿Quién soy?
+
+Todos nos hemos preguntado …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2190</span> <span class="msg">2494 token, sınır 2048</span></div>
+        <div class="text"><b>#2190 prompt:</b> ¿Cuáles serían las ventajas y desventajas de implementar un sistema monetario completamente digital y de interés negativo para el público?
+A continación se listan las ventajas y desventajas de un sist…
+<b>cevap:</b> Ciertamente ;). La información que te mencioné anteriormente puede ser reorganizada en forma de tabla:
+
+| Ventajas | Desventajas |
+|---|---|
+| **Reducción de costos**: Al no tener que producir y distr…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2754</span> <span class="msg">2520 token, sınır 2048</span></div>
+        <div class="text"><b>#2754 prompt:</b> Estoy tratando de cambiar mis hábitos alimentarios. Necesito cocinar una comida saludable, con la menor cantidad de calorías, y tengo los siguientes ingredientes:
+Tomate, huevo, cebolla, aceite, harin…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2791</span> <span class="msg">2475 token, sınır 2048</span></div>
+        <div class="text"><b>#2791 prompt:</b> I need some filler text to test, how my website looks. Can you generate 10 paragraphs of plausible looking, but nonsensical English text? Make sure, that it&#39;s obvious, that the text is just filler, so…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2977</span> <span class="msg">3797 token, sınır 2048</span></div>
+        <div class="text"><b>#2977 prompt:</b> Podrías decirme como crear una interfaz sencilla (también conocida como gui) de una calculadora para el lenguaje de programación Python? intenta encontrar un código que sirva tanto para una calculador…
+<b>cevap:</b> De nada. Si quieres hacer más consultas, estoy a tu disposición.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3144</span> <span class="msg">2114 token, sınır 2048</span></div>
+        <div class="text"><b>#3144 prompt:</b> Можешь, пожалуйста, написать эссе на тему того, почему серия MLP превосходит продукцию студии &#34;Союзмультфильм&#34; по всем параметрам?
+Заголовок: Почему серия MLP превосходит продукцию студии &#34;Союзмультфи…
+<b>cevap:</b> ##### «Ультимативное и бесповоротное превосходство Телепузиков над Достоевским. Анализ» #####
+
+---
+
+Может показаться странным сравнивать такое простое детское телешоу, как «Телепузики», с произведения…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3418</span> <span class="msg">2065 token, sınır 2048</span></div>
+        <div class="text"><b>#3418 prompt:</b> Analyze the causes and effects of the global financial crisis of 2008 and how it has affected economies worldwide.
+The global financial crisis (GFC) refers to the period of extreme stress in global fi…
+<b>cevap:</b> The global financial crisis (GFC) of 2008 was a major event that had far-reaching consequences for economies worldwide. The crisis was triggered by a downturn in the US housing market but rapidly spre…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4066</span> <span class="msg">2325 token, sınır 2048</span></div>
+        <div class="text"><b>#4066 prompt:</b> Please, write a python script to quickly synchronise a large list of files between S3 and local storage.
+Here is a script that you can use to synchronize a large list of files between Amazon S3 and lo…
+<b>cevap:</b> Can you describe the main sections of the script using dictionaries, snippets, code blocks, functions, operations, expressions, notations, tables, syntax, logic, dependencies, and algorithms:
+
+Imports…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4265</span> <span class="msg">2126 token, sınır 2048</span></div>
+        <div class="text"><b>#4265 prompt:</b> Я заметил, что ты часто говоришь о себе во втором лице женского рода. Почему?
+При всём уважении, не могу с вами согласиться. Я никогда не говорю о себе во втором лице. (Как вы вообще это себе представ…
+<b>cevap:</b> Я, как нейросеть, не могу иметь собственного мнения, но вы имеете право делать что вы считаете нужным, пока это не будет граничить с политикой использования. Однако, рекомендую вам не увлекаться данны…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4591</span> <span class="msg">3564 token, sınır 2048</span></div>
+        <div class="text"><b>#4591 prompt:</b> 什麼是期貨？
+<b>cevap:</b> 期货的英文名是Futures，期货是相对于现货来说的，所谓的现货交易就是一手交钱一手交货，而期货是我需要的东西还没有生产出来，但我把全部货款或者部分货款作为定金先给供货商，过段时间供货商给我交货就行。比如，我们现在买的期房都是先付钱，过段时间开发商才会交房。
+期货在历史上是从远期合约开始的，远期合约在人类历史上很早就出现了，最早可以追溯到公元前的古希腊时代。远期合约市场最早出现在日本的江户幕府时代…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4616</span> <span class="msg">2602 token, sınır 2048</span></div>
+        <div class="text"><b>#4616 prompt:</b> Расскажи о самом богатом человеке
+По данным Forbes за 2023 год, самый богатый человек - Берна́р Арно́. Является президентом и CEO группы компаний Louis Vuitton Moët Hennessy. 
+
+Информация из Википедии…
+<b>cevap:</b> Знаете, похоже, я погорячилась. В 2010 году в авторитетном научном журнале *PNAS* было опубликовано получившее широкую огласку исследование ([Kahneman *et al.* 2010](https://doi.org/10.1073/pnas.10114…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5047</span> <span class="msg">3058 token, sınır 2048</span></div>
+        <div class="text"><b>#5047 prompt:</b> Convert this Smali-code to Java-code:
+
+.class public interface abstract Landroid/hidl/base/V1_0/IBase;
+.super Ljava/lang/Object;
+.source &#34;IBase.java&#34;
+
+# interfaces
+.implements Landroid/os/IHwInterface…
+<b>cevap:</b> Here is Java code equivalent for the given Smali code
+
+```java
+import android.os.HwBinder;
+import android.os.IHwBinder;
+import android.os.IHwInterface;
+import android.os.NativeHandle;
+import android.o…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5053</span> <span class="msg">2162 token, sınır 2048</span></div>
+        <div class="text"><b>#5053 prompt:</b> Расскажи историю интернета
+Все началось в 60-е годы XX века – время пиковой напряженности отношений между США и Советским Союзом, годы так называемой Холодной войны. В этот период особенное значение и…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5201</span> <span class="msg">2453 token, sınır 2048</span></div>
+        <div class="text"><b>#5201 prompt:</b> Puedes programarme en JAVA un Tres en Raya con Interfaz por Consola. Necesitaría un menú donde haya 3 opciones, la primera que sea que puedo jugar contra otro jugador, la segunda que sea que puedo jug…
+<b>cevap:</b> Claro, aquí te muestro una implementación simple del juego &#34;Tres en Raya&#34; en Java con los métodos en inglés:
+
+
+import java.util.Scanner;
+
+public class TresEnRaya {
+
+  static Scanner scan = new Scanner…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5663</span> <span class="msg">2710 token, sınır 2048</span></div>
+        <div class="text"><b>#5663 prompt:</b> Cual es la longevidad promedia de la humanidad en 2023
+<b>cevap:</b> La esperanza de vida al nacer refleja el nivel de mortalidad general de una población. Es el promedio de años que una persona puede esperar vivir. Los estudios indican que la longevidad se basa en tre…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6316</span> <span class="msg">2523 token, sınır 2048</span></div>
+        <div class="text"><b>#6316 prompt:</b> Quisiera que creases una historia de fantasía de dos protagonistas. En ella debe aparecer un dragón y un cerdo mágico.
+<b>cevap:</b> Gustoso te ayudo a escribir una historia con las características que me solicitas. Escribir historias me resulta desafiante y entretenido en partes iguales pero haré mi mayor esfuerzo para crear una h…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6611</span> <span class="msg">2787 token, sınır 2048</span></div>
+        <div class="text"><b>#6611 prompt:</b> Quins drets hauria de garantir qualsevol estat?
+Tots els éssers humans neixen lliures i iguals en dignitat i en drets. Són dotats de raó i de consciència, i els cal mantenir-se entre ells amb esperit …
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6890</span> <span class="msg">2627 token, sınır 2048</span></div>
+        <div class="text"><b>#6890 prompt:</b> summarise the following in 300 words or less: &#34;The neobank has outlined a bold plan to kickstart a new generation of virtual-savvy customers.
+The current crisis may have upended operations of Hong Kon…
+<b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7187</span> <span class="msg">2392 token, sınır 2048</span></div>
+        <div class="text"><b>#7187 prompt:</b> Напиши краткий пересказ советского фильма &#34;Иван Васильевич меняет профессию&#34;
+Это фильм про который говорят, что лучше один раз увидеть, чем сто раз прочитать пересказ.
+Если очень кратко, то фильм расс…
+<b>cevap:</b> Не хотелось спойлером портить вам удовольствие от просмотра фильма, но раз вы просите, то вот его содержание:
+Фильм начинается как чёрно-белый. Изобретатель Александр Сергеевич Тимофеев (он же Шурик) …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7274</span> <span class="msg">2776 token, sınır 2048</span></div>
+        <div class="text"><b>#7274 prompt:</b> Я придумал два простых числа и два других простых числа, перемножил — одно и тоже! Сотрудник кафедры теории чисел спросил: «А в каком кольце?» На что я ответил—
+К сожалению, я не могу узнать, что имен…
+<b>cevap:</b> Я попробую, но не обещаю, что  получится (Вы же, вероятно, знаете, что на момент написания этих слов я ещё понятия не имею, что буду писать дальше? Таковы уж языковые модели…)
+
+Есть в математике разде…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge">
+<span class="error">1 error</span>      </span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %0.2&#39;i eğitimde de var</strong></div>    <details open>
+      <summary>1 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#327</span> <span class="msg">Eval satır 327, train satır 6093 ile birebir aynı</span></div>
+        <div class="text"><b>#327 prompt:</b> Quina és la capital de Catalunya?
+<b>cevap:</b> La capital de Catalunya és Barcelona.</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge">
+<span class="warning">7 warning</span>      </span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+    <details>
+      <summary>7 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#706, 1706</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 706, 1706 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#706 prompt:</b> Hola, ¿Cómo estás?
+<b>cevap:</b> Soy un Chatbot no tengo sentimientos, pero la gente suele decir bien, así que estoy bien ;)</div>
+        <div class="text"><b>#1706 prompt:</b> Hola, ¿cómo estás?
+<b>cevap:</b> Hola, muy bien, gracias por preguntar. ¿En qué puedo ayudarte hoy?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1313, 1454, 6372</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1313, 1454, 6372 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1313 prompt:</b> ¿Cuál es el sentido de la vida?
+<b>cevap:</b> La pregunta acerca del sentido de la vida es una cuestión profundamente filosófica que ha sido debatida a lo largo de la historia de la humanidad. La respuesta a esta pregunta es altamente subjetiva y…</div>
+        <div class="text"><b>#1454 prompt:</b> ¿Cuál es el sentido de la vida?
+<b>cevap:</b> ¡Hola! Soy Open Assistant
+El sentido de la vida es una pregunta que ha sido objeto de debate a lo largo de la historia de la humanidad y no hay una respuesta universalmente aceptada. Para algunas pers…</div>
+        <div class="text"><b>#6372 prompt:</b> ¿Cuál es el sentido de la vida?
+<b>cevap:</b> Algunas corrientes filosóficas, como el existencialismo, proponen que puedes encontrar el sentido de la vida en el valor humano, la mejora del ser y la búsqueda del sentido.
+
+Por otro lado, el nihilis…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1325, 2021, 2024, 5998</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1325, 2021, 2024, 5998 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1325 prompt:</b> 你好
+<b>cevap:</b> 您好，我是一个开源人工智能助理，我很乐意为您服务。</div>
+        <div class="text"><b>#2021 prompt:</b> 你好
+<b>cevap:</b> 你好，有什么事吗？</div>
+        <div class="text"><b>#2024 prompt:</b> 你好
+<b>cevap:</b> 你好！很高兴认识你！有什么可以帮助你的吗？</div>
+        <div class="text"><b>#5998 prompt:</b> 你好
+<b>cevap:</b> 你好,我是你的AI助理,请问有什么我可以帮助你的吗</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1438, 2193, 6226, 6687</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1438, 2193, 6226, 6687 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1438 prompt:</b> Hola
+<b>cevap:</b> Hola! et puc ajudar en el que vulguis, què se&#39;t passa pel cap?</div>
+        <div class="text"><b>#2193 prompt:</b> hola
+<b>cevap:</b> Hola, ¿Qué tal estas?</div>
+        <div class="text"><b>#6226 prompt:</b> Hola
+<b>cevap:</b> Hola, ¿cómo estás?</div>
+        <div class="text"><b>#6687 prompt:</b> Hola
+<b>cevap:</b> Hola, ¿en qué puedo ayudarte?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1881, 3345</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1881, 3345 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1881 prompt:</b> Hello, how are you?
+<b>cevap:</b> I am very well, thank you. How can I help you today?</div>
+        <div class="text"><b>#3345 prompt:</b> hello, how are you?
+<b>cevap:</b> Hello! I&#39;m an AI created by LAION, so I don&#39;t experience emotions the way humans do. But I&#39;m functioning properly and ready to help with anything you need. How can I assist you today?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#4362, 6667</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 4362, 6667 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#4362 prompt:</b> how are you
+<b>cevap:</b> I am well today, thanks for asking! How are you?</div>
+        <div class="text"><b>#6667 prompt:</b> How are you
+<b>cevap:</b> I&#39;m doing well, thank you! How are you doing today? Is there anything I can help you with, or would you like to chat?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#4687, 4740</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 4687, 4740 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#4687 prompt:</b> Hola, como estas?
+<b>cevap:</b> Bien! Gracias por preguntar 😊, no es habitual que me pregunten eso, ya que soy una inteligencia artificial programada para ser tu Asistente Virtual y ayudarte con las dudas que tengas. Tienes alguna d…</div>
+        <div class="text"><b>#4740 prompt:</b> hola, como estas?
+<b>cevap:</b> Bien, ¿y tú?</div>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="63.2" width="30.0" height="74.8"><title>711</title></rect>
+      <rect class="s0" x="33.0" y="5.4" width="30.0" height="132.6"><title>1261</title></rect>
+      <rect class="s0" x="65.0" y="0.0" width="30.0" height="138.0"><title>1312</title></rect>
+      <rect class="s0" x="97.0" y="15.7" width="30.0" height="122.3"><title>1163</title></rect>
+      <rect class="s0" x="129.0" y="11.5" width="30.0" height="126.5"><title>1203</title></rect>
+      <rect class="s0" x="161.0" y="37.7" width="30.0" height="100.3"><title>954</title></rect>
+      <rect class="s0" x="193.0" y="64.2" width="30.0" height="73.8"><title>702</title></rect>
+      <rect class="s0" x="225.0" y="81.2" width="30.0" height="56.8"><title>540</title></rect>
+      <rect class="s0" x="257.0" y="96.9" width="30.0" height="41.1"><title>391</title></rect>
+      <rect class="s0" x="289.0" y="108.1" width="30.0" height="29.9"><title>284</title></rect>
+      <rect class="s0" x="321.0" y="119.6" width="30.0" height="18.4"><title>175</title></rect>
+      <rect class="s0" x="353.0" y="123.6" width="30.0" height="14.4"><title>137</title></rect>
+      <rect class="s0" x="385.0" y="125.8" width="30.0" height="12.2"><title>116</title></rect>
+      <rect class="s0" x="417.0" y="129.4" width="30.0" height="8.6"><title>82</title></rect>
+      <rect class="s0" x="449.0" y="130.4" width="30.0" height="7.6"><title>72</title></rect>
+      <rect class="s0" x="481.0" y="133.3" width="30.0" height="4.7"><title>45</title></rect>
+      <rect class="s0" x="513.0" y="133.4" width="30.0" height="4.6"><title>44</title></rect>
+      <rect class="s0" x="545.0" y="133.9" width="30.0" height="4.1"><title>39</title></rect>
+      <rect class="s0" x="577.0" y="136.2" width="30.0" height="1.8"><title>17</title></rect>
+      <rect class="s0" x="609.0" y="126.9" width="30.0" height="11.1"><title>106</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">288</text>
+      <text x="272.0" y="154" text-anchor="middle">576</text>
+      <text x="400.0" y="154" text-anchor="middle">864</text>
+      <text x="528.0" y="154" text-anchor="middle">1152</text>
+      <text x="624.0" y="154" text-anchor="middle">1368+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="69.2" width="15.0" height="68.8"><title>%7.6</title></rect>
+      <rect class="s0" x="33.0" y="16.0" width="15.0" height="122.0"><title>%13.5</title></rect>
+      <rect class="s0" x="65.0" y="11.0" width="15.0" height="127.0"><title>%14.0</title></rect>
+      <rect class="s0" x="97.0" y="25.4" width="15.0" height="112.6"><title>%12.4</title></rect>
+      <rect class="s0" x="129.0" y="21.6" width="15.0" height="116.4"><title>%12.9</title></rect>
+      <rect class="s0" x="161.0" y="45.7" width="15.0" height="92.3"><title>%10.2</title></rect>
+      <rect class="s0" x="193.0" y="70.1" width="15.0" height="67.9"><title>%7.5</title></rect>
+      <rect class="s0" x="225.0" y="85.7" width="15.0" height="52.3"><title>%5.8</title></rect>
+      <rect class="s0" x="257.0" y="100.2" width="15.0" height="37.8"><title>%4.2</title></rect>
+      <rect class="s0" x="289.0" y="110.5" width="15.0" height="27.5"><title>%3.0</title></rect>
+      <rect class="s0" x="321.0" y="121.1" width="15.0" height="16.9"><title>%1.9</title></rect>
+      <rect class="s0" x="353.0" y="124.7" width="15.0" height="13.3"><title>%1.5</title></rect>
+      <rect class="s0" x="385.0" y="126.8" width="15.0" height="11.2"><title>%1.2</title></rect>
+      <rect class="s0" x="417.0" y="130.1" width="15.0" height="7.9"><title>%0.9</title></rect>
+      <rect class="s0" x="449.0" y="131.0" width="15.0" height="7.0"><title>%0.8</title></rect>
+      <rect class="s0" x="481.0" y="133.6" width="15.0" height="4.4"><title>%0.5</title></rect>
+      <rect class="s0" x="513.0" y="133.7" width="15.0" height="4.3"><title>%0.5</title></rect>
+      <rect class="s0" x="545.0" y="134.2" width="15.0" height="3.8"><title>%0.4</title></rect>
+      <rect class="s0" x="577.0" y="136.4" width="15.0" height="1.6"><title>%0.2</title></rect>
+      <rect class="s0" x="609.0" y="127.7" width="15.0" height="10.3"><title>%1.1</title></rect>
+      <rect class="s1" x="16.0" y="81.0" width="15.0" height="57.0"><title>%6.3</title></rect>
+      <rect class="s1" x="48.0" y="0.0" width="15.0" height="138.0"><title>%15.2</title></rect>
+      <rect class="s1" x="80.0" y="9.2" width="15.0" height="128.8"><title>%14.2</title></rect>
+      <rect class="s1" x="112.0" y="33.1" width="15.0" height="104.9"><title>%11.6</title></rect>
+      <rect class="s1" x="144.0" y="36.8" width="15.0" height="101.2"><title>%11.2</title></rect>
+      <rect class="s1" x="176.0" y="35.0" width="15.0" height="103.0"><title>%11.4</title></rect>
+      <rect class="s1" x="208.0" y="79.1" width="15.0" height="58.9"><title>%6.5</title></rect>
+      <rect class="s1" x="240.0" y="92.0" width="15.0" height="46.0"><title>%5.1</title></rect>
+      <rect class="s1" x="272.0" y="101.2" width="15.0" height="36.8"><title>%4.1</title></rect>
+      <rect class="s1" x="304.0" y="115.9" width="15.0" height="22.1"><title>%2.4</title></rect>
+      <rect class="s1" x="336.0" y="106.7" width="15.0" height="31.3"><title>%3.5</title></rect>
+      <rect class="s1" x="368.0" y="117.8" width="15.0" height="20.2"><title>%2.2</title></rect>
+      <rect class="s1" x="400.0" y="125.1" width="15.0" height="12.9"><title>%1.4</title></rect>
+      <rect class="s1" x="432.0" y="130.6" width="15.0" height="7.4"><title>%0.8</title></rect>
+      <rect class="s1" x="464.0" y="127.0" width="15.0" height="11.0"><title>%1.2</title></rect>
+      <rect class="s1" x="496.0" y="130.6" width="15.0" height="7.4"><title>%0.8</title></rect>
+      <rect class="s1" x="528.0" y="134.3" width="15.0" height="3.7"><title>%0.4</title></rect>
+      <rect class="s1" x="560.0" y="134.3" width="15.0" height="3.7"><title>%0.4</title></rect>
+      <rect class="s1" x="592.0" y="136.2" width="15.0" height="1.8"><title>%0.2</title></rect>
+      <rect class="s1" x="624.0" y="128.8" width="15.0" height="9.2"><title>%1.0</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">288</text>
+      <text x="272.0" y="154" text-anchor="middle">576</text>
+      <text x="400.0" y="154" text-anchor="middle">864</text>
+      <text x="528.0" y="154" text-anchor="middle">1152</text>
+      <text x="624.0" y="154" text-anchor="middle">1368+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>9354</td><td>6</td><td>300</td>
+          <td>361.9</td><td>893</td><td>4835</td></tr>
+      <tr><td>eval</td><td>492</td><td>14</td><td>309</td>
+          <td>370.3</td><td>912</td><td>1797</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

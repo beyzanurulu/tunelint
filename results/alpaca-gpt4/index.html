@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">results\alpaca-gpt4\train.jsonl · eval: results\alpaca-gpt4\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">49402</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">1</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">49401</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">0 <span class="muted" style="font-size:15px">/ 2600</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge">
+<span class="warning">396 warning</span>      </span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+    <details>
+      <summary>İlk 20 / 396 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#957</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#957 prompt:</b> Find the square root of 156.
+&lt;no input&gt;
+<b>cevap:</b> Understood, the square root of 156 is 12.489996.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1052</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1052 prompt:</b> Create a list of 5 innovative ideas for an application with the theme of ‘Environment’.
+&lt;no input&gt;
+<b>cevap:</b> 1. **Carbon Tracker**: An app that tracks individual carbon footprint by analyzing daily activities, like transportation, food consumption and energy usage, and provides personalized recommendations t…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1180</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1180 prompt:</b> Cite a poem written by William Wordsworth.
+No input.
+<b>cevap:</b> One of the most famous poems written by William Wordsworth is &#34;I Wandered Lonely as a Cloud,&#34; also commonly known as &#34;Daffodils.&#34; 
+
+Here is the full text of the poem: 
+
+I wandered lonely as a cloud
+Th…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1182</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1182 prompt:</b> List six materials used to construct an umbrella.
+No input.
+<b>cevap:</b> 1. Nylon or Polyester Fabric for the canopy
+2. Steel or aluminum for the ribs and shaft
+3. Plastic or wood for the handle
+4. Fiberglass for the frame
+5. Stainless steel for the hinges and rivets
+6. Ve…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1183</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1183 prompt:</b> Give three examples of superstitions.
+No input.
+<b>cevap:</b> 1. Knocking on wood: This superstition is based on the belief that by knocking on wood, one is acknowledging and thanking the spirits that are residing in the trees for bringing good luck and keeping …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1184</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1184 prompt:</b> Tell me a story about a lovable character.
+No input.
+<b>cevap:</b> Once upon a time, there was a lovable character named Sam. Sam was a small fuzzy creature with big round eyes and a fluffy tail, living in a forest full of wonder and magic. He was known throughout th…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1187</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1187 prompt:</b> Prices are what and expressed in what?
+No input.
+<b>cevap:</b> Prices are the monetary values assigned to goods or services and are usually expressed in the unit of currency used in a specific country or region, such as dollars, euros, pounds, or yen.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1188</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1188 prompt:</b> Give an example of a mammal that lives in an aquatic environment.
+No input.
+<b>cevap:</b> One example of a mammal that lives in an aquatic environment is a dolphin. Dolphins are highly adapted for life in the water, with streamlined bodies and powerful tails that enable them to swim and ma…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1331</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1331 prompt:</b> Write out the definition of the function &#39;sum_numbers&#39;
+&lt;no input&gt;
+<b>cevap:</b> sum_numbers is a function that takes in a list or an array of numbers as its parameters and returns the total sum of all the numbers in the list or array. The function iterates through each element in…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1333</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1333 prompt:</b> Provide 3 examples of hyperboles
+&lt;no input&gt;
+<b>cevap:</b> 1. I am so hungry I could eat a horse!
+2. He runs so fast he could beat Usain Bolt!
+3. That test was so hard, it nearly killed me!</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1371</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1371 prompt:</b> Name 3 different animals that are active during the night.
+&lt;no input&gt;
+<b>cevap:</b> 1. Owls
+2. Bats 
+3. Raccoons</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1373</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1373 prompt:</b> Name 5 oceans from largest to smallest.
+&lt;no input&gt;
+<b>cevap:</b> Sure, the five oceans from largest to smallest are: 
+
+1. Pacific Ocean 
+2. Atlantic Ocean
+3. Indian Ocean
+4. Southern Ocean
+5. Arctic Ocean</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2633</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2633 prompt:</b> Demonstrate the definition of the term &#34;law of supply and demand&#34;.
+&lt;no input&gt;
+<b>cevap:</b> The law of supply and demand is an economic theory that explains the interaction between buyers and sellers in the market, determining the price and quantity of goods and services exchanged. In simple…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2634</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2634 prompt:</b> Create a metaphor to describe a storm.
+&lt;no input&gt;
+<b>cevap:</b> A storm is like an orchestra, conducting its symphony with thundering drums, electrifying strikes of lightning, and powerful gusts of wind, all while raindrops pitter-patter in unison creating a cresc…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2635</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2635 prompt:</b> List five possible causes of hunger in developing countries.
+&lt;no input&gt;
+<b>cevap:</b> 1. Poverty: Many people in developing countries live below the poverty line and have limited or no resources to purchase enough food, leading to chronic hunger or malnutrition.
+
+2. Conflict, War and V…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2636</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2636 prompt:</b> Give three examples of financial budgeting techniques.
+&lt;no input&gt;
+<b>cevap:</b> 1. Zero-based budgeting: This technique involves building a budget from scratch, where every expense has to be justified for each new period. It requires examining and reviewing all expenses and justi…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2691</span> <span class="msg">Girdi yer tutucu: &#39;N/A&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2691 prompt:</b> Design a machine learning model to classify emails as spam or not spam.
+N/A
+<b>cevap:</b> To design a machine learning model to classify emails as spam or not spam, we can follow these steps:
+
+1. Data Collection: Gather a large dataset of emails labeled as spam or not spam. This data can b…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2695</span> <span class="msg">Girdi yer tutucu: &#39;N/A&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2695 prompt:</b> Design a solution to evaluate a candidate&#39;s performance in a programming interview.
+N/A
+<b>cevap:</b> A candidate&#39;s performance in a programming interview can be evaluated by following a multi-step process that measures their skills, knowledge, and problem-solving ability. Here&#39;s a proposed solution t…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2698</span> <span class="msg">Girdi yer tutucu: &#39;No input&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2698 prompt:</b> If you were to receive one extra hour of free time in the day, what would you do?
+No input
+<b>cevap:</b> As an AI, I do not have the concept of &#39;free time&#39; since I am designed to continuously perform tasks and provide assistance to the users. Nonetheless, I could use an extra hour to improve my performan…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2702</span> <span class="msg">Girdi yer tutucu: &#39;No input&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2702 prompt:</b> Write a one-sentence description of a modern business
+No input
+<b>cevap:</b> A modern business leverages technology, innovation and creativity to provide solution-focused products and services, meeting the evolving demands and needs of its customers.</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge">
+<span class="error">1 error</span>      </span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+    <details open>
+      <summary>1 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#32168</span> <span class="msg">Satır 9003 ile yakın tekrar grubunda (benzerlik 0.88)</span></div>
+        <div class="text"><b>#32168 prompt:</b> List the US presidents in chronological order.
+<b>cevap:</b> 1. George Washington (1789-1797)
+2. John Adams (1797-1801)
+3. Thomas Jefferson (1801-1809)
+4. James Madison (1809-1817)
+5. James Monroe (1817-1825)
+6. John Quincy Adams (1825-1829)
+7. Andrew Jackson (…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %0.0&#39;i eğitimde de var</strong></div>  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="92.8" width="30.0" height="45.2"><title>3472</title></rect>
+      <rect class="s0" x="33.0" y="0.0" width="30.0" height="138.0"><title>10612</title></rect>
+      <rect class="s0" x="65.0" y="74.9" width="30.0" height="63.1"><title>4853</title></rect>
+      <rect class="s0" x="97.0" y="93.2" width="30.0" height="44.8"><title>3445</title></rect>
+      <rect class="s0" x="129.0" y="93.4" width="30.0" height="44.6"><title>3428</title></rect>
+      <rect class="s0" x="161.0" y="96.3" width="30.0" height="41.7"><title>3207</title></rect>
+      <rect class="s0" x="193.0" y="104.0" width="30.0" height="34.0"><title>2611</title></rect>
+      <rect class="s0" x="225.0" y="107.7" width="30.0" height="30.3"><title>2327</title></rect>
+      <rect class="s0" x="257.0" y="110.5" width="30.0" height="27.5"><title>2114</title></rect>
+      <rect class="s0" x="289.0" y="109.8" width="30.0" height="28.2"><title>2165</title></rect>
+      <rect class="s0" x="321.0" y="110.5" width="30.0" height="27.5"><title>2111</title></rect>
+      <rect class="s0" x="353.0" y="112.3" width="30.0" height="25.7"><title>1978</title></rect>
+      <rect class="s0" x="385.0" y="115.3" width="30.0" height="22.7"><title>1748</title></rect>
+      <rect class="s0" x="417.0" y="119.0" width="30.0" height="19.0"><title>1460</title></rect>
+      <rect class="s0" x="449.0" y="123.2" width="30.0" height="14.8"><title>1136</title></rect>
+      <rect class="s0" x="481.0" y="127.2" width="30.0" height="10.8"><title>829</title></rect>
+      <rect class="s0" x="513.0" y="130.1" width="30.0" height="7.9"><title>607</title></rect>
+      <rect class="s0" x="545.0" y="132.8" width="30.0" height="5.2"><title>398</title></rect>
+      <rect class="s0" x="577.0" y="134.3" width="30.0" height="3.7"><title>282</title></rect>
+      <rect class="s0" x="609.0" y="130.0" width="30.0" height="8.0"><title>619</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">104</text>
+      <text x="272.0" y="154" text-anchor="middle">208</text>
+      <text x="400.0" y="154" text-anchor="middle">312</text>
+      <text x="528.0" y="154" text-anchor="middle">416</text>
+      <text x="624.0" y="154" text-anchor="middle">494+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="92.8" width="15.0" height="45.2"><title>%7.0</title></rect>
+      <rect class="s0" x="33.0" y="0.0" width="15.0" height="138.0"><title>%21.5</title></rect>
+      <rect class="s0" x="65.0" y="74.9" width="15.0" height="63.1"><title>%9.8</title></rect>
+      <rect class="s0" x="97.0" y="93.2" width="15.0" height="44.8"><title>%7.0</title></rect>
+      <rect class="s0" x="129.0" y="93.4" width="15.0" height="44.6"><title>%6.9</title></rect>
+      <rect class="s0" x="161.0" y="96.3" width="15.0" height="41.7"><title>%6.5</title></rect>
+      <rect class="s0" x="193.0" y="104.0" width="15.0" height="34.0"><title>%5.3</title></rect>
+      <rect class="s0" x="225.0" y="107.7" width="15.0" height="30.3"><title>%4.7</title></rect>
+      <rect class="s0" x="257.0" y="110.5" width="15.0" height="27.5"><title>%4.3</title></rect>
+      <rect class="s0" x="289.0" y="109.8" width="15.0" height="28.2"><title>%4.4</title></rect>
+      <rect class="s0" x="321.0" y="110.5" width="15.0" height="27.5"><title>%4.3</title></rect>
+      <rect class="s0" x="353.0" y="112.3" width="15.0" height="25.7"><title>%4.0</title></rect>
+      <rect class="s0" x="385.0" y="115.3" width="15.0" height="22.7"><title>%3.5</title></rect>
+      <rect class="s0" x="417.0" y="119.0" width="15.0" height="19.0"><title>%3.0</title></rect>
+      <rect class="s0" x="449.0" y="123.2" width="15.0" height="14.8"><title>%2.3</title></rect>
+      <rect class="s0" x="481.0" y="127.2" width="15.0" height="10.8"><title>%1.7</title></rect>
+      <rect class="s0" x="513.0" y="130.1" width="15.0" height="7.9"><title>%1.2</title></rect>
+      <rect class="s0" x="545.0" y="132.8" width="15.0" height="5.2"><title>%0.8</title></rect>
+      <rect class="s0" x="577.0" y="134.3" width="15.0" height="3.7"><title>%0.6</title></rect>
+      <rect class="s0" x="609.0" y="130.0" width="15.0" height="8.0"><title>%1.3</title></rect>
+      <rect class="s1" x="16.0" y="94.0" width="15.0" height="44.0"><title>%6.8</title></rect>
+      <rect class="s1" x="48.0" y="0.6" width="15.0" height="137.4"><title>%21.4</title></rect>
+      <rect class="s1" x="80.0" y="76.0" width="15.0" height="62.0"><title>%9.7</title></rect>
+      <rect class="s1" x="112.0" y="87.6" width="15.0" height="50.4"><title>%7.8</title></rect>
+      <rect class="s1" x="144.0" y="92.8" width="15.0" height="45.2"><title>%7.0</title></rect>
+      <rect class="s1" x="176.0" y="93.3" width="15.0" height="44.7"><title>%7.0</title></rect>
+      <rect class="s1" x="208.0" y="107.6" width="15.0" height="30.4"><title>%4.7</title></rect>
+      <rect class="s1" x="240.0" y="109.6" width="15.0" height="28.4"><title>%4.4</title></rect>
+      <rect class="s1" x="272.0" y="114.3" width="15.0" height="23.7"><title>%3.7</title></rect>
+      <rect class="s1" x="304.0" y="109.8" width="15.0" height="28.2"><title>%4.4</title></rect>
+      <rect class="s1" x="336.0" y="109.6" width="15.0" height="28.4"><title>%4.4</title></rect>
+      <rect class="s1" x="368.0" y="113.8" width="15.0" height="24.2"><title>%3.8</title></rect>
+      <rect class="s1" x="400.0" y="113.0" width="15.0" height="25.0"><title>%3.9</title></rect>
+      <rect class="s1" x="432.0" y="120.7" width="15.0" height="17.3"><title>%2.7</title></rect>
+      <rect class="s1" x="464.0" y="123.7" width="15.0" height="14.3"><title>%2.2</title></rect>
+      <rect class="s1" x="496.0" y="124.4" width="15.0" height="13.6"><title>%2.1</title></rect>
+      <rect class="s1" x="528.0" y="132.6" width="15.0" height="5.4"><title>%0.8</title></rect>
+      <rect class="s1" x="560.0" y="131.6" width="15.0" height="6.4"><title>%1.0</title></rect>
+      <rect class="s1" x="592.0" y="133.8" width="15.0" height="4.2"><title>%0.7</title></rect>
+      <rect class="s1" x="624.0" y="128.9" width="15.0" height="9.1"><title>%1.4</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">104</text>
+      <text x="272.0" y="154" text-anchor="middle">208</text>
+      <text x="400.0" y="154" text-anchor="middle">312</text>
+      <text x="528.0" y="154" text-anchor="middle">416</text>
+      <text x="624.0" y="154" text-anchor="middle">494+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>49402</td><td>7</td><td>121</td>
+          <td>156.4</td><td>398</td><td>720</td></tr>
+      <tr><td>eval</td><td>2600</td><td>11</td><td>121</td>
+          <td>157.1</td><td>400</td><td>587</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "train": "results\\tr-alpaca-gpt4-malhajar\\train.jsonl",
+  "eval": "results\\tr-alpaca-gpt4-malhajar\\eval.jsonl",
+  "train_lines": 49402,
+  "removed_train": [
+    {
+      "id": 32168,
+      "reasons": [
+        "near_duplicate: Satır 9003 ile yakın tekrar grubunda (benzerlik 0.89)"
+      ]
+    }
+  ],
+  "removed_eval": [],
+  "skipped_checks": {},
+  "findings": [
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        32168
+      ],
+      "message": "Satır 9003 ile yakın tekrar grubunda (benzerlik 0.89)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        1633,
+        42924
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 1633, 42924 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        2862,
+        16067
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 2862, 16067 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        3429,
+        12726
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 3429, 12726 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        41425,
+        48531
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 41425, 48531 (en düşük cevap benzerliği 0.02)"
+    }
+  ]
+}

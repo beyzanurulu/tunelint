@@ -1,0 +1,4075 @@
+{
+  "train": "results\\wizardlm-evol-70k\\train.jsonl",
+  "eval": "results\\wizardlm-evol-70k\\eval.jsonl",
+  "train_lines": 66500,
+  "removed_train": [
+    {
+      "id": 943,
+      "reasons": [
+        "length: 2142 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 1297,
+      "reasons": [
+        "length: 2101 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 1403,
+      "reasons": [
+        "length: 2101 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 1556,
+      "reasons": [
+        "length: 2445 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 2177,
+      "reasons": [
+        "length: 2083 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 3126,
+      "reasons": [
+        "length: 2070 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 3161,
+      "reasons": [
+        "length: 2132 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 3212,
+      "reasons": [
+        "length: 2153 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 3300,
+      "reasons": [
+        "length: 3667 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 3538,
+      "reasons": [
+        "length: 2185 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 3718,
+      "reasons": [
+        "length: 2230 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 4362,
+      "reasons": [
+        "length: 11469 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 4380,
+      "reasons": [
+        "length: 2116 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 4563,
+      "reasons": [
+        "length: 2133 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 4635,
+      "reasons": [
+        "length: 6318 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 5093,
+      "reasons": [
+        "length: 2191 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 5199,
+      "reasons": [
+        "length: 2137 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 5885,
+      "reasons": [
+        "length: 2117 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 6371,
+      "reasons": [
+        "length: 2702 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 6612,
+      "reasons": [
+        "length: 2085 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 6835,
+      "reasons": [
+        "length: 2108 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 6904,
+      "reasons": [
+        "length: 2276 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7019,
+      "reasons": [
+        "length: 2338 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7268,
+      "reasons": [
+        "length: 2103 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7303,
+      "reasons": [
+        "length: 2058 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7342,
+      "reasons": [
+        "length: 2462 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7592,
+      "reasons": [
+        "length: 2098 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7670,
+      "reasons": [
+        "length: 2255 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7765,
+      "reasons": [
+        "length: 2197 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7916,
+      "reasons": [
+        "length: 3431 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 8186,
+      "reasons": [
+        "length: 4319 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 8439,
+      "reasons": [
+        "length: 2087 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 8589,
+      "reasons": [
+        "length: 3871 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 8734,
+      "reasons": [
+        "length: 2120 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 9009,
+      "reasons": [
+        "length: 2221 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 9231,
+      "reasons": [
+        "length: 3040 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 9357,
+      "reasons": [
+        "length: 2463 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 10115,
+      "reasons": [
+        "length: 2155 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 10161,
+      "reasons": [
+        "length: 2387 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 10628,
+      "reasons": [
+        "length: 2586 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 10685,
+      "reasons": [
+        "length: 2645 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 11764,
+      "reasons": [
+        "length: 2244 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 13295,
+      "reasons": [
+        "length: 2306 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 13461,
+      "reasons": [
+        "length: 2098 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 13607,
+      "reasons": [
+        "length: 2315 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 13855,
+      "reasons": [
+        "length: 2085 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 14406,
+      "reasons": [
+        "length: 2125 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 14932,
+      "reasons": [
+        "length: 2180 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 15126,
+      "reasons": [
+        "length: 2173 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 15574,
+      "reasons": [
+        "length: 2118 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 15637,
+      "reasons": [
+        "length: 2227 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 15799,
+      "reasons": [
+        "length: 2113 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 15938,
+      "reasons": [
+        "length: 2462 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 16297,
+      "reasons": [
+        "length: 2183 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 16692,
+      "reasons": [
+        "length: 2055 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 17401,
+      "reasons": [
+        "length: 2702 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 17512,
+      "reasons": [
+        "length: 2159 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 18082,
+      "reasons": [
+        "length: 2244 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 18126,
+      "reasons": [
+        "length: 2166 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 19725,
+      "reasons": [
+        "length: 2564 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 20356,
+      "reasons": [
+        "length: 2191 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 20721,
+      "reasons": [
+        "length: 4039 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 21005,
+      "reasons": [
+        "length: 2304 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 21063,
+      "reasons": [
+        "length: 2077 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 21201,
+      "reasons": [
+        "length: 2105 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 21465,
+      "reasons": [
+        "length: 2221 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 21480,
+      "reasons": [
+        "length: 2554 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 21835,
+      "reasons": [
+        "length: 2300 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 21874,
+      "reasons": [
+        "length: 11773 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 21907,
+      "reasons": [
+        "length: 2219 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 22045,
+      "reasons": [
+        "length: 2085 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 22527,
+      "reasons": [
+        "length: 2185 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 22552,
+      "reasons": [
+        "length: 2242 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 23240,
+      "reasons": [
+        "length: 2421 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 23775,
+      "reasons": [
+        "length: 4343 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 23883,
+      "reasons": [
+        "length: 2324 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 24068,
+      "reasons": [
+        "length: 2630 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 24103,
+      "reasons": [
+        "length: 2828 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 24176,
+      "reasons": [
+        "length: 2268 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 24183,
+      "reasons": [
+        "length: 2104 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 24399,
+      "reasons": [
+        "length: 2130 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 24626,
+      "reasons": [
+        "length: 3887 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 24751,
+      "reasons": [
+        "length: 3536 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 25459,
+      "reasons": [
+        "length: 2340 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 25978,
+      "reasons": [
+        "length: 2805 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 26039,
+      "reasons": [
+        "length: 2117 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 26072,
+      "reasons": [
+        "length: 2478 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 26521,
+      "reasons": [
+        "length: 2189 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 26540,
+      "reasons": [
+        "length: 2237 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 27833,
+      "reasons": [
+        "length: 2161 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 28357,
+      "reasons": [
+        "length: 2235 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 28782,
+      "reasons": [
+        "length: 2123 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 29623,
+      "reasons": [
+        "length: 2736 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 30014,
+      "reasons": [
+        "length: 2380 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 30705,
+      "reasons": [
+        "length: 2339 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 30963,
+      "reasons": [
+        "length: 2134 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 31177,
+      "reasons": [
+        "length: 2210 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 31242,
+      "reasons": [
+        "length: 2210 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 31599,
+      "reasons": [
+        "length: 2068 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 32192,
+      "reasons": [
+        "length: 2173 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 32427,
+      "reasons": [
+        "length: 2196 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 32514,
+      "reasons": [
+        "length: 2308 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 32544,
+      "reasons": [
+        "length: 2068 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 32562,
+      "reasons": [
+        "length: 2777 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 32704,
+      "reasons": [
+        "length: 2107 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 33011,
+      "reasons": [
+        "length: 2543 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 33053,
+      "reasons": [
+        "length: 2334 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 33127,
+      "reasons": [
+        "length: 2077 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 33263,
+      "reasons": [
+        "length: 2266 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 33424,
+      "reasons": [
+        "length: 2168 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 33518,
+      "reasons": [
+        "length: 2072 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 33552,
+      "reasons": [
+        "length: 2258 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 33681,
+      "reasons": [
+        "length: 2105 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 33830,
+      "reasons": [
+        "length: 2105 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 33926,
+      "reasons": [
+        "length: 2089 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 34015,
+      "reasons": [
+        "length: 2118 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 34205,
+      "reasons": [
+        "length: 2208 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 34315,
+      "reasons": [
+        "length: 2238 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 34483,
+      "reasons": [
+        "length: 2237 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 34666,
+      "reasons": [
+        "length: 2204 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 35243,
+      "reasons": [
+        "length: 2409 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 35724,
+      "reasons": [
+        "length: 2488 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 35941,
+      "reasons": [
+        "length: 2172 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 36573,
+      "reasons": [
+        "length: 2563 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 37319,
+      "reasons": [
+        "length: 2379 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 37450,
+      "reasons": [
+        "length: 2316 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 37808,
+      "reasons": [
+        "length: 2237 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 37814,
+      "reasons": [
+        "length: 2179 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 37828,
+      "reasons": [
+        "length: 2168 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 38381,
+      "reasons": [
+        "length: 2474 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 38482,
+      "reasons": [
+        "length: 2504 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 39825,
+      "reasons": [
+        "length: 2079 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 40235,
+      "reasons": [
+        "length: 2129 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 40364,
+      "reasons": [
+        "length: 2117 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 40725,
+      "reasons": [
+        "length: 3121 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 41027,
+      "reasons": [
+        "length: 2168 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 41056,
+      "reasons": [
+        "length: 2159 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 41240,
+      "reasons": [
+        "length: 2082 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 41514,
+      "reasons": [
+        "length: 2134 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 41558,
+      "reasons": [
+        "length: 2135 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 42239,
+      "reasons": [
+        "length: 2161 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 42332,
+      "reasons": [
+        "length: 2268 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 42356,
+      "reasons": [
+        "length: 2616 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 43289,
+      "reasons": [
+        "length: 2070 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 43737,
+      "reasons": [
+        "length: 2138 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 44486,
+      "reasons": [
+        "length: 2118 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 44719,
+      "reasons": [
+        "length: 5051 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 45397,
+      "reasons": [
+        "length: 2313 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 45527,
+      "reasons": [
+        "length: 2177 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 45903,
+      "reasons": [
+        "length: 2762 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 46528,
+      "reasons": [
+        "length: 2094 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 46580,
+      "reasons": [
+        "length: 2296 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 46664,
+      "reasons": [
+        "length: 2155 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 46765,
+      "reasons": [
+        "length: 2200 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 46785,
+      "reasons": [
+        "length: 2118 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 46807,
+      "reasons": [
+        "length: 2300 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 47098,
+      "reasons": [
+        "length: 2071 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 47373,
+      "reasons": [
+        "length: 2157 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 47625,
+      "reasons": [
+        "length: 2380 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 47671,
+      "reasons": [
+        "length: 2404 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 47694,
+      "reasons": [
+        "length: 2340 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 47738,
+      "reasons": [
+        "length: 2370 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 47839,
+      "reasons": [
+        "length: 2113 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 47957,
+      "reasons": [
+        "length: 2097 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 48029,
+      "reasons": [
+        "length: 2152 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 48513,
+      "reasons": [
+        "length: 2056 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 48605,
+      "reasons": [
+        "length: 2050 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 48635,
+      "reasons": [
+        "length: 2061 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 49035,
+      "reasons": [
+        "length: 2174 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 49628,
+      "reasons": [
+        "duplicate: Satır 49253 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 50452,
+      "reasons": [
+        "length: 2390 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 50603,
+      "reasons": [
+        "length: 2235 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 51035,
+      "reasons": [
+        "length: 2991 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 51059,
+      "reasons": [
+        "duplicate: Satır 49190 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 51106,
+      "reasons": [
+        "duplicate: Satır 49227 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 51439,
+      "reasons": [
+        "duplicate: Satır 49220 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 51455,
+      "reasons": [
+        "length: 2080 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 51493,
+      "reasons": [
+        "duplicate: Satır 49209 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 51941,
+      "reasons": [
+        "length: 2545 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 52176,
+      "reasons": [
+        "duplicate: Satır 49287 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 52191,
+      "reasons": [
+        "duplicate: Satır 49155 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 52623,
+      "reasons": [
+        "duplicate: Satır 49297 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 52648,
+      "reasons": [
+        "duplicate: Satır 49317 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 52676,
+      "reasons": [
+        "length: 2115 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 52930,
+      "reasons": [
+        "length: 2085 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 53099,
+      "reasons": [
+        "duplicate: Satır 49200 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 53233,
+      "reasons": [
+        "duplicate: Satır 49225 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 53237,
+      "reasons": [
+        "length: 3060 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 53306,
+      "reasons": [
+        "duplicate: Satır 49264 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 53385,
+      "reasons": [
+        "duplicate: Satır 49179 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 53447,
+      "reasons": [
+        "length: 2118 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 53712,
+      "reasons": [
+        "length: 2079 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 53756,
+      "reasons": [
+        "duplicate: Satır 49278 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 53949,
+      "reasons": [
+        "length: 2341 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 54025,
+      "reasons": [
+        "length: 2398 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 54382,
+      "reasons": [
+        "length: 2189 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 54385,
+      "reasons": [
+        "length: 2322 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 54509,
+      "reasons": [
+        "length: 2925 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 54662,
+      "reasons": [
+        "length: 2700 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 55082,
+      "reasons": [
+        "length: 2076 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 55087,
+      "reasons": [
+        "length: 2103 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 55271,
+      "reasons": [
+        "duplicate: Satır 49301 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 55401,
+      "reasons": [
+        "duplicate: Satır 49314 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 55734,
+      "reasons": [
+        "duplicate: Satır 49288 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 55857,
+      "reasons": [
+        "duplicate: Satır 49241 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 55858,
+      "reasons": [
+        "length: 2088 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 56025,
+      "reasons": [
+        "length: 2196 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 56279,
+      "reasons": [
+        "length: 3246 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 56680,
+      "reasons": [
+        "duplicate: Satır 49218 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 56754,
+      "reasons": [
+        "duplicate: Satır 49271 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 56832,
+      "reasons": [
+        "duplicate: Satır 49196 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57026,
+      "reasons": [
+        "length: 2411 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 57172,
+      "reasons": [
+        "duplicate: Satır 49246 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57209,
+      "reasons": [
+        "length: 4082 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 57240,
+      "reasons": [
+        "duplicate: Satır 49292 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57308,
+      "reasons": [
+        "duplicate: Satır 49249 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57378,
+      "reasons": [
+        "length: 2248 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 57398,
+      "reasons": [
+        "duplicate: Satır 49191 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57400,
+      "reasons": [
+        "duplicate: Satır 49182 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57418,
+      "reasons": [
+        "duplicate: Satır 49159 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57519,
+      "reasons": [
+        "length: 2146 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 57787,
+      "reasons": [
+        "duplicate: Satır 49302 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57842,
+      "reasons": [
+        "length: 2191 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 57875,
+      "reasons": [
+        "duplicate: Satır 49173 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57876,
+      "reasons": [
+        "duplicate: Satır 49309 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57882,
+      "reasons": [
+        "duplicate: Satır 49180 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 57894,
+      "reasons": [
+        "length: 2187 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 58016,
+      "reasons": [
+        "length: 2954 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 58062,
+      "reasons": [
+        "duplicate: Satır 49291 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 58394,
+      "reasons": [
+        "duplicate: Satır 49183 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 58443,
+      "reasons": [
+        "duplicate: Satır 49156 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 58706,
+      "reasons": [
+        "duplicate: Satır 49168 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 58957,
+      "reasons": [
+        "length: 2113 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 59007,
+      "reasons": [
+        "length: 3421 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 59160,
+      "reasons": [
+        "length: 3453 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 59492,
+      "reasons": [
+        "length: 2116 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 59651,
+      "reasons": [
+        "duplicate: Satır 49203 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 59687,
+      "reasons": [
+        "length: 2153 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 60078,
+      "reasons": [
+        "length: 2163 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 60137,
+      "reasons": [
+        "length: 2371 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 60208,
+      "reasons": [
+        "duplicate: Satır 49238 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 60422,
+      "reasons": [
+        "length: 2253 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 60443,
+      "reasons": [
+        "length: 2249 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 60524,
+      "reasons": [
+        "duplicate: Satır 49219 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 60574,
+      "reasons": [
+        "length: 2082 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 60684,
+      "reasons": [
+        "duplicate: Satır 49237 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 60892,
+      "reasons": [
+        "duplicate: Satır 49216 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 61009,
+      "reasons": [
+        "length: 2089 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 61585,
+      "reasons": [
+        "length: 2637 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 61847,
+      "reasons": [
+        "length: 2773 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 61926,
+      "reasons": [
+        "length: 2105 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 61965,
+      "reasons": [
+        "length: 2152 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 62003,
+      "reasons": [
+        "length: 4053 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 62050,
+      "reasons": [
+        "duplicate: Satır 49231 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 62153,
+      "reasons": [
+        "duplicate: Satır 49223 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 62173,
+      "reasons": [
+        "duplicate: Satır 49206 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 62191,
+      "reasons": [
+        "length: 2144 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 62254,
+      "reasons": [
+        "duplicate: Satır 49269 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 62287,
+      "reasons": [
+        "length: 4047 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 62445,
+      "reasons": [
+        "format: Boş cevap"
+      ]
+    },
+    {
+      "id": 62464,
+      "reasons": [
+        "length: 2109 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 62545,
+      "reasons": [
+        "duplicate: Satır 49175 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 62666,
+      "reasons": [
+        "length: 2112 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 62948,
+      "reasons": [
+        "duplicate: Satır 49266 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 63242,
+      "reasons": [
+        "length: 2376 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 63263,
+      "reasons": [
+        "duplicate: Satır 49236 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 63450,
+      "reasons": [
+        "length: 2086 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 63638,
+      "reasons": [
+        "duplicate: Satır 49295 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 63927,
+      "reasons": [
+        "duplicate: Satır 49233 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 64035,
+      "reasons": [
+        "length: 2381 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 64056,
+      "reasons": [
+        "length: 2384 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 64058,
+      "reasons": [
+        "length: 2159 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 64283,
+      "reasons": [
+        "length: 2139 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 64284,
+      "reasons": [
+        "duplicate: Satır 49161 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 64455,
+      "reasons": [
+        "duplicate: Satır 49267 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 64666,
+      "reasons": [
+        "duplicate: Satır 49193 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 64832,
+      "reasons": [
+        "length: 2163 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 64900,
+      "reasons": [
+        "duplicate: Satır 49268 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 65082,
+      "reasons": [
+        "duplicate: Satır 49215 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 65274,
+      "reasons": [
+        "duplicate: Satır 49247 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 65531,
+      "reasons": [
+        "duplicate: Satır 49153 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 65561,
+      "reasons": [
+        "length: 2057 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 65606,
+      "reasons": [
+        "duplicate: Satır 49201 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 65824,
+      "reasons": [
+        "duplicate: Satır 49277 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 65971,
+      "reasons": [
+        "length: 2102 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 65975,
+      "reasons": [
+        "length: 2802 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 66236,
+      "reasons": [
+        "duplicate: Satır 49154 ile birebir aynı"
+      ]
+    }
+  ],
+  "removed_eval": [
+    2556,
+    2560,
+    2685,
+    2723
+  ],
+  "skipped_checks": {},
+  "findings": [
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        943
+      ],
+      "message": "2142 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        1297
+      ],
+      "message": "2101 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        1403
+      ],
+      "message": "2101 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        1556
+      ],
+      "message": "2445 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        2177
+      ],
+      "message": "2083 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        3126
+      ],
+      "message": "2070 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        3161
+      ],
+      "message": "2132 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        3212
+      ],
+      "message": "2153 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        3300
+      ],
+      "message": "3667 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        3538
+      ],
+      "message": "2185 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        3718
+      ],
+      "message": "2230 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        4362
+      ],
+      "message": "11469 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        4380
+      ],
+      "message": "2116 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        4563
+      ],
+      "message": "2133 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        4635
+      ],
+      "message": "6318 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        5093
+      ],
+      "message": "2191 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        5199
+      ],
+      "message": "2137 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        5885
+      ],
+      "message": "2117 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        6371
+      ],
+      "message": "2702 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        6612
+      ],
+      "message": "2085 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        6835
+      ],
+      "message": "2108 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        6904
+      ],
+      "message": "2276 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7019
+      ],
+      "message": "2338 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7268
+      ],
+      "message": "2103 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7303
+      ],
+      "message": "2058 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7342
+      ],
+      "message": "2462 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7592
+      ],
+      "message": "2098 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7670
+      ],
+      "message": "2255 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7765
+      ],
+      "message": "2197 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7916
+      ],
+      "message": "3431 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        8186
+      ],
+      "message": "4319 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        8439
+      ],
+      "message": "2087 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        8589
+      ],
+      "message": "3871 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        8734
+      ],
+      "message": "2120 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        9009
+      ],
+      "message": "2221 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        9231
+      ],
+      "message": "3040 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        9357
+      ],
+      "message": "2463 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        10115
+      ],
+      "message": "2155 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        10161
+      ],
+      "message": "2387 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        10628
+      ],
+      "message": "2586 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        10685
+      ],
+      "message": "2645 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        11764
+      ],
+      "message": "2244 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        13295
+      ],
+      "message": "2306 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        13461
+      ],
+      "message": "2098 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        13607
+      ],
+      "message": "2315 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        13855
+      ],
+      "message": "2085 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        14406
+      ],
+      "message": "2125 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        14932
+      ],
+      "message": "2180 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        15126
+      ],
+      "message": "2173 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        15574
+      ],
+      "message": "2118 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        15637
+      ],
+      "message": "2227 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        15799
+      ],
+      "message": "2113 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        15938
+      ],
+      "message": "2462 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        16297
+      ],
+      "message": "2183 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        16692
+      ],
+      "message": "2055 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        17401
+      ],
+      "message": "2702 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        17512
+      ],
+      "message": "2159 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        18082
+      ],
+      "message": "2244 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        18126
+      ],
+      "message": "2166 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        19725
+      ],
+      "message": "2564 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        20356
+      ],
+      "message": "2191 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        20721
+      ],
+      "message": "4039 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        21005
+      ],
+      "message": "2304 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        21063
+      ],
+      "message": "2077 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        21201
+      ],
+      "message": "2105 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        21465
+      ],
+      "message": "2221 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        21480
+      ],
+      "message": "2554 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        21835
+      ],
+      "message": "2300 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        21874
+      ],
+      "message": "11773 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        21907
+      ],
+      "message": "2219 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        22045
+      ],
+      "message": "2085 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        22527
+      ],
+      "message": "2185 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        22552
+      ],
+      "message": "2242 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        23240
+      ],
+      "message": "2421 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        23775
+      ],
+      "message": "4343 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        23883
+      ],
+      "message": "2324 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        24068
+      ],
+      "message": "2630 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        24103
+      ],
+      "message": "2828 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        24176
+      ],
+      "message": "2268 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        24183
+      ],
+      "message": "2104 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        24399
+      ],
+      "message": "2130 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        24626
+      ],
+      "message": "3887 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        24751
+      ],
+      "message": "3536 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        25459
+      ],
+      "message": "2340 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        25978
+      ],
+      "message": "2805 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        26039
+      ],
+      "message": "2117 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        26072
+      ],
+      "message": "2478 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        26521
+      ],
+      "message": "2189 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        26540
+      ],
+      "message": "2237 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        27833
+      ],
+      "message": "2161 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        28357
+      ],
+      "message": "2235 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        28782
+      ],
+      "message": "2123 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        29623
+      ],
+      "message": "2736 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        30014
+      ],
+      "message": "2380 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        30705
+      ],
+      "message": "2339 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        30963
+      ],
+      "message": "2134 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        31177
+      ],
+      "message": "2210 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        31242
+      ],
+      "message": "2210 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        31599
+      ],
+      "message": "2068 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        32192
+      ],
+      "message": "2173 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        32427
+      ],
+      "message": "2196 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        32514
+      ],
+      "message": "2308 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        32544
+      ],
+      "message": "2068 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        32562
+      ],
+      "message": "2777 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        32704
+      ],
+      "message": "2107 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        33011
+      ],
+      "message": "2543 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        33053
+      ],
+      "message": "2334 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        33127
+      ],
+      "message": "2077 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        33263
+      ],
+      "message": "2266 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        33424
+      ],
+      "message": "2168 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        33518
+      ],
+      "message": "2072 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        33552
+      ],
+      "message": "2258 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        33681
+      ],
+      "message": "2105 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        33830
+      ],
+      "message": "2105 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        33926
+      ],
+      "message": "2089 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        34015
+      ],
+      "message": "2118 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        34205
+      ],
+      "message": "2208 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        34315
+      ],
+      "message": "2238 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        34483
+      ],
+      "message": "2237 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        34666
+      ],
+      "message": "2204 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        35243
+      ],
+      "message": "2409 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        35724
+      ],
+      "message": "2488 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        35941
+      ],
+      "message": "2172 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        36573
+      ],
+      "message": "2563 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        37319
+      ],
+      "message": "2379 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        37450
+      ],
+      "message": "2316 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        37808
+      ],
+      "message": "2237 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        37814
+      ],
+      "message": "2179 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        37828
+      ],
+      "message": "2168 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        38381
+      ],
+      "message": "2474 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        38482
+      ],
+      "message": "2504 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        39825
+      ],
+      "message": "2079 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        40235
+      ],
+      "message": "2129 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        40364
+      ],
+      "message": "2117 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        40725
+      ],
+      "message": "3121 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        41027
+      ],
+      "message": "2168 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        41056
+      ],
+      "message": "2159 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        41240
+      ],
+      "message": "2082 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        41514
+      ],
+      "message": "2134 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        41558
+      ],
+      "message": "2135 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        42239
+      ],
+      "message": "2161 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        42332
+      ],
+      "message": "2268 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        42356
+      ],
+      "message": "2616 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        43289
+      ],
+      "message": "2070 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        43737
+      ],
+      "message": "2138 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        44486
+      ],
+      "message": "2118 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        44719
+      ],
+      "message": "5051 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        45397
+      ],
+      "message": "2313 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        45527
+      ],
+      "message": "2177 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        45903
+      ],
+      "message": "2762 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        46528
+      ],
+      "message": "2094 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        46580
+      ],
+      "message": "2296 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        46664
+      ],
+      "message": "2155 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        46765
+      ],
+      "message": "2200 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        46785
+      ],
+      "message": "2118 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        46807
+      ],
+      "message": "2300 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        47098
+      ],
+      "message": "2071 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        47373
+      ],
+      "message": "2157 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        47625
+      ],
+      "message": "2380 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        47671
+      ],
+      "message": "2404 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        47694
+      ],
+      "message": "2340 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        47738
+      ],
+      "message": "2370 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        47839
+      ],
+      "message": "2113 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        47957
+      ],
+      "message": "2097 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        48029
+      ],
+      "message": "2152 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        48513
+      ],
+      "message": "2056 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        48605
+      ],
+      "message": "2050 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        48635
+      ],
+      "message": "2061 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        49035
+      ],
+      "message": "2174 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        50452
+      ],
+      "message": "2390 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        50603
+      ],
+      "message": "2235 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        51035
+      ],
+      "message": "2991 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        51455
+      ],
+      "message": "2080 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        51941
+      ],
+      "message": "2545 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        52676
+      ],
+      "message": "2115 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        52930
+      ],
+      "message": "2085 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        53237
+      ],
+      "message": "3060 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        53447
+      ],
+      "message": "2118 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        53712
+      ],
+      "message": "2079 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        53949
+      ],
+      "message": "2341 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        54025
+      ],
+      "message": "2398 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        54382
+      ],
+      "message": "2189 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        54385
+      ],
+      "message": "2322 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        54509
+      ],
+      "message": "2925 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        54662
+      ],
+      "message": "2700 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        55082
+      ],
+      "message": "2076 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        55087
+      ],
+      "message": "2103 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        55858
+      ],
+      "message": "2088 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        56025
+      ],
+      "message": "2196 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        56279
+      ],
+      "message": "3246 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        57026
+      ],
+      "message": "2411 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        57209
+      ],
+      "message": "4082 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        57378
+      ],
+      "message": "2248 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        57519
+      ],
+      "message": "2146 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        57842
+      ],
+      "message": "2191 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        57894
+      ],
+      "message": "2187 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        58016
+      ],
+      "message": "2954 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        58957
+      ],
+      "message": "2113 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        59007
+      ],
+      "message": "3421 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        59160
+      ],
+      "message": "3453 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        59492
+      ],
+      "message": "2116 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        59687
+      ],
+      "message": "2153 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        60078
+      ],
+      "message": "2163 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        60137
+      ],
+      "message": "2371 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        60422
+      ],
+      "message": "2253 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        60443
+      ],
+      "message": "2249 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        60574
+      ],
+      "message": "2082 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        61009
+      ],
+      "message": "2089 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        61585
+      ],
+      "message": "2637 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        61847
+      ],
+      "message": "2773 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        61926
+      ],
+      "message": "2105 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        61965
+      ],
+      "message": "2152 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        62003
+      ],
+      "message": "4053 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        62191
+      ],
+      "message": "2144 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        62287
+      ],
+      "message": "4047 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        62464
+      ],
+      "message": "2109 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        62666
+      ],
+      "message": "2112 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        63242
+      ],
+      "message": "2376 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        63450
+      ],
+      "message": "2086 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        64035
+      ],
+      "message": "2381 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        64056
+      ],
+      "message": "2384 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        64058
+      ],
+      "message": "2159 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        64283
+      ],
+      "message": "2139 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        64832
+      ],
+      "message": "2163 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        65561
+      ],
+      "message": "2057 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        65971
+      ],
+      "message": "2102 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        65975
+      ],
+      "message": "2802 token, sınır 2048"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        62445
+      ],
+      "message": "Boş cevap"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        65531
+      ],
+      "message": "Satır 49153 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        66236
+      ],
+      "message": "Satır 49154 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        52191
+      ],
+      "message": "Satır 49155 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        58443
+      ],
+      "message": "Satır 49156 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        57418
+      ],
+      "message": "Satır 49159 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        64284
+      ],
+      "message": "Satır 49161 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        58706
+      ],
+      "message": "Satır 49168 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        57875
+      ],
+      "message": "Satır 49173 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        62545
+      ],
+      "message": "Satır 49175 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        53385
+      ],
+      "message": "Satır 49179 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        57882
+      ],
+      "message": "Satır 49180 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        57400
+      ],
+      "message": "Satır 49182 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        58394
+      ],
+      "message": "Satır 49183 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        51059
+      ],
+      "message": "Satır 49190 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        57398
+      ],
+      "message": "Satır 49191 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        64666
+      ],
+      "message": "Satır 49193 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        56832
+      ],
+      "message": "Satır 49196 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        53099
+      ],
+      "message": "Satır 49200 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        65606
+      ],
+      "message": "Satır 49201 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        59651
+      ],
+      "message": "Satır 49203 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        62173
+      ],
+      "message": "Satır 49206 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        51493
+      ],
+      "message": "Satır 49209 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        65082
+      ],
+      "message": "Satır 49215 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        60892
+      ],
+      "message": "Satır 49216 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        56680
+      ],
+      "message": "Satır 49218 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        60524
+      ],
+      "message": "Satır 49219 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        51439
+      ],
+      "message": "Satır 49220 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        62153
+      ],
+      "message": "Satır 49223 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        53233
+      ],
+      "message": "Satır 49225 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        51106
+      ],
+      "message": "Satır 49227 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        62050
+      ],
+      "message": "Satır 49231 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        63927
+      ],
+      "message": "Satır 49233 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        63263
+      ],
+      "message": "Satır 49236 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        60684
+      ],
+      "message": "Satır 49237 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        60208
+      ],
+      "message": "Satır 49238 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        55857
+      ],
+      "message": "Satır 49241 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        57172
+      ],
+      "message": "Satır 49246 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        65274
+      ],
+      "message": "Satır 49247 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        57308
+      ],
+      "message": "Satır 49249 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        49628
+      ],
+      "message": "Satır 49253 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        53306
+      ],
+      "message": "Satır 49264 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        62948
+      ],
+      "message": "Satır 49266 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        64455
+      ],
+      "message": "Satır 49267 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        64900
+      ],
+      "message": "Satır 49268 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        62254
+      ],
+      "message": "Satır 49269 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        56754
+      ],
+      "message": "Satır 49271 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        65824
+      ],
+      "message": "Satır 49277 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        53756
+      ],
+      "message": "Satır 49278 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        52176
+      ],
+      "message": "Satır 49287 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        55734
+      ],
+      "message": "Satır 49288 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        58062
+      ],
+      "message": "Satır 49291 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        57240
+      ],
+      "message": "Satır 49292 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        63638
+      ],
+      "message": "Satır 49295 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        52623
+      ],
+      "message": "Satır 49297 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        55271
+      ],
+      "message": "Satır 49301 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        57787
+      ],
+      "message": "Satır 49302 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        57876
+      ],
+      "message": "Satır 49309 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        55401
+      ],
+      "message": "Satır 49314 ile birebir aynı"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        52648
+      ],
+      "message": "Satır 49317 ile birebir aynı"
+    },
+    {
+      "check": "leakage",
+      "severity": "error",
+      "example_ids": [
+        2556
+      ],
+      "message": "Eval satır 2556, train satır 62448 ile birebir aynı"
+    },
+    {
+      "check": "leakage",
+      "severity": "error",
+      "example_ids": [
+        2560
+      ],
+      "message": "Eval satır 2560, train satır 51207 ile birebir aynı"
+    },
+    {
+      "check": "leakage",
+      "severity": "error",
+      "example_ids": [
+        2685
+      ],
+      "message": "Eval satır 2685, train satır 49290 ile birebir aynı"
+    },
+    {
+      "check": "leakage",
+      "severity": "error",
+      "example_ids": [
+        2723
+      ],
+      "message": "Eval satır 2723, train satır 49205 ile birebir aynı"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        46408,
+        62480
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 46408, 62480 (en düşük cevap benzerliği 0.27)"
+    }
+  ]
+}

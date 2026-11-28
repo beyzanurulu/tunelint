@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">results\tr-alpaca-brew\train.jsonl · eval: results\tr-alpaca-brew\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">43064</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">35</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">43029</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">0 <span class="muted" style="font-size:15px">/ 2267</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge">
+<span class="warning">5 warning</span>      </span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+    <details open>
+      <summary>5 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#1215</span> <span class="msg">Girdi yer tutucu: &#39;null&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1215 prompt:</b> Adalet sisteminin nasıl işlediğini gösteren bir benzetme oluşturun.
+null
+<b>cevap:</b> Adalet sistemi, tıpkı bir köyün yaşlı ve bilge bir ağacına benzer. Ağacın dalları, yasaları temsil eder; kökleri, toplumun temellerini; yaprakları, farklı yasal kararları ve yorumları temsil eder. Köy…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1228</span> <span class="msg">Girdi yer tutucu: &#39;null&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1228 prompt:</b> Asistanın İngiliz aksanıyla konuşmasını sağlayan bir komut oluştur.
+null
+<b>cevap:</b> Lütfen İngiliz aksanıyla konuş.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2137</span> <span class="msg">Girdi yer tutucu: &#39;null&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2137 prompt:</b> Beş çiçekten oluşan bir hediye listesi oluştur.
+null
+<b>cevap:</b> Bir hediye olarak sunulabilecek beş çiçek şunlardır:
+
+1. **Lale:** Türkiye&#39;de sevgi ve güzelliğin sembolü olan lale, hem canlı renkleri hem de narin güzelliği ile her zaman romantik bir hediye seçeneğ…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2356</span> <span class="msg">Girdi yer tutucu: &#39;null&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2356 prompt:</b> Büyük bir şehirde yaşamanın artıları ve eksileri hakkında bir deneme yazın.
+null
+<b>cevap:</b> ## Büyük Şehirde Yaşamak: Artıları ve Eksileri
+
+Büyük bir şehirde yaşamak, cazip fırsatlar ve heyecan verici deneyimler sunsa da, kendine özgü zorlukları da beraberinde getirir. Bir yandan, şehrin sun…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2764</span> <span class="msg">Girdi yer tutucu: &#39;null&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2764 prompt:</b> Skaler ve vektör niceliği arasındaki farkı açıklayın.
+null
+<b>cevap:</b> Skaler nicelikler sadece bir büyüklüğe sahipken, vektör nicelikleri hem büyüklüğe hem de yöne sahip olan niceliklerdir. Örneğin, bir aracın hızı bir skaler niceliktir çünkü yalnızca büyüklüğü vardır, …</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge">
+<span class="error">32 error</span>      </span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+    <details>
+      <summary>İlk 20 / 32 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#221</span> <span class="msg">2327 token, sınır 2048</span></div>
+        <div class="text"><b>#221 prompt:</b> Koronavirüs salgınının zaman çizelgesini oluşturun.
+<b>cevap:</b> ## Koronavirüs Salgınının Zaman Çizelgesi
+
+**2019**
+* **Aralık:** Çin&#39;in Wuhan kentinde ilk koronavirüs vakaları tespit edilir. Virüsün kaynağı olarak Wuhan&#39;daki bir hayvan pazarı düşünülür.
+* **31 Ar…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#551</span> <span class="msg">2055 token, sınır 2048</span></div>
+        <div class="text"><b>#551 prompt:</b> Bir şirketin iş gücünü başarılı bir şekilde nasıl çeşitlendirebileceğine dair bir plan hazırlayın.
+<b>cevap:</b> Bir şirketin iş gücünü başarılı bir şekilde çeşitlendirmek için, çeşitlilik, eşitlik ve kapsayıcılık (DE&amp;I) stratejilerinin uygulanması ve sürdürülebilir hale getirilmesi için kapsamlı bir plan oluştu…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2356</span> <span class="msg">2212 token, sınır 2048</span></div>
+        <div class="text"><b>#2356 prompt:</b> Büyük bir şehirde yaşamanın artıları ve eksileri hakkında bir deneme yazın.
+null
+<b>cevap:</b> ## Büyük Şehirde Yaşamak: Artıları ve Eksileri
+
+Büyük bir şehirde yaşamak, cazip fırsatlar ve heyecan verici deneyimler sunsa da, kendine özgü zorlukları da beraberinde getirir. Bir yandan, şehrin sun…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4556</span> <span class="msg">2055 token, sınır 2048</span></div>
+        <div class="text"><b>#4556 prompt:</b> Doğal afet durumunda bir veri merkezi için yedek plan oluşturun.
+<b>cevap:</b> ## Doğal Afet Durumunda Veri Merkezi Yedek Planı
+
+**Giriş**
+
+Doğal afetler, veri merkezleri için ciddi tehditler oluşturur. Depremler, seller, yangınlar ve kasırgalar gibi olaylar, kritik altyapılara …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5511</span> <span class="msg">3189 token, sınır 2048</span></div>
+        <div class="text"><b>#5511 prompt:</b> Bir online işletme web sitesinde müşteri katılımını artırmak için bazı yollar önerebilir misiniz?
+<b>cevap:</b> Bir online işletme web sitesinde müşteri katılımını artırmak için yapabileceğiniz birçok şey vardır. İşte birkaç öneri:
+
+* **Web sitenizi ilgi çekici ve kullanıcı dostu hale getirin.** Tasarımının bas…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6444</span> <span class="msg">3040 token, sınır 2048</span></div>
+        <div class="text"><b>#6444 prompt:</b> El yazısıyla yazılmış rakamları tanımak için evrişimsel sinir ağı kullanarak bir algoritma oluşturun.
+<b>cevap:</b> ## El Yazısı Rakam Tanıma İçin Evrişimsel Sinir Ağı Algoritması
+
+Bu algoritma, el yazısıyla yazılmış rakamları tanımak için evrişimsel sinir ağlarını kullanır. Algoritma aşağıdaki adımları içerir:
+
+**…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6767</span> <span class="msg">3894 token, sınır 2048</span></div>
+        <div class="text"><b>#6767 prompt:</b> Günlük hayatta sıklıkla kullanılan temel eylemleri ifade eden Türkçe fiilleri listeleyin.
+<b>cevap:</b> Günlük hayatta sıklıkla kullanılan temel eylemleri ifade eden Türkçe fiiller şunlardır:
+
+* **Uyumak:**  Gece dinlenmek, uyuşukluk halinde olmak.
+* **Uyanmak:**  Uyku halinden çıkmak, gözlerini açmak.
+…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9763</span> <span class="msg">2271 token, sınır 2048</span></div>
+        <div class="text"><b>#9763 prompt:</b> Uluslararası bir insani yardım örgütü için siber güvenlik en iyi uygulamalarının bir listesini oluşturun.
+<b>cevap:</b> ## Uluslararası İnsani Yardım Örgütleri İçin Siber Güvenlik En İyi Uygulamaları
+
+Uluslararası insani yardım örgütleri, dünyanın dört bir yanındaki insanlara yardım etmek için hayati bir rol oynamaktad…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9767</span> <span class="msg">2391 token, sınır 2048</span></div>
+        <div class="text"><b>#9767 prompt:</b> Potansiyel dolandırıcılık faaliyetlerini tespit edebilen bir program oluşturun.
+<b>cevap:</b> ## Potansiyel Dolandırıcılık Faaliyetlerini Tespit Eden Bir Program Tasarımı
+
+Bu program,  Korkut Ata&#39;nın &#39;Korkut Ata Destanı&#39;ndaki gibi,  bir hırsızın  köye  gizlice  girmesini  önlemeye  çalışan  bi…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#9963</span> <span class="msg">2285 token, sınır 2048</span></div>
+        <div class="text"><b>#9963 prompt:</b> Gelecek 5 yıl içinde karbon emisyonlarını %50 azaltmak için bir plan oluşturun.
+<b>cevap:</b> ## Gelecek 5 Yıl İçin Karbon Emisyonlarını %50 Azaltma Planı
+
+**Giriş:**
+
+Küresel ısınma ve iklim değişikliğinin etkileri tüm dünyada hissediliyor. Karbon emisyonları, bu olumsuz etkilerin başlıca ned…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#10335</span> <span class="msg">3528 token, sınır 2048</span></div>
+        <div class="text"><b>#10335 prompt:</b> 20 ürün kategorisi ve 80 ürün içeren bir veri tabanı oluşturun.
+<b>cevap:</b> ## 20 Ürün Kategorisi ve 80 Ürün Veri Tabanı
+
+**Kategoriler:**
+
+1. **Gıda:**  Ekmek, Un, Pirinç, Makarna, Şeker, Tuz, Yağ, Zeytin Yağı, Süt, Yoğurt, Peynir, Çay, Kahve, Meyve, Sebze, Kuru Bakliyat, Ko…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#11610</span> <span class="msg">2444 token, sınır 2048</span></div>
+        <div class="text"><b>#11610 prompt:</b> Bir triatlon antrenman planı oluşturun.
+<b>cevap:</b> ## Triatlon Antrenman Planı: Destansı Bir Yolculuğa Hazırlık
+
+**Hedef:**  Bir triatlon yarışında başarılı olmak için tam bir antrenman planı oluşturmak, her sporcunun özlediği bir başarıdır. Bu plan, …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#12549</span> <span class="msg">4510 token, sınır 2048</span></div>
+        <div class="text"><b>#12549 prompt:</b> 3 basamaklı sayıların bir listesini oluştur.
+<b>cevap:</b> 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#13248</span> <span class="msg">2278 token, sınır 2048</span></div>
+        <div class="text"><b>#13248 prompt:</b> Bir ofis binasında şüpheli faaliyetleri tespit etmek için yapay zeka tabanlı bir sistem tasarlayın.
+<b>cevap:</b> ## Bir Ofis Binasında Şüpheli Faaliyetleri Tespit Eden Yapay Zeka Sistemi Tasarımı
+
+**Giriş:**
+Günümüzde güvenlik, özellikle iş yerlerinde büyük bir endişe kaynağıdır. Ofis binaları, çalışanları ve mü…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#15360</span> <span class="msg">3618 token, sınır 2048</span></div>
+        <div class="text"><b>#15360 prompt:</b> İş yerinde daha iyi performans göstermek için uygulanabilecek bir dizi kural oluştur.
+<b>cevap:</b> İş yerinde daha iyi performans göstermek için uygulanabilecek bazı kurallar şunlardır:
+
+* **Erken kalk ve hazırlan:** Gününü iyi başlatmak için erken kalk ve işe hazırlanmak için bolca zaman ayır. Bu,…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#15503</span> <span class="msg">2077 token, sınır 2048</span></div>
+        <div class="text"><b>#15503 prompt:</b> Bir ürünü satmak için bir pazarlama stratejisi geliştirin.
+<b>cevap:</b> **Ürün:**  &#34;Sihirli  Ayna:  Geleceği  Görmek  İçin  Geçmişe  Bakan  Ayna&#34; 
+
+**Hedef Kitle:**  Türk  kültürüne  ve  mitolojisine  ilgi  duyanlar,  özellikle  de  mitolojik  öykülere  ve  büyüye  inanç …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#15854</span> <span class="msg">3089 token, sınır 2048</span></div>
+        <div class="text"><b>#15854 prompt:</b> Müşteri ve mesleklerinin 100 kayıt içeren bir veri kümesi örneği oluşturun.
+<b>cevap:</b>  [{&#34;Müşteri Adı&#34;: &#34;Ahmet&#34;, &#34;Meslek&#34;: &#34;Demirci&#34;}, {&#34;Müşteri Adı&#34;: &#34;Ayşe&#34;, &#34;Meslek&#34;: &#34;Dokumacı&#34;}, {&#34;Müşteri Adı&#34;: &#34;Mehmet&#34;, &#34;Meslek&#34;: &#34;Çiftçi&#34;}, {&#34;Müşteri Adı&#34;: &#34;Fatma&#34;, &#34;Meslek&#34;: &#34;Bakkal&#34;}, {&#34;Müşteri A…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#15922</span> <span class="msg">2885 token, sınır 2048</span></div>
+        <div class="text"><b>#15922 prompt:</b> C harfiyle başlayan bir İngilizce kelime listesi oluştur.
+<b>cevap:</b> C harfi ile başlayan İngilizce kelimeler şunlardır: cat, car, cow, cake, cup, can, come, cold, clean, chair, change, child, choose, city, country, call, cost, color, cloud, create, climb, close, cut, …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#18275</span> <span class="msg">2171 token, sınır 2048</span></div>
+        <div class="text"><b>#18275 prompt:</b> Yeni bir pazara açılmak için bir şirket için oyun planı geliştirin.
+<b>cevap:</b> ## Yeni Bir Pazara Açılma Oyun Planı: Adım Adım Rehber
+
+**1. Durum Analizi:**
+
+* **Pazar Araştırması:**  Hedef pazardaki büyüklük, büyüme potansiyeli, rekabet ortamı, tüketici davranışları, kültürel f…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#22499</span> <span class="msg">2258 token, sınır 2048</span></div>
+        <div class="text"><b>#22499 prompt:</b> Alfabenin her harfini, Türk kültüründe önemli bir sembolle eşleştirin ve bir hikaye anlatarak alfabeyi yaratıcı bir şekilde söyleyin.
+<b>cevap:</b> Bir zamanlar, Anadolu&#39;nun bereketli topraklarında, efsanevi bir ağaç varmış. Bu ağacın dalları, bilgelik ve yaratılışın sembolleri olan Yedi Uyuyanlar&#39;ın hikayesini taşırmış. Ağaç,  bilgeliğin kaynağı…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge">
+<span class="error">3 error</span>      </span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+    <details open>
+      <summary>3 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#24</span> <span class="msg">Satır 11 ile birebir aynı</span></div>
+        <div class="text"><b>#24 prompt:</b> Fransa&#39;nın başkenti nedir?
+<b>cevap:</b> Fransa&#39;nın başkenti Paris&#39;tir.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3523</span> <span class="msg">Satır 842 ile birebir aynı</span></div>
+        <div class="text"><b>#3523 prompt:</b> Amerika Birleşik Devletleri&#39;nin şu anki başkanının adı nedir?
+<b>cevap:</b> Amerika Birleşik Devletleri&#39;nin şu anki başkanı Joe Biden&#39;dır.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#15544</span> <span class="msg">Satır 9160 ile birebir aynı</span></div>
+        <div class="text"><b>#15544 prompt:</b> Dünyanın en kalabalık ülkesi hangisidir?
+<b>cevap:</b> Dünyanın en kalabalık ülkesi Çin&#39;dir.</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %0.0&#39;i eğitimde de var</strong></div>  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge">
+<span class="warning">126 warning</span>      </span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+    <details>
+      <summary>İlk 20 / 126 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#1, 3, 18</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1, 3, 18 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1 prompt:</b> Sağlıklı kalmak için üç ipucu verin.
+<b>cevap:</b> Sağlıklı kalmanın yolları sayısızdır, ancak temel üç ipucu şunlardır:
+
+1. **Yeterince Uyuyun:** Uyku, vücudumuzun kendini onarması ve yenilenmesi için olmazsa olmazdır. Yeterince uyumak, bağışıklık si…</div>
+        <div class="text"><b>#3 prompt:</b> Sağlıklı kalmak için üç ipucu verin.
+<b>cevap:</b> Sağlıklı kalmak, uzun ve mutlu bir hayat yaşamanın anahtarıdır. Bunu başarmak için yapabileceğiniz birçok şey vardır. İşte üç ipucu:
+
+1. **Düzenli egzersiz yapın.** Egzersiz yapmak, sizi fiziksel ve r…</div>
+        <div class="text"><b>#18 prompt:</b> Sağlıklı kalmak için üç ipucu verin.
+<b>cevap:</b> Sağlıklı kalmak için üç önemli ipucu şunlardır:
+
+1. **Dengeli Beslenin:** Vücudunuzu gerekli besinlerle beslemek için her öğünde farklı besin gruplarından yiyecekler tüketmeye özen gösterin. Taze sebz…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2, 4</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 2, 4 (en düşük cevap benzerliği 0.31)</span></div>
+        <div class="text"><b>#2 prompt:</b> Üç temel renk hangileridir?
+<b>cevap:</b> Üç temel renk kırmızı, sarı ve mavidir. Bunlar, diğer tüm renkleri karıştırarak elde edilebilen temel renklerdir. Örneğin, kırmızı ve sarı karıştırıldığında turuncu, kırmızı ve mavi karıştırıldığında …</div>
+        <div class="text"><b>#4 prompt:</b> Üç temel renk hangileridir?
+<b>cevap:</b> Üç temel renk kırmızı, sarı ve mavidir. Bunlar, diğer tüm renkleri karıştırarak elde edilebilen temel renklerdir. Örneğin, kırmızı ve sarı renklerini karıştırdığımızda turuncu rengi elde ederiz.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#7, 23</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 7, 23 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#7 prompt:</b> Zor bir karar vermek zorunda kaldığınız bir zamanı anlatın.
+<b>cevap:</b> Bir zamanlar, Karaoğlan&#39;ın efsanevi kılıcını bulmak için bir maceraya atıldım. Uzun ve tehlikeli bir yolculuktu. Bir gece, gece karanlığında, karanlık bir ormanın derinliklerinde, bir yol ayrımına gel…</div>
+        <div class="text"><b>#23 prompt:</b> Zor bir karar vermek zorunda kaldığınız bir zamanı anlatın.
+<b>cevap:</b> Bir zamanlar, bir köylünün tek bir ineği vardı. Bu inek, ailenin geçimini sağlıyordu, çünkü sütü ve yoğurdu satarak geçimlerini sağlıyorlardı. Ancak bir gün, inek ağır bir hastalığa yakalandı. Köylü v…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#14, 27</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 14, 27 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#14 prompt:</b> Doğal Dil İşleme&#39;de kelime gömmelerinin kullanımını açıklayın.
+<b>cevap:</b> Doğal Dil İşleme&#39;de kelime gömmeleri, kelimeleri sayısal temsillere dönüştürerek kelimelerin anlamlarını yakalamayı amaçlayan bir tekniktir. Bu sayısal temsiller, kelimelerin anlamsal ilişkisini ve be…</div>
+        <div class="text"><b>#27 prompt:</b> Doğal Dil İşleme&#39;de kelime gömmelerinin kullanımını açıklayın.
+<b>cevap:</b> Doğal Dil İşleme&#39;de (NLP), kelime gömmeleri, kelimeleri sayısal vektörlere dönüştürmek için kullanılan bir tekniktir. Bu vektörler, kelimelerin anlamsal ve sözdizimsel ilişkilerini yakalar. Kelime göm…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#88, 23451</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 88, 23451 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#88 prompt:</b> Blok zinciri kavramını açıklayın.
+<b>cevap:</b> Blok zinciri, zaman içinde oluşan ve dağıtık bir veritabanı olan dijital bir defterdir. Her blok, önceki bloğa kriptografik olarak bağlanmış bir işlem grubunu içerir, bu da zincire güvenilir ve şeffaf…</div>
+        <div class="text"><b>#23451 prompt:</b> Blok zinciri kavramını açıklayın.
+<b>cevap:</b> Blok zinciri, zaman içinde kronolojik olarak düzenlenmiş, değiştirilemez bir veritabanı türüdür. Her blok, önceki bloğa kriptografik olarak bağlanır ve bu da bir zincir oluşturur. Bu yapı, işlemlerin …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#188, 19336</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 188, 19336 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#188 prompt:</b> Komik bir tek satırlık espri yazın.
+<b>cevap:</b> Nasıl bir kediyi korkutursun? Onu bir fareyle karşılaştırırsın!</div>
+        <div class="text"><b>#19336 prompt:</b> Komik bir tek satırlık espri yazın.
+<b>cevap:</b> Bir arkadaşım bana, &#34;Senin gibi bir arkadaşım olmasını dilerdim.&#34; dedi. Ben de, &#34;Neden? Başka bir tane mi istiyorsun?&#34; diye sordum.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#964, 20310</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 964, 20310 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#964 prompt:</b> İyi bir lideri tanımlayan üç özellik belirtin.
+<b>cevap:</b> İyi bir lider, halkına karşı dürüst, adil ve merhametli olmalıdır.  Bu üç özellik, Anadolu&#39;nun kadim bilgeliği olan Dede Korkut Hikâyeleri&#39;nde de vurgulanır.  Hikâyelerde, iyi bir lider, halkının refa…</div>
+        <div class="text"><b>#20310 prompt:</b> İyi bir lideri tanımlayan üç özellik belirtin.
+<b>cevap:</b> İyi bir lideri tanımlayan üç özellik şunlardır: 
+
+1. **Adalet:** İyi bir lider herkese eşit davranır ve herkesin haklarını korur.  Bu, herkese hak ettiği saygıyı göstermek, adaleti sağlamak ve dürüstl…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1071, 16091</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1071, 16091 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1071 prompt:</b> Amerikan Devrimi ne zaman başladı?
+<b>cevap:</b> Amerikan Devrimi 1775&#39;te başladı.</div>
+        <div class="text"><b>#16091 prompt:</b> Amerikan Devrimi ne zaman başladı?
+<b>cevap:</b> Amerikan Devrimi, 1775&#39;te başlayan ve 1783&#39;te sona eren, Amerika Birleşik Devletleri&#39;nin Büyük Britanya&#39;dan bağımsızlığını kazanmasıyla sonuçlanan bir çatışmaydı.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1236, 17434</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1236, 17434 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1236 prompt:</b> Stresle başa çıkmak için bir dizi strateji oluşturun.
+<b>cevap:</b> Stres, modern yaşamın kaçınılmaz bir parçası haline geldi.  İş, aile ve kişisel sorumlulukların baskısı altında, birçok insan kendini aşırı derecede bunalmış ve tükenmiş hissediyor.  Ancak, stresle ba…</div>
+        <div class="text"><b>#17434 prompt:</b> Stresle başa çıkmak için bir dizi strateji oluşturun.
+<b>cevap:</b> ## Stresle Baş Etmenin Yolları
+
+Stres, günlük yaşamın kaçınılmaz bir parçasıdır. Ancak, kontrol edilemeyen stres, ruhsal ve bedensel sağlığımızı olumsuz etkileyebilir. Stresle başa çıkmak için bir diz…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1361, 7820</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1361, 7820 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1361 prompt:</b> Geri dönüşümün neden önemli olduğunu açıklayın.
+<b>cevap:</b> Geri dönüşüm, doğal kaynaklarımızı koruyarak ve çöplük alanlarındaki atık miktarını azaltarak gezegenimiz için çok önemlidir. Atıkların yeniden kullanılmasını sağlayarak, enerji tasarrufu sağlanır ve …</div>
+        <div class="text"><b>#7820 prompt:</b> Geri dönüşümün neden önemli olduğunu açıklayın.
+<b>cevap:</b> Geri dönüşüm, çevremizi korumak için yapabileceğimiz en önemli şeylerden biridir. Atıklarımızı azaltarak, doğaya daha az zarar veriyoruz ve kaynaklarımızı daha etkin bir şekilde kullanıyoruz. Bu, gele…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1452, 10974, 16629</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1452, 10974, 16629 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1452 prompt:</b> Dünyanın en yüksek dağı hangisidir?
+<b>cevap:</b> Dünyanın en yüksek dağı, deniz seviyesinden 8.848,86 metre yüksekliğinde olan Everest Dağı&#39;dır. Himalayalar&#39;da, Nepal ile Çin arasında yer almaktadır. Everest Dağı, birçok dağcı için en büyük zorlukla…</div>
+        <div class="text"><b>#10974 prompt:</b> Dünyanın en yüksek dağı hangisidir?
+<b>cevap:</b> Dünyanın en yüksek dağı Everest&#39;tir.</div>
+        <div class="text"><b>#16629 prompt:</b> Dünyanın en yüksek dağı hangisidir?
+<b>cevap:</b> Dünyanın en yüksek dağı Everest Dağı&#39;dır.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1665, 9862</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1665, 9862 (en düşük cevap benzerliği 0.03)</span></div>
+        <div class="text"><b>#1665 prompt:</b> En sevdiğiniz tatil yerini tanımlayın.
+<b>cevap:</b> Benim en sevdiğim tatil yeri, Anadolu&#39;nun kalbinde, Toros Dağları&#39;nın eteklerinde gizlenmiş, küçük bir köy olan &#39;Arif&#39;tir.  Burası, doğanın insanla dans ettiği, tarihle kültürü kucakladığı bir yerdir.…</div>
+        <div class="text"><b>#9862 prompt:</b> En sevdiğiniz tatil yerini tanımlayın.
+<b>cevap:</b> Eğer bir peri masalında yaşamak mümkün olsaydı, kesinlikle en sevdiğim tatil yeri, Anadolu&#39;nun kalbinde, Toros Dağları&#39;nın eteklerinde yer alan gizli bir vaha olurdu. Bu vadi, efsanevi bir şekilde </div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1942, 9219</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1942, 9219 (en düşük cevap benzerliği 0.11)</span></div>
+        <div class="text"><b>#1942 prompt:</b> Dünyaya en yakın yıldızı bulun.
+<b>cevap:</b> Dünyaya en yakın yıldız, yaklaşık 4.24 ışık yılı uzaklıkta bulunan Proxima Centauri&#39;dir. Bu yıldız, üç yıldızlı bir sistem olan Alpha Centauri sisteminin bir parçasıdır. Diğer iki yıldız, Alpha Centau…</div>
+        <div class="text"><b>#9219 prompt:</b> Dünyaya en yakın yıldızı bulun.
+<b>cevap:</b> Dünyaya en yakın yıldız, yaklaşık 4,24 ışık yılı uzaklıkta bulunan Proxima Centauri&#39;dir. Güneş&#39;in etrafında dönen üç yıldızdan oluşan Alpha Centauri sisteminin bir parçasıdır. Diğer iki yıldız olan Al…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2705, 4373</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 2705, 4373 (en düşük cevap benzerliği 0.22)</span></div>
+        <div class="text"><b>#2705 prompt:</b> Avrupa&#39;nın en yüksek dağı hangisidir?
+<b>cevap:</b> Avrupa&#39;nın en yüksek dağı, deniz seviyesinden 5.642 metre yüksekliğinde olan Kafkas Dağları&#39;ndaki Elbruz Dağı&#39;dır.</div>
+        <div class="text"><b>#4373 prompt:</b> Avrupa&#39;nın en yüksek dağı hangisidir?
+<b>cevap:</b> Avrupa&#39;nın en yüksek dağı, deniz seviyesinden 5.642 metre yükseklikte bulunan, Kafkas Dağları&#39;nda yer alan Elbrus Dağı&#39;dır.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#3509, 40547</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 3509, 40547 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#3509 prompt:</b> Kısa bir hikaye yazın.
+<b>cevap:</b> Güneş,  Eskişehir&#39;in tarihi sokaklarında gezinen,  yıpranmış taşları ısıtıyordu.  Kırmızı bir çatı,  bir bakkalın önünde asılı duran,  rengarenk kurutulmuş otlar gibi,  güneşin altında parlıyordu.  Ba…</div>
+        <div class="text"><b>#40547 prompt:</b> Kısa bir hikaye yazın.
+<b>cevap:</b> Kızıl Gezegen&#39;in tozlu ve ıssız yüzeyinde, Ali adında genç bir Türk astronot, yanında son teknoloji ürünü bir robotla yürüyordu. Uzun ve yorucu bir yolculuğun ardından Mars&#39;a ayak basan Ali, bu keşif …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#3859, 8993</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 3859, 8993 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#3859 prompt:</b> Bir köprü nasıl inşa edilir?
+<b>cevap:</b> Bir köprü inşa etmek, karmaşık bir mühendislik projesidir ve dikkatli planlama, tasarım ve uygulama gerektirir.  İşte adım adım bir köprü inşa etme süreci:
+
+1. **Planlama ve Tasarım:**
+    * **Konum S…</div>
+        <div class="text"><b>#8993 prompt:</b> Bir köprü nasıl inşa edilir?
+<b>cevap:</b> Bir köprü inşa etmek, dikkatli planlama ve uygulama gerektiren karmaşık bir süreçtir. İlk adım, köprünün yerini ve tasarımını belirlemektir. Yer seçimi, köprünün hangi nehir veya vadiyi geçmesi gerekt…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#5813, 24792</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 5813, 24792 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#5813 prompt:</b> Dünyanın en büyük okyanusunun adını söyle.
+<b>cevap:</b> Dünyanın en büyük okyanusu, Pasifik Okyanusu&#39;dur.</div>
+        <div class="text"><b>#24792 prompt:</b> Dünyanın en büyük okyanusunun adını söyle.
+<b>cevap:</b> Dünyanın en büyük okyanusu Pasifik Okyanusu&#39;dur.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#6082, 26625</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 6082, 26625 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#6082 prompt:</b> Bu cümleyi Doğru veya Yanlış olarak sınıflandırın.
+<b>cevap:</b> Yanlış</div>
+        <div class="text"><b>#26625 prompt:</b> Bu cümleyi Doğru veya Yanlış olarak sınıflandırın.
+<b>cevap:</b> Doğru</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#6210, 13909</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 6210, 13909 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#6210 prompt:</b> Enerjiyi nasıl koruyabiliriz?
+<b>cevap:</b> Enerjiyi korumak, hem çevresel sürdürülebilirliği sağlamak hem de maliyetleri azaltmak için oldukça önemlidir. Günlük yaşamımızda enerji tasarrufu için yapabileceğimiz birçok şey vardır.  İşte birkaç …</div>
+        <div class="text"><b>#13909 prompt:</b> Enerjiyi nasıl koruyabiliriz?
+<b>cevap:</b> Enerji tasarrufu, doğal kaynakların korunması ve sürdürülebilir bir gelecek için çok önemlidir. Enerjiyi korumak için yapabileceğimiz birçok şey vardır. Örneğin, evlerimizde enerji tasarruflu ampuller…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#6224, 19333</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 6224, 19333 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#6224 prompt:</b> Bir market alışveriş listesi oluştur.
+<b>cevap:</b> Alışveriş Listem:
+
+* **Sebzeler:** Patates, soğan, domates, salatalık, biber, ıspanak, marul
+* **Meyveler:** Elma, muz, portakal, çilek
+* **Tahıllar:** Pirinç, makarna, ekmek
+* **Süt Ürünleri:** Süt, …</div>
+        <div class="text"><b>#19333 prompt:</b> Bir market alışveriş listesi oluştur.
+<b>cevap:</b> 1. Ekmek
+2. Süt
+3. Peynir
+4. Yoğurt
+5. Domates
+6. Salatalık
+7. Patates
+8. Soğan
+9.  Yumurta
+10.  Pirinç</div>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="0.0" width="30.0" height="138.0"><title>11031</title></rect>
+      <rect class="s0" x="33.0" y="67.5" width="30.0" height="70.5"><title>5639</title></rect>
+      <rect class="s0" x="65.0" y="83.6" width="30.0" height="54.4"><title>4349</title></rect>
+      <rect class="s0" x="97.0" y="85.3" width="30.0" height="52.7"><title>4211</title></rect>
+      <rect class="s0" x="129.0" y="94.5" width="30.0" height="43.5"><title>3479</title></rect>
+      <rect class="s0" x="161.0" y="102.9" width="30.0" height="35.1"><title>2809</title></rect>
+      <rect class="s0" x="193.0" y="109.5" width="30.0" height="28.5"><title>2277</title></rect>
+      <rect class="s0" x="225.0" y="114.8" width="30.0" height="23.2"><title>1858</title></rect>
+      <rect class="s0" x="257.0" y="120.3" width="30.0" height="17.7"><title>1416</title></rect>
+      <rect class="s0" x="289.0" y="122.7" width="30.0" height="15.3"><title>1223</title></rect>
+      <rect class="s0" x="321.0" y="125.8" width="30.0" height="12.2"><title>977</title></rect>
+      <rect class="s0" x="353.0" y="128.1" width="30.0" height="9.9"><title>795</title></rect>
+      <rect class="s0" x="385.0" y="130.0" width="30.0" height="8.0"><title>636</title></rect>
+      <rect class="s0" x="417.0" y="131.7" width="30.0" height="6.3"><title>505</title></rect>
+      <rect class="s0" x="449.0" y="133.2" width="30.0" height="4.8"><title>387</title></rect>
+      <rect class="s0" x="481.0" y="134.2" width="30.0" height="3.8"><title>301</title></rect>
+      <rect class="s0" x="513.0" y="134.9" width="30.0" height="3.1"><title>246</title></rect>
+      <rect class="s0" x="545.0" y="135.5" width="30.0" height="2.5"><title>203</title></rect>
+      <rect class="s0" x="577.0" y="136.0" width="30.0" height="2.0"><title>160</title></rect>
+      <rect class="s0" x="609.0" y="131.0" width="30.0" height="7.0"><title>562</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">252</text>
+      <text x="272.0" y="154" text-anchor="middle">504</text>
+      <text x="400.0" y="154" text-anchor="middle">756</text>
+      <text x="528.0" y="154" text-anchor="middle">1008</text>
+      <text x="624.0" y="154" text-anchor="middle">1197+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="0.0" width="15.0" height="138.0"><title>%25.6</title></rect>
+      <rect class="s0" x="33.0" y="67.5" width="15.0" height="70.5"><title>%13.1</title></rect>
+      <rect class="s0" x="65.0" y="83.6" width="15.0" height="54.4"><title>%10.1</title></rect>
+      <rect class="s0" x="97.0" y="85.3" width="15.0" height="52.7"><title>%9.8</title></rect>
+      <rect class="s0" x="129.0" y="94.5" width="15.0" height="43.5"><title>%8.1</title></rect>
+      <rect class="s0" x="161.0" y="102.9" width="15.0" height="35.1"><title>%6.5</title></rect>
+      <rect class="s0" x="193.0" y="109.5" width="15.0" height="28.5"><title>%5.3</title></rect>
+      <rect class="s0" x="225.0" y="114.8" width="15.0" height="23.2"><title>%4.3</title></rect>
+      <rect class="s0" x="257.0" y="120.3" width="15.0" height="17.7"><title>%3.3</title></rect>
+      <rect class="s0" x="289.0" y="122.7" width="15.0" height="15.3"><title>%2.8</title></rect>
+      <rect class="s0" x="321.0" y="125.8" width="15.0" height="12.2"><title>%2.3</title></rect>
+      <rect class="s0" x="353.0" y="128.1" width="15.0" height="9.9"><title>%1.8</title></rect>
+      <rect class="s0" x="385.0" y="130.0" width="15.0" height="8.0"><title>%1.5</title></rect>
+      <rect class="s0" x="417.0" y="131.7" width="15.0" height="6.3"><title>%1.2</title></rect>
+      <rect class="s0" x="449.0" y="133.2" width="15.0" height="4.8"><title>%0.9</title></rect>
+      <rect class="s0" x="481.0" y="134.2" width="15.0" height="3.8"><title>%0.7</title></rect>
+      <rect class="s0" x="513.0" y="134.9" width="15.0" height="3.1"><title>%0.6</title></rect>
+      <rect class="s0" x="545.0" y="135.5" width="15.0" height="2.5"><title>%0.5</title></rect>
+      <rect class="s0" x="577.0" y="136.0" width="15.0" height="2.0"><title>%0.4</title></rect>
+      <rect class="s0" x="609.0" y="131.0" width="15.0" height="7.0"><title>%1.3</title></rect>
+      <rect class="s1" x="16.0" y="1.8" width="15.0" height="136.2"><title>%25.3</title></rect>
+      <rect class="s1" x="48.0" y="62.9" width="15.0" height="75.1"><title>%13.9</title></rect>
+      <rect class="s1" x="80.0" y="83.6" width="15.0" height="54.4"><title>%10.1</title></rect>
+      <rect class="s1" x="112.0" y="84.5" width="15.0" height="53.5"><title>%9.9</title></rect>
+      <rect class="s1" x="144.0" y="92.1" width="15.0" height="45.9"><title>%8.5</title></rect>
+      <rect class="s1" x="176.0" y="100.9" width="15.0" height="37.1"><title>%6.9</title></rect>
+      <rect class="s1" x="208.0" y="113.8" width="15.0" height="24.2"><title>%4.5</title></rect>
+      <rect class="s1" x="240.0" y="117.1" width="15.0" height="20.9"><title>%3.9</title></rect>
+      <rect class="s1" x="272.0" y="123.0" width="15.0" height="15.0"><title>%2.8</title></rect>
+      <rect class="s1" x="304.0" y="120.7" width="15.0" height="17.3"><title>%3.2</title></rect>
+      <rect class="s1" x="336.0" y="125.6" width="15.0" height="12.4"><title>%2.3</title></rect>
+      <rect class="s1" x="368.0" y="127.8" width="15.0" height="10.2"><title>%1.9</title></rect>
+      <rect class="s1" x="400.0" y="128.3" width="15.0" height="9.7"><title>%1.8</title></rect>
+      <rect class="s1" x="432.0" y="132.8" width="15.0" height="5.2"><title>%1.0</title></rect>
+      <rect class="s1" x="464.0" y="133.7" width="15.0" height="4.3"><title>%0.8</title></rect>
+      <rect class="s1" x="496.0" y="134.4" width="15.0" height="3.6"><title>%0.7</title></rect>
+      <rect class="s1" x="528.0" y="134.9" width="15.0" height="3.1"><title>%0.6</title></rect>
+      <rect class="s1" x="560.0" y="134.4" width="15.0" height="3.6"><title>%0.7</title></rect>
+      <rect class="s1" x="592.0" y="136.8" width="15.0" height="1.2"><title>%0.2</title></rect>
+      <rect class="s1" x="624.0" y="132.1" width="15.0" height="5.9"><title>%1.1</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">252</text>
+      <text x="272.0" y="154" text-anchor="middle">504</text>
+      <text x="400.0" y="154" text-anchor="middle">756</text>
+      <text x="528.0" y="154" text-anchor="middle">1008</text>
+      <text x="624.0" y="154" text-anchor="middle">1197+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>43064</td><td>9</td><td>196</td>
+          <td>280.2</td><td>844</td><td>5818</td></tr>
+      <tr><td>eval</td><td>2267</td><td>11</td><td>193</td>
+          <td>275.6</td><td>815</td><td>2140</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

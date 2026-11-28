@@ -616,6 +616,14 @@
       "message": "2356 token, sınır 2048"
     },
     {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11939
+      ],
+      "message": "Girdi yer tutucu: 'n/a' (boş olmalı)"
+    },
+    {
       "check": "duplicate",
       "severity": "error",
       "example_ids": [

@@ -1,0 +1,152 @@
+{
+  "train": "results\\tr-instructions-merve\\train.jsonl",
+  "eval": "results\\tr-instructions-merve\\eval.jsonl",
+  "train_lines": 48985,
+  "removed_train": [
+    {
+      "id": 42534,
+      "reasons": [
+        "near_duplicate: Satır 202 ile yakın tekrar grubunda (benzerlik 0.95)"
+      ]
+    }
+  ],
+  "removed_eval": [],
+  "skipped_checks": {},
+  "findings": [
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        42534
+      ],
+      "message": "Satır 202 ile yakın tekrar grubunda (benzerlik 0.95)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        1265,
+        33850
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 1265, 33850 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        2855,
+        29072
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 2855, 29072 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        15525,
+        22636
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 15525, 22636 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        20725,
+        31071
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 20725, 31071 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        23556,
+        24841
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 23556, 24841 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        23819,
+        31616
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 23819, 31616 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        24223,
+        43615
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 24223, 43615 (en düşük cevap benzerliği 0.06)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        24341,
+        47602
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 24341, 47602 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        26335,
+        39245
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 26335, 39245 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        29053,
+        29803
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 29053, 29803 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        29163,
+        43454
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 29163, 43454 (en düşük cevap benzerliği 0.01)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        30184,
+        30607,
+        31442
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 30184, 30607, 31442 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        33313,
+        33389
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 33313, 33389 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        43095,
+        43698
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 43095, 43698 (en düşük cevap benzerliği 0.02)"
+    }
+  ]
+}

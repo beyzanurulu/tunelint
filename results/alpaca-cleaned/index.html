@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">results\alpaca-cleaned\train.jsonl · eval: results\alpaca-cleaned\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">49172</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">3</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">49169</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">2 <span class="muted" style="font-size:15px">/ 2588</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge">
+<span class="warning">17 warning</span>      </span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+    <details>
+      <summary>17 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#5112</span> <span class="msg">Girdi yer tutucu: &#39;N/A&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#5112 prompt:</b> Name a landmark in the United States
+N/A
+<b>cevap:</b> One famous landmark in the United States is the Statue of Liberty located in New York City.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#5115</span> <span class="msg">Girdi yer tutucu: &#39;N/A&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#5115 prompt:</b> Which species is the largest bird alive today?
+N/A
+<b>cevap:</b> The largest bird alive today is the Ostrich (Struthio camelus). Native to Africa, the ostrich can reach a height of up to 9 feet and weigh up to 340 pounds.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#11921</span> <span class="msg">Girdi yer tutucu: &#39;N/A&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#11921 prompt:</b> Create a mnemonic device for memorizing the order of the planets.
+N/A
+<b>cevap:</b> One helpful mnemonic device for remembering the order of the planets from the sun is: &#34;My Very Eager Mother Just Served Us Nachos.&#34; Each first letter represents a planet in order: Mercury, Venus, Eart…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#12714</span> <span class="msg">Girdi yer tutucu: &#39;None&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#12714 prompt:</b> Generate an example of a &#39;recommended list&#39; for an e-commerce website.
+None
+<b>cevap:</b> Here is an example of a recommended list for an e-commerce website:
+
+Top 10 Recommended Products:
+1. Amazon Echo Dot (4th Generation) - Smart speaker with Alexa
+2. Instant Pot Duo - 6 Quart 7-in-1 Ele…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#27876</span> <span class="msg">Girdi yer tutucu: &#39;N/A&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#27876 prompt:</b> Generate a multiple choice question and answer set that tests a student&#39;s understanding of the concept of probability.
+N/A
+<b>cevap:</b> Question: If an event has a probability of 0, what does it mean?
+
+A) The event is not possible and will never happen
+B) The event is possible and will happen in the future
+C) The event is guaranteed t…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#30294</span> <span class="msg">Girdi yer tutucu: &#39;N/A&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#30294 prompt:</b> Write a CSS class that applies a black border to an HTML element with a class of &#34;test&#34;
+N/A
+<b>cevap:</b> ```css
+.test {
+    border: 1px solid black;
+}
+```</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#30297</span> <span class="msg">Girdi yer tutucu: &#39;N/A&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#30297 prompt:</b> Name two types of genetic mutations
+N/A
+<b>cevap:</b> There are several types of genetic mutations. Two of them are: 
+
+1. Point mutation: This is a change in a single nucleotide base in the DNA sequence. It can result in three different outcomes: Silent …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#30950</span> <span class="msg">Girdi yer tutucu: &#39;N/A&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#30950 prompt:</b> Write an article on the pros and cons of social media usage.
+N/A
+<b>cevap:</b> The rise of social media has brought about profound changes in the way we communicate and interact with each other. With over 3.6 billion people connected to social networking platforms, these website…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#32702</span> <span class="msg">Girdi yer tutucu: &#39;N/A&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#32702 prompt:</b> Name 6 different polygons.
+N/A
+<b>cevap:</b> A polygon is a plane geometric figure that is described by at least three or more straight sides and angles, usually used to describe a closed two-dimensional figure. Below are six different examples …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#33084</span> <span class="msg">Girdi yer tutucu: &#39;None&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#33084 prompt:</b> Create a filling station that is designed to get you to the store quickly and easily.
+None
+<b>cevap:</b> Are you asking me to design a physical gas station or a programmatic solution for locating the nearest filling station? Can you please be more specific with your request so I can serve you better?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#44883</span> <span class="msg">Girdi yer tutucu: &#39;none&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#44883 prompt:</b> Suggest the 5 most essential tools for web development.
+none
+<b>cevap:</b> The top 5 most essential tools for web development are:
+
+1. Text Editor or IDE - Tools such as Visual Studio Code or Sublime Text are critical for writing and editing code efficiently.
+
+2. Version Con…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#44885</span> <span class="msg">Girdi yer tutucu: &#39;none&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#44885 prompt:</b> Describe the connection between environmental degradation and public health.
+none
+<b>cevap:</b> Environmental degradation refers to the deterioration of the natural environment through the depletion of resources, destruction of ecosystems, and pollution. Public health, on the other hand, is the …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#44886</span> <span class="msg">Girdi yer tutucu: &#39;none&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#44886 prompt:</b> Suggest 5 practices to prepare data for machine learning.
+none
+<b>cevap:</b> 1. Data Cleaning: Data cleaning is the process of identifying and removing (or correcting) inaccurate records from a dataset, table, or database. This helps ensure that the data is accurate and ready …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#44887</span> <span class="msg">Girdi yer tutucu: &#39;none&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#44887 prompt:</b> Find the probability of rolling a die and obtaining an even number.
+none
+<b>cevap:</b> When you roll a fair six-sided die, there is an equal probability of 1/6 of landing on each of the six numbers: 1, 2, 3, 4, 5, and 6. Out of these six numbers, three of them are even: 2, 4, and 6. 
+
+T…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#47453</span> <span class="msg">Girdi yer tutucu: &#39;None&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#47453 prompt:</b> Describe the character with the following traits: courageous, strong.
+None
+<b>cevap:</b> The character described as courageous and strong is likely someone who is brave and fearless in the face of danger. They are willing to take risks and stand up for what they believe in, even in the fa…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#47456</span> <span class="msg">Girdi yer tutucu: &#39;None&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#47456 prompt:</b> How does the proverb &#34;A penny saved is a penny earned&#34; apply to financial planning?
+None
+<b>cevap:</b> The proverb &#34;A penny saved is a penny earned&#34; emphasizes the importance of saving in financial planning. This saying suggests that when one is able to save money, it is equivalent to earning it, as th…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#47457</span> <span class="msg">Girdi yer tutucu: &#39;None&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#47457 prompt:</b> Provide a recent example of how artificial intelligence is being applied in the medical field.
+None
+<b>cevap:</b> One recent example of how artificial intelligence (AI) is being applied in the medical field is in the development of AI algorithms for the diagnosis and prediction of diseases. In fact, during the CO…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge">
+<span class="error">3 error</span>      </span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+    <details open>
+      <summary>3 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#34307</span> <span class="msg">Satır 48 ile birebir aynı</span></div>
+        <div class="text"><b>#34307 prompt:</b> Edit the following sentence to make it more concise.
+He ran to the bus stop in order to catch the bus that was due to arrive in five minutes.
+<b>cevap:</b> He ran to the bus stop to catch the arriving bus in five minutes.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#21594</span> <span class="msg">Satır 8120 ile birebir aynı</span></div>
+        <div class="text"><b>#21594 prompt:</b> Refactor the following code.
+num_list = [1, 2, 3, 4, 5]
+for number in num_list:
+  if number &lt; 3:
+    print(&#34;smaller than 3&#34;)
+  elif number == 3:
+    print(&#34;equal to 3&#34;)  
+  else:
+    print(&#34;larger tha…
+<b>cevap:</b> Here is one way to refactor the code to make it more concise and readable:
+
+
+num_list = [1, 2, 3, 4, 5]
+for number in num_list:
+    if number &lt; 3:
+        result = &#34;smaller than 3&#34;
+    elif number == …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#48118</span> <span class="msg">Satır 47862 ile birebir aynı</span></div>
+        <div class="text"><b>#48118 prompt:</b> Imagine you&#39;re a barista taking coffee orders at a busy cafe; what information would you ask the customers while taking their orders?
+<b>cevap:</b> What kind of coffee would you like?, Would you prefer a hot, iced, or blended beverage?, Which type of milk would you like, or do you prefer a dairy-free option?, Do you want any additional flavors or…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge">
+<span class="error">2 error</span>      </span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %0.1&#39;i eğitimde de var</strong></div>    <details open>
+      <summary>2 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#280</span> <span class="msg">Eval satır 280, train satır 49136 ile birebir aynı</span></div>
+        <div class="text"><b>#280 prompt:</b> Write an introductory paragraph about a famous person.
+Michelle Obama
+<b>cevap:</b> Michelle Obama, born January 17, 1964, in Chicago, Illinois, USA, is a lawyer, writer and public figure who served as the First Lady of the United States from 2009 to 2017. Married to the 44th Preside…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#477</span> <span class="msg">Eval satır 477, train satır 31950 ile yakın tekrar</span></div>
+        <div class="text"><b>#477 prompt:</b> Generate a list of US Presidents.
+<b>cevap:</b> Here is a list of US Presidents:
+
+1. George Washington (1789-1797)
+2. John Adams (1797-1801)
+3. Thomas Jefferson (1801-1809)
+4. James Madison (1809-1817)
+5. James Monroe (1817-1825)
+6. John Quincy Ada…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge">
+<span class="warning">9 warning</span>      </span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+    <details>
+      <summary>9 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#50, 85</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 50, 85 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#50 prompt:</b> Use the following pieces of context to answer the question at the end. If you don&#39;t know the answer, just say that you don&#39;t know, don&#39;t try to make up an answer.
+
+Founded in the 13th century, Berlin …
+<b>cevap:</b> Berlin was founded in the 13th century.</div>
+        <div class="text"><b>#85 prompt:</b> Use the following pieces of context to answer the question at the end. If you don&#39;t know the answer, just say that you don&#39;t know, don&#39;t try to make up an answer.
+
+Founded in the 13th century, Berlin …
+<b>cevap:</b> The context provided does not provide specific information about the events that occurred in 20th century Berlin. However, as Berlin has had an eventful history, it is known that the city has undergon…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#59, 1343</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 59, 1343 (en düşük cevap benzerliği 0.10)</span></div>
+        <div class="text"><b>#59 prompt:</b> The Happy Valley Kennel has 4 chickens, 2 dogs, and 5 cats. (Some people in Happy Valley like to keep chickens as pets!) In how many ways can the 11 animals be placed in a row of 11 cages, such that a…
+<b>cevap:</b> To solve this problem, we first need to consider each group of animals separately. There are three groups of animals: chickens, dogs, and cats. We can order these groups in 3! ways.
+
+Next, we need to …</div>
+        <div class="text"><b>#1343 prompt:</b> The Happy Valley Kennel has 4 chickens, 2 dogs, and 5 cats. (Some people in Happy Valley like to keep chickens as pets!) In how many ways can the 11 animals be placed in a row of 11 cages, such that a…
+<b>cevap:</b> First we order the three groups of animals, which we can do in 3! ways. Next we order the animals within each group. There are 4! ways to arrange the group of chickens, 2! ways to arrange the group of…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#327, 8140</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 327, 8140 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#327 prompt:</b> Simplify the following expression: 
+2x+3x^2+1-(6-2x-3x^2).
+
+<b>cevap:</b> The given expression can be rewritten as 2x+3x^2+1-6+2x+3x^2. Combining like terms, this last expression is equal to (2x+2x)+(3x^2+3x^2)+(1-6)=6x^2+4x-5.</div>
+        <div class="text"><b>#8140 prompt:</b> Simplify the following expression: 
+ 2x+3x^2+1-(6-2x-3x^2).
+
+<b>cevap:</b> 2x + 3x^2 + 1 - (6 - 2x - 3x^2) 
+
+= 2x + 3x^2 + 1 - 6 + 2x + 3x^2  (expanding parentheses) 
+
+= (2x + 2x) + (3x^2 + 3x^2) + (1 - 6)  (grouping like terms) 
+
+= 6x^2 + 4x - 5</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#733, 20309</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 733, 20309 (en düşük cevap benzerliği 0.10)</span></div>
+        <div class="text"><b>#733 prompt:</b> Name the greatest whole number less than 100 that has an odd number of positive factors.
+<b>cevap:</b> To find the greatest whole number less than 100 that has an odd number of positive factors, we need to find a perfect square. It can be proved that if a number is not a square number, then it will hav…</div>
+        <div class="text"><b>#20309 prompt:</b> Name the greatest whole number less than 100 that has an odd number of positive factors.
+<b>cevap:</b> To find the greatest whole number less than 100 that has an odd number of positive factors, we can use the fact that a number has an odd number of positive factors if and only if it is a perfect squar…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#847, 24279</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 847, 24279 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#847 prompt:</b> Given that 
+ (x+y+z)(xy+xz+yz)=25
+and that 
+ x^2(y+z)+y^2(x+z)+z^2(x+y)=7
+for real numbers x, y, and z, what is the value of xyz?
+<b>cevap:</b> We are given:
+
+- (x+y+z)(xy+xz+yz)=25
+- x^2(y+z)+y^2(x+z)+z^2(x+y)=7
+
+We need to find the value of xyz.
+
+Expanding the first equation, we get:
+
+25 = (x+y+z)(xy+xz+yz)
+   = x(xy+xz+yz) + y(xy+xz+yz) + …</div>
+        <div class="text"><b>#24279 prompt:</b> Given that 
+    (x+y+z)(xy+xz+yz)=25
+and that 
+    x^2(y+z)+y^2(x+z)+z^2(x+y)=7
+for real numbers x, y, and z, what is the value of xyz?
+<b>cevap:</b> We start by expanding the first given equation using the distributive property:
+
+`(x+y+z)(xy+xz+yz) = 25`
+
+This simplifies to:
+
+`25 = x^2y+x^2z+xyz+xy^2+xyz+y^2z+xyz+xz^2+yz^2`
+
+We then expand the sec…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#5695, 20144</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 5695, 20144 (en düşük cevap benzerliği 0.08)</span></div>
+        <div class="text"><b>#5695 prompt:</b> You are given a sorted unique integer array nums.
+
+A range [a,b] is the set of all integers from a to b (inclusive).
+
+Return the smallest sorted list of ranges that cover all the numbers in the array …
+<b>cevap:</b> To solve this problem, you can iterate through the nums array and keep track of the current range using two variables. When there is a gap between adjacent numbers, you can add the previous range to t…</div>
+        <div class="text"><b>#20144 prompt:</b> You are given a sorted unique integer array nums.
+
+A range [a,b] is the set of all integers from a to b (inclusive).
+
+Return the smallest sorted list of ranges that cover all the numbers in the array …
+<b>cevap:</b> To solve this problem, you can iterate through the input array and keep track of the current range. If the next number is consecutive to the current range, then update the range endpoint. Otherwise, a…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#6705, 7133, 7970</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 6705, 7133, 7970 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#6705 prompt:</b> Given a table of customer orders with columns CustomerID, OrderID, OrderDate, and OrderAmount, write a SQL query to find the top 5 customers who have spent the most money.
+<b>cevap:</b> Here is an example SQL query to retrieve the top 5 customers who have spent the most money:
+
+```
+SELECT CustomerID, SUM(OrderAmount) as TotalSpent
+FROM customer_orders
+GROUP BY CustomerID
+ORDER BY Tot…</div>
+        <div class="text"><b>#7133 prompt:</b> Given a table of customer orders with columns CustomerID, OrderID, OrderDate, and OrderAmount, write a SQL query to find the top 5 customers who have spent the most money.
+<b>cevap:</b> ```
+SELECT word FROM table_name
+WHERE word LIKE &#39;d%&#39;
+```</div>
+        <div class="text"><b>#7970 prompt:</b> Given a table of customer orders with columns CustomerID, OrderID, OrderDate, and OrderAmount, write a SQL query to find the top 5 customers who have spent the most money.
+<b>cevap:</b> Here is a sample SQL query that can be used to find the top 5 customers who have spent the most money:
+
+```
+SELECT CustomerID, SUM(OrderAmount) AS TotalAmount
+FROM Orders
+GROUP BY CustomerID
+ORDER BY …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#15762, 34590</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 15762, 34590 (en düşük cevap benzerliği 0.06)</span></div>
+        <div class="text"><b>#15762 prompt:</b> For each pair of real numbers a b, define the operation ⋆ as 
+ (a ⋆ b) = (a + b)/(a - b).
+What is the value of ((1 ⋆ 2) ⋆ 4)?
+<b>cevap:</b> First we have 
+ (1 ⋆ 2) = (1 + 2)/(1 - 2) = -3.
+Then 
+ ((1 ⋆ 2) ⋆ 4) = (-3 ⋆ 4) = (-3 + 4)/(-3 - 4) = -1/7.
+</div>
+        <div class="text"><b>#34590 prompt:</b> For each pair of real numbers a  b, define the operation ⋆ as 
+    (a ⋆ b) = (a + b)/(a - b).
+What is the value of ((1 ⋆ 2) ⋆ 3)?
+<b>cevap:</b> We are given the operation ⋆ defined as (a ⋆ b) = (a + b)/(a - b), for any real numbers a and b.
+
+To find ((1 ⋆ 2) ⋆ 3), we first evaluate (1 ⋆ 2) as follows:
+
+    (1 ⋆ 2) = (1 + 2)/(1 - 2) = -3.
+
+Now…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#17167, 43893</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 17167, 43893 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#17167 prompt:</b> What is the purpose of the International Space Station?
+<b>cevap:</b> The International Space Station (ISS) serves multiple purposes, but its primary objective is to serve as an orbiting research laboratory. Scientists from all over the world conduct experiments in the …</div>
+        <div class="text"><b>#43893 prompt:</b> What is the purpose of the international space station?
+<b>cevap:</b> The purpose of the International Space Station (ISS) is to provide a platform for scientific research and experiments in a microgravity environment, as well as to serve as a stepping stone for future …</div>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="92.4" width="30.0" height="45.6"><title>3423</title></rect>
+      <rect class="s0" x="33.0" y="0.0" width="30.0" height="138.0"><title>10364</title></rect>
+      <rect class="s0" x="65.0" y="75.5" width="30.0" height="62.5"><title>4695</title></rect>
+      <rect class="s0" x="97.0" y="92.4" width="30.0" height="45.6"><title>3424</title></rect>
+      <rect class="s0" x="129.0" y="92.1" width="30.0" height="45.9"><title>3449</title></rect>
+      <rect class="s0" x="161.0" y="94.7" width="30.0" height="43.3"><title>3251</title></rect>
+      <rect class="s0" x="193.0" y="102.9" width="30.0" height="35.1"><title>2636</title></rect>
+      <rect class="s0" x="225.0" y="106.8" width="30.0" height="31.2"><title>2340</title></rect>
+      <rect class="s0" x="257.0" y="108.9" width="30.0" height="29.1"><title>2183</title></rect>
+      <rect class="s0" x="289.0" y="109.2" width="30.0" height="28.8"><title>2160</title></rect>
+      <rect class="s0" x="321.0" y="109.3" width="30.0" height="28.7"><title>2153</title></rect>
+      <rect class="s0" x="353.0" y="111.7" width="30.0" height="26.3"><title>1977</title></rect>
+      <rect class="s0" x="385.0" y="114.7" width="30.0" height="23.3"><title>1751</title></rect>
+      <rect class="s0" x="417.0" y="118.6" width="30.0" height="19.4"><title>1458</title></rect>
+      <rect class="s0" x="449.0" y="122.9" width="30.0" height="15.1"><title>1134</title></rect>
+      <rect class="s0" x="481.0" y="126.7" width="30.0" height="11.3"><title>846</title></rect>
+      <rect class="s0" x="513.0" y="130.1" width="30.0" height="7.9"><title>593</title></rect>
+      <rect class="s0" x="545.0" y="132.6" width="30.0" height="5.4"><title>402</title></rect>
+      <rect class="s0" x="577.0" y="134.3" width="30.0" height="3.7"><title>281</title></rect>
+      <rect class="s0" x="609.0" y="129.3" width="30.0" height="8.7"><title>652</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">104</text>
+      <text x="272.0" y="154" text-anchor="middle">208</text>
+      <text x="400.0" y="154" text-anchor="middle">312</text>
+      <text x="528.0" y="154" text-anchor="middle">416</text>
+      <text x="624.0" y="154" text-anchor="middle">494+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="92.5" width="15.0" height="45.5"><title>%7.0</title></rect>
+      <rect class="s0" x="33.0" y="0.1" width="15.0" height="137.9"><title>%21.1</title></rect>
+      <rect class="s0" x="65.0" y="75.5" width="15.0" height="62.5"><title>%9.5</title></rect>
+      <rect class="s0" x="97.0" y="92.5" width="15.0" height="45.5"><title>%7.0</title></rect>
+      <rect class="s0" x="129.0" y="92.1" width="15.0" height="45.9"><title>%7.0</title></rect>
+      <rect class="s0" x="161.0" y="94.8" width="15.0" height="43.2"><title>%6.6</title></rect>
+      <rect class="s0" x="193.0" y="102.9" width="15.0" height="35.1"><title>%5.4</title></rect>
+      <rect class="s0" x="225.0" y="106.9" width="15.0" height="31.1"><title>%4.8</title></rect>
+      <rect class="s0" x="257.0" y="109.0" width="15.0" height="29.0"><title>%4.4</title></rect>
+      <rect class="s0" x="289.0" y="109.3" width="15.0" height="28.7"><title>%4.4</title></rect>
+      <rect class="s0" x="321.0" y="109.4" width="15.0" height="28.6"><title>%4.4</title></rect>
+      <rect class="s0" x="353.0" y="111.7" width="15.0" height="26.3"><title>%4.0</title></rect>
+      <rect class="s0" x="385.0" y="114.7" width="15.0" height="23.3"><title>%3.6</title></rect>
+      <rect class="s0" x="417.0" y="118.6" width="15.0" height="19.4"><title>%3.0</title></rect>
+      <rect class="s0" x="449.0" y="122.9" width="15.0" height="15.1"><title>%2.3</title></rect>
+      <rect class="s0" x="481.0" y="126.7" width="15.0" height="11.3"><title>%1.7</title></rect>
+      <rect class="s0" x="513.0" y="130.1" width="15.0" height="7.9"><title>%1.2</title></rect>
+      <rect class="s0" x="545.0" y="132.7" width="15.0" height="5.3"><title>%0.8</title></rect>
+      <rect class="s0" x="577.0" y="134.3" width="15.0" height="3.7"><title>%0.6</title></rect>
+      <rect class="s0" x="609.0" y="129.3" width="15.0" height="8.7"><title>%1.3</title></rect>
+      <rect class="s1" x="16.0" y="92.3" width="15.0" height="45.7"><title>%7.0</title></rect>
+      <rect class="s1" x="48.0" y="0.0" width="15.0" height="138.0"><title>%21.1</title></rect>
+      <rect class="s1" x="80.0" y="78.1" width="15.0" height="59.9"><title>%9.2</title></rect>
+      <rect class="s1" x="112.0" y="96.3" width="15.0" height="41.7"><title>%6.4</title></rect>
+      <rect class="s1" x="144.0" y="93.0" width="15.0" height="45.0"><title>%6.9</title></rect>
+      <rect class="s1" x="176.0" y="94.8" width="15.0" height="43.2"><title>%6.6</title></rect>
+      <rect class="s1" x="208.0" y="103.6" width="15.0" height="34.4"><title>%5.3</title></rect>
+      <rect class="s1" x="240.0" y="108.2" width="15.0" height="29.8"><title>%4.6</title></rect>
+      <rect class="s1" x="272.0" y="113.2" width="15.0" height="24.8"><title>%3.8</title></rect>
+      <rect class="s1" x="304.0" y="105.9" width="15.0" height="32.1"><title>%4.9</title></rect>
+      <rect class="s1" x="336.0" y="107.7" width="15.0" height="30.3"><title>%4.6</title></rect>
+      <rect class="s1" x="368.0" y="109.7" width="15.0" height="28.3"><title>%4.3</title></rect>
+      <rect class="s1" x="400.0" y="111.5" width="15.0" height="26.5"><title>%4.1</title></rect>
+      <rect class="s1" x="432.0" y="118.3" width="15.0" height="19.7"><title>%3.0</title></rect>
+      <rect class="s1" x="464.0" y="123.6" width="15.0" height="14.4"><title>%2.2</title></rect>
+      <rect class="s1" x="496.0" y="126.1" width="15.0" height="11.9"><title>%1.8</title></rect>
+      <rect class="s1" x="528.0" y="129.4" width="15.0" height="8.6"><title>%1.3</title></rect>
+      <rect class="s1" x="560.0" y="131.2" width="15.0" height="6.8"><title>%1.0</title></rect>
+      <rect class="s1" x="592.0" y="132.9" width="15.0" height="5.1"><title>%0.8</title></rect>
+      <rect class="s1" x="624.0" y="130.2" width="15.0" height="7.8"><title>%1.2</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">104</text>
+      <text x="272.0" y="154" text-anchor="middle">208</text>
+      <text x="400.0" y="154" text-anchor="middle">312</text>
+      <text x="528.0" y="154" text-anchor="middle">416</text>
+      <text x="624.0" y="154" text-anchor="middle">494+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>49172</td><td>7</td><td>124</td>
+          <td>158.0</td><td>399</td><td>1025</td></tr>
+      <tr><td>eval</td><td>2588</td><td>12</td><td>128</td>
+          <td>161.3</td><td>401</td><td>699</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

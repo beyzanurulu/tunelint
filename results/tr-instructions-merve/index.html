@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">results\tr-instructions-merve\train.jsonl · eval: results\tr-instructions-merve\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">48985</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">1</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">48984</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">0 <span class="muted" style="font-size:15px">/ 2578</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge">
+<span class="error">1 error</span>      </span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+    <details open>
+      <summary>1 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#42534</span> <span class="msg">Satır 202 ile yakın tekrar grubunda (benzerlik 0.95)</span></div>
+        <div class="text"><b>#42534 prompt:</b>  2&#39;den 10&#39;a kadar bir çarpım tablosu oluşturun.
+<b>cevap:</b>  x 2 = 4 2 x 3 = 6 2 x 4 = 8 2 x 5 = 10 2 x 6 = 12 2 x 7 = 14 2 x 8 = 16 2 x 9 = 18 2 x 10 = 20 3 x 2 = 6 3 x 3 = 9 3 x 4 = 12 3 x 5 = 15 3 x 6 = 18 3 x 7 = 21 3 x 8 = 24 3 x 9 = 27 3 x 10 = 30 4 x 2 …</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %0.0&#39;i eğitimde de var</strong></div>  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge">
+<span class="warning">14 warning</span>      </span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+    <details>
+      <summary>14 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#1265, 33850</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1265, 33850 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1265 prompt:</b>  Dünyanın en yüksek dağı hangisidir?
+<b>cevap:</b>  Dünyanın en yüksek dağı, 8.848 metre (29.029 ft) yüksekliğiyle Nepal ve Tibet arasındaki sınırda bulunan Everest Dağı&#39;dır.</div>
+        <div class="text"><b>#33850 prompt:</b>  Dünyanın en yüksek dağı hangisidir?
+<b>cevap:</b>  Everest Dağı, deniz seviyesinden 8.848 metre (29.029 fit) yükseklikte, dünyanın en yüksek dağıdır.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2855, 29072</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 2855, 29072 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#2855 prompt:</b>  Doğa ile ilgili bir şiir yazınız.
+<b>cevap:</b>  Doğa harika, çok güzel ve uçsuz bucaksız. Uçan kuşlar, kalan çiçekler. Hafif bir esinti, ağaçlar sallanır Yıldızlar geceleri yolu aydınlatır. Yuvarlanan tepeler, derin vadiler Yükselen ve yavaşça sür…</div>
+        <div class="text"><b>#29072 prompt:</b>  Doğa ile ilgili bir şiir yazınız.
+<b>cevap:</b> Güneş, altın rengi görüntüsüyle dünyayı okşayan bir ışık patlamasıyla ufku doruğa çıkarıyor. Engebeli tepeler, ormanlar ve ovalar, Vahşi yaratıkların özlemlerinin peşinden koştuğu yer. Denizin engin d…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#15525, 22636</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 15525, 22636 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#15525 prompt:</b>  Demokrasinin ne anlama geldiğini açıklayınız.
+<b>cevap:</b> Demokrasi, kararların doğrudan halk tarafından veya seçilmiş temsilcileri aracılığıyla verildiği bir hükümet biçimidir. Siyasi gücün ve yurttaşlık sorumluluğunun tüm vatandaşlar arasında paylaşıldığı …</div>
+        <div class="text"><b>#22636 prompt:</b>  Demokrasinin ne anlama geldiğini açıklayınız.
+<b>cevap:</b> Demokrasi, vatandaşların oy kullanarak güç kullandığı bir hükümet biçimidir. Tüm uygun vatandaşların hayatlarını etkileyen kararlarda eşit söz sahibi olduğu bir çoğunluğun yönetimi sistemidir. Bir dem…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#20725, 31071</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 20725, 31071 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#20725 prompt:</b>  Kısa bir hikaye oluşturun
+<b>cevap:</b>  Bir zamanlar Amanda adında genç bir bayan varmış. Bir gün doktor olmayı hayal eden çalışkan bir öğrenciydi. Ancak hayatının aşkı Mark ile tanıştığında hayatın onun için başka planları vardı. Mark, on…</div>
+        <div class="text"><b>#31071 prompt:</b>  Kısa bir hikaye oluşturun
+<b>cevap:</b> Güneş ufukta batıyordu ve gökyüzü kararıyordu. Gecenin huzur ve sükûneti bir köpeğin havlaması ile bozuldu. Genç bir kız olan Rebecca, küçük kasabasının ormanlık tepelerinden geçen toprak bir yolda yü…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#23556, 24841</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 23556, 24841 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#23556 prompt:</b>  Happy Valley Kennel&#39;de 4 tavuk, 2 köpek ve 5 kedi var. (Happy Valley&#39;deki bazı insanlar tavukları evcil hayvan olarak beslemeyi severler!) 11 hayvan, her türden tüm hayvanlar bitişik kafeslerde olaca…
+<b>cevap:</b>  Bu sorunu çözmek için öncelikle her bir hayvan grubunu ayrı ayrı ele almamız gerekiyor. Üç hayvan grubu vardır: tavuklar, köpekler ve kediler. Bu grupları 3&#39;e ayırabiliriz! yollar. Ardından, her grup…</div>
+        <div class="text"><b>#24841 prompt:</b>  Happy Valley Kennel&#39;de 4 tavuk, 2 köpek ve 5 kedi var. (Happy Valley&#39;deki bazı insanlar tavukları evcil hayvan olarak beslemeyi severler!) 11 hayvan, her türden tüm hayvanlar bitişik kafeslerde olaca…
+<b>cevap:</b>  İlk önce 3&#39;te yapabileceğimiz üç hayvan grubunu sıralıyoruz! yollar. Daha sonra her gruptaki hayvanları sıralarız. 4 tane var! Tavuk gruplarını düzenlemenin yolları, 2! Köpek grubunu düzenlemenin yol…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#23819, 31616</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 23819, 31616 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#23819 prompt:</b>  Aşağıdaki ifadeyi sadeleştirin: 2x+3x^2+1-(6-2x-3x^2).
+<b>cevap:</b> Verilen ifade 2x+3x^2+1-6+2x+3x^2 olarak yeniden yazılabilir. Benzer terimleri birleştiren bu son ifade, (2x+2x)+(3x^2+3x^2)+(1-6)=6x^2+4x-5&#39;e eşittir.</div>
+        <div class="text"><b>#31616 prompt:</b>  Aşağıdaki ifadeyi sadeleştirin: 2x+3x^2+1-(6-2x-3x^2).
+<b>cevap:</b>  2x + 3x^2 + 1 - (6 - 2x - 3x^2) = 2x + 3x^2 + 1 - 6 + 2x + 3x^2 (genişleyen parantezler) = (2x + 2x) + (3x^2 + 3x ^2) + (1 - 6) (benzer terimleri gruplama) = 6x^2 + 4x - 5</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#24223, 43615</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 24223, 43615 (en düşük cevap benzerliği 0.06)</span></div>
+        <div class="text"><b>#24223 prompt:</b>  Tek sayıda pozitif çarpanı olan 100&#39;den küçük en büyük tam sayıyı söyleyin.
+<b>cevap:</b>  Tek sayıda pozitif çarpanı olan 100&#39;den küçük en büyük tam sayıyı bulmak için bir tam kare bulmamız gerekir. Bir sayı kare sayı değilse, o zaman çift sayıda çarpana sahip olacağı kanıtlanabilir. Bunu…</div>
+        <div class="text"><b>#43615 prompt:</b>  Tek sayıda pozitif çarpanı olan 100&#39;den küçük en büyük tam sayıyı söyleyin.
+<b>cevap:</b> Tek sayıda pozitif çarpanı olan 100&#39;den küçük en büyük tam sayıyı bulmak için, bir sayının tek sayıda pozitif çarpanı olduğu gerçeğini ancak ve ancak o tam kare ise kullanabiliriz. Bunun nedeni, x kar…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#24341, 47602</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 24341, 47602 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#24341 prompt:</b>  Gerçekte (x+y+z)(xy+xz+yz)=25 ve x^2(y+z)+y^2(x+z)+z^2(x+y)=7 olduğuna göre x, y ve z sayıları, xyz&#39;nin değeri nedir?
+<b>cevap:</b> Bize verilenler: - (x+y+z)(xy+xz+yz)=25 - x^2(y+z)+y^2(x+z)+z^2(x+y)=7 xyz&#39;nin değerini bulmamız gerekiyor. İlk denklemi genişleterek şunu elde ederiz: 25 = (x+y+z)(xy+xz+yz) = x(xy+xz+yz) + y(xy+xz+y…</div>
+        <div class="text"><b>#47602 prompt:</b>  Gerçekte (x+y+z)(xy+xz+yz)=25 ve x^2(y+z)+y^2(x+z)+z^2(x+y)=7 olduğuna göre x, y ve z sayıları, xyz&#39;nin değeri nedir?
+<b>cevap:</b>  Dağıtıcı özelliği kullanarak ilk verilen denklemi genişleterek başlıyoruz: `(x+y+z)(xy+xz+yz) = 25` Bu şu şekilde sadeleşir: `25 = x^2y+x^2z+xyz+xy^ 2+xyz+y^2z+xyz+xz^2+yz^2` Daha sonra dağılma özell…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#26335, 39245</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 26335, 39245 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#26335 prompt:</b>  Geri dönüşümün neden önemli olduğunu açıklayın.
+<b>cevap:</b>  Geri dönüşüm, doğal kaynaklarımızı korumak, enerji tasarrufu yapmak, kirliliği azaltmak ve düzenli depolama alanlarına giden atık miktarını azaltmak için önemlidir. Geri dönüşüm, aksi takdirde ham ma…</div>
+        <div class="text"><b>#39245 prompt:</b>  Geri dönüşümün neden önemli olduğunu açıklayın.
+<b>cevap:</b> Geri dönüşüm, Dünya&#39;nın kaynaklarını korumanın ve kirliliği azaltmanın önemli bir parçasıdır. Kağıt, plastik ve cam gibi malzemeleri geri dönüştürerek, yeni ürünler yaratmak için gereken enerji ve kay…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#29053, 29803</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 29053, 29803 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#29053 prompt:</b>  StudentID, CourseID ve Grade sütunlarına sahip bir öğrenci notları tablosu verildiğinde, her öğrencinin ortalama notunu en yakın tamsayıya yuvarlanmış olarak bulmak için bir SQL sorgusu yazın.
+<b>cevap:</b>  İşte size her öğrencinin ortalama notunu en yakın tamsayıya yuvarlanmış olarak verebilecek bir SQL sorgusu: ``` SELECT StudentID, ROUND(AVG(Grade)) AS AverageGrade FROM student_grades GROUP BY Studen…</div>
+        <div class="text"><b>#29803 prompt:</b>  StudentID, CourseID ve Grade sütunlarına sahip bir öğrenci notları tablosu verildiğinde, her öğrencinin ortalama notunu en yakın tamsayıya yuvarlanmış olarak bulmak için bir SQL sorgusu yazın.
+<b>cevap:</b> İşte kullanabileceğiniz SQL sorgusu: ``` StudentID, ROUND(AVG(Grade)) AS OrtalamaGrade FROM student_grades GROUP BY StudentID&#39;yi SEÇİN; ``` Bu sorgu, AVG() işlevini kullanarak her öğrencinin ortalama …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#29163, 43454</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 29163, 43454 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#29163 prompt:</b> Size sıralanmış benzersiz bir tamsayı dizisi verilir. [a,b] aralığı, a&#39;dan b&#39;ye (dahil) tüm tam sayıların kümesidir. Dizideki tüm sayıları tam olarak kapsayan en küçük sıralanmış aralık listesini dönd…
+<b>cevap:</b> Bu sorunu çözmek için, nums dizisini yineleyebilir ve iki değişken kullanarak mevcut aralığı takip edebilirsiniz. Bitişik sayılar arasında bir boşluk olduğunda, önceki aralığı sonuç listesine ekleyebi…</div>
+        <div class="text"><b>#43454 prompt:</b>  Size sıralanmış benzersiz bir tamsayı dizisi verilir. [a,b] aralığı, a&#39;dan b&#39;ye (dahil) tüm tam sayıların kümesidir. Dizideki tüm sayıları tam olarak kapsayan en küçük sıralanmış aralık listesini dön…
+<b>cevap:</b> Bu sorunu çözmek için giriş dizisini yineleyebilir ve geçerli aralığı takip edebilirsiniz. Bir sonraki sayı mevcut aralığa ardışıksa, aralık uç noktasını güncelleyin. Aksi takdirde, mevcut aralığı son…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#30184, 30607, 31442</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 30184, 30607, 31442 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#30184 prompt:</b>  CustomerID, OrderID, OrderDate ve OrderAmount sütunlarına sahip bir müşteri siparişleri tablosu verildiğinde, en çok para harcayan ilk 5 müşteriyi bulmak için bir SQL sorgusu yazın.
+<b>cevap:</b> İşte en çok para harcayan ilk 5 müşteriyi almak için örnek bir SQL sorgusu: `` MüşteriKimliği, SUM(SiparişAmount) olarak ToplamSpent SEÇİN müşteri_siparişlerinden GROUP BY CustomerID ORDER BY TotalSpe…</div>
+        <div class="text"><b>#30607 prompt:</b>  CustomerID, OrderID, OrderDate ve OrderAmount sütunlarına sahip bir müşteri siparişleri tablosu verildiğinde, en çok para harcayan ilk 5 müşteriyi bulmak için bir SQL sorgusu yazın.
+<b>cevap:</b>  ``` Kelime SEÇİN tablo_adı NEREDE kelime GİBİ &#39;d%&#39; ```</div>
+        <div class="text"><b>#31442 prompt:</b>  CustomerID, OrderID, OrderDate ve OrderAmount sütunlarına sahip bir müşteri siparişleri tablosu verildiğinde, en çok para harcayan ilk 5 müşteriyi bulmak için bir SQL sorgusu yazın.
+<b>cevap:</b> İşte en çok para harcayan ilk 5 müşteriyi bulmak için kullanılabilecek örnek bir SQL sorgusu: ``` SELECT CustomerID, SUM(OrderAmount) AS TotalAmount FROM Orders GROUP BY CustomerID ORDER BY TotalAmoun…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#33313, 33389</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 33313, 33389 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#33313 prompt:</b>  x+y = 6 ve x^2-y^2 = 12 ise xy nedir?
+<b>cevap:</b> 12 = x^2 - y^2 = (x+y)(xy) = 6(xy) yazabileceğimiz için xy = 2 olduğunu görürüz.</div>
+        <div class="text"><b>#33389 prompt:</b>  x+y = 6 ve x^2-y^2 = 12 ise xy nedir?
+<b>cevap:</b>  Buna göre: x+y = 6 x^2-y^2 = 12 xy&#39;yi bulmamız gerekiyor. Çözüm: x^2-y^2&#39;yi (x+y)(xy) olarak yeniden yazabiliriz. Yani, elimizde: (x+y)(xy) = 12 x+y=6&#39;yı yerine koyarsak, şunu elde ederiz: 6(xy) = 12…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#43095, 43698</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 43095, 43698 (en düşük cevap benzerliği 0.02)</span></div>
+        <div class="text"><b>#43095 prompt:</b>  &#34;invoice_id&#34;, &#34;customer_id&#34;, &#34;invoice_date&#34; ve &#34;amount&#34; sütunlarına sahip &#34;faturalar&#34; adlı bir tablonuz olduğunu varsayalım. 10&#39;dan az satın alma gerçekleştiren müşteriler hariç, en yüksek ortalama f…
+<b>cevap:</b> İşte istenen sonucu elde etmesi gereken bir SQL sorgusu: `` SELECT customer_id, AVG(amount) AS ortalama_invoice_amount, COUNT(DISTINCT bill_id) AS num_invoices FROM faturalardan Customer_id GRUPLAMA Y…</div>
+        <div class="text"><b>#43698 prompt:</b>  &#34;invoice_id&#34;, &#34;customer_id&#34;, &#34;invoice_date&#34; ve &#34;amount&#34; sütunlarına sahip &#34;faturalar&#34; adlı bir tablonuz olduğunu varsayalım. 10&#39;dan az satın alma gerçekleştiren müşteriler hariç, en yüksek ortalama f…
+<b>cevap:</b> En yüksek ortalama fatura tutarına sahip ilk 5 müşteriyi bulmak için aşağıdaki SQL sorgusunu kullanabilirsiniz: ``` SELECT customer_id, AVG(amount) AS avg_amount FROM bills GROUP BY customer_id HAVING…</div>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="125.9" width="30.0" height="12.1"><title>807</title></rect>
+      <rect class="s0" x="33.0" y="0.0" width="30.0" height="138.0"><title>9235</title></rect>
+      <rect class="s0" x="65.0" y="7.6" width="30.0" height="130.4"><title>8725</title></rect>
+      <rect class="s0" x="97.0" y="67.1" width="30.0" height="70.9"><title>4743</title></rect>
+      <rect class="s0" x="129.0" y="77.5" width="30.0" height="60.5"><title>4048</title></rect>
+      <rect class="s0" x="161.0" y="76.4" width="30.0" height="61.6"><title>4120</title></rect>
+      <rect class="s0" x="193.0" y="79.8" width="30.0" height="58.2"><title>3892</title></rect>
+      <rect class="s0" x="225.0" y="86.3" width="30.0" height="51.7"><title>3462</title></rect>
+      <rect class="s0" x="257.0" y="96.6" width="30.0" height="41.4"><title>2768</title></rect>
+      <rect class="s0" x="289.0" y="108.8" width="30.0" height="29.2"><title>1955</title></rect>
+      <rect class="s0" x="321.0" y="116.5" width="30.0" height="21.5"><title>1439</title></rect>
+      <rect class="s0" x="353.0" y="123.8" width="30.0" height="14.2"><title>952</title></rect>
+      <rect class="s0" x="385.0" y="128.1" width="30.0" height="9.9"><title>660</title></rect>
+      <rect class="s0" x="417.0" y="131.1" width="30.0" height="6.9"><title>463</title></rect>
+      <rect class="s0" x="449.0" y="132.5" width="30.0" height="5.5"><title>367</title></rect>
+      <rect class="s0" x="481.0" y="133.7" width="30.0" height="4.3"><title>285</title></rect>
+      <rect class="s0" x="513.0" y="134.8" width="30.0" height="3.2"><title>217</title></rect>
+      <rect class="s0" x="545.0" y="135.5" width="30.0" height="2.5"><title>164</title></rect>
+      <rect class="s0" x="577.0" y="136.0" width="30.0" height="2.0"><title>137</title></rect>
+      <rect class="s0" x="609.0" y="129.8" width="30.0" height="8.2"><title>546</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">92</text>
+      <text x="272.0" y="154" text-anchor="middle">184</text>
+      <text x="400.0" y="154" text-anchor="middle">276</text>
+      <text x="528.0" y="154" text-anchor="middle">368</text>
+      <text x="624.0" y="154" text-anchor="middle">437+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="126.6" width="15.0" height="11.4"><title>%1.6</title></rect>
+      <rect class="s0" x="33.0" y="7.3" width="15.0" height="130.7"><title>%18.9</title></rect>
+      <rect class="s0" x="65.0" y="14.5" width="15.0" height="123.5"><title>%17.8</title></rect>
+      <rect class="s0" x="97.0" y="70.9" width="15.0" height="67.1"><title>%9.7</title></rect>
+      <rect class="s0" x="129.0" y="80.7" width="15.0" height="57.3"><title>%8.3</title></rect>
+      <rect class="s0" x="161.0" y="79.7" width="15.0" height="58.3"><title>%8.4</title></rect>
+      <rect class="s0" x="193.0" y="82.9" width="15.0" height="55.1"><title>%7.9</title></rect>
+      <rect class="s0" x="225.0" y="89.0" width="15.0" height="49.0"><title>%7.1</title></rect>
+      <rect class="s0" x="257.0" y="98.8" width="15.0" height="39.2"><title>%5.7</title></rect>
+      <rect class="s0" x="289.0" y="110.3" width="15.0" height="27.7"><title>%4.0</title></rect>
+      <rect class="s0" x="321.0" y="117.6" width="15.0" height="20.4"><title>%2.9</title></rect>
+      <rect class="s0" x="353.0" y="124.5" width="15.0" height="13.5"><title>%1.9</title></rect>
+      <rect class="s0" x="385.0" y="128.7" width="15.0" height="9.3"><title>%1.3</title></rect>
+      <rect class="s0" x="417.0" y="131.4" width="15.0" height="6.6"><title>%0.9</title></rect>
+      <rect class="s0" x="449.0" y="132.8" width="15.0" height="5.2"><title>%0.7</title></rect>
+      <rect class="s0" x="481.0" y="134.0" width="15.0" height="4.0"><title>%0.6</title></rect>
+      <rect class="s0" x="513.0" y="134.9" width="15.0" height="3.1"><title>%0.4</title></rect>
+      <rect class="s0" x="545.0" y="135.7" width="15.0" height="2.3"><title>%0.3</title></rect>
+      <rect class="s0" x="577.0" y="136.1" width="15.0" height="1.9"><title>%0.3</title></rect>
+      <rect class="s0" x="609.0" y="130.3" width="15.0" height="7.7"><title>%1.1</title></rect>
+      <rect class="s1" x="16.0" y="127.5" width="15.0" height="10.5"><title>%1.5</title></rect>
+      <rect class="s1" x="48.0" y="0.0" width="15.0" height="138.0"><title>%19.9</title></rect>
+      <rect class="s1" x="80.0" y="15.6" width="15.0" height="122.4"><title>%17.6</title></rect>
+      <rect class="s1" x="112.0" y="68.1" width="15.0" height="69.9"><title>%10.1</title></rect>
+      <rect class="s1" x="144.0" y="79.9" width="15.0" height="58.1"><title>%8.4</title></rect>
+      <rect class="s1" x="176.0" y="88.0" width="15.0" height="50.0"><title>%7.2</title></rect>
+      <rect class="s1" x="208.0" y="78.8" width="15.0" height="59.2"><title>%8.5</title></rect>
+      <rect class="s1" x="240.0" y="87.4" width="15.0" height="50.6"><title>%7.3</title></rect>
+      <rect class="s1" x="272.0" y="102.5" width="15.0" height="35.5"><title>%5.1</title></rect>
+      <rect class="s1" x="304.0" y="106.3" width="15.0" height="31.7"><title>%4.6</title></rect>
+      <rect class="s1" x="336.0" y="118.6" width="15.0" height="19.4"><title>%2.8</title></rect>
+      <rect class="s1" x="368.0" y="124.0" width="15.0" height="14.0"><title>%2.0</title></rect>
+      <rect class="s1" x="400.0" y="128.6" width="15.0" height="9.4"><title>%1.4</title></rect>
+      <rect class="s1" x="432.0" y="132.1" width="15.0" height="5.9"><title>%0.9</title></rect>
+      <rect class="s1" x="464.0" y="134.8" width="15.0" height="3.2"><title>%0.5</title></rect>
+      <rect class="s1" x="496.0" y="134.5" width="15.0" height="3.5"><title>%0.5</title></rect>
+      <rect class="s1" x="528.0" y="135.0" width="15.0" height="3.0"><title>%0.4</title></rect>
+      <rect class="s1" x="560.0" y="135.6" width="15.0" height="2.4"><title>%0.3</title></rect>
+      <rect class="s1" x="592.0" y="136.7" width="15.0" height="1.3"><title>%0.2</title></rect>
+      <rect class="s1" x="624.0" y="132.6" width="15.0" height="5.4"><title>%0.8</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">92</text>
+      <text x="272.0" y="154" text-anchor="middle">184</text>
+      <text x="400.0" y="154" text-anchor="middle">276</text>
+      <text x="528.0" y="154" text-anchor="middle">368</text>
+      <text x="624.0" y="154" text-anchor="middle">437+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>48985</td><td>9</td><td>97</td>
+          <td>121.4</td><td>288</td><td>1204</td></tr>
+      <tr><td>eval</td><td>2578</td><td>12</td><td>94</td>
+          <td>118.2</td><td>274</td><td>930</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

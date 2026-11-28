@@ -1,0 +1,181 @@
+{
+  "train": "results\\tr-alpaca-tflai\\train.jsonl",
+  "eval": "results\\tr-alpaca-tflai\\eval.jsonl",
+  "train_lines": 49318,
+  "removed_train": [
+    {
+      "id": 26037,
+      "reasons": [
+        "near_duplicate: Satır 19369 ile yakın tekrar grubunda (benzerlik 0.96)"
+      ]
+    },
+    {
+      "id": 45927,
+      "reasons": [
+        "duplicate: Satır 2199 ile birebir aynı"
+      ]
+    },
+    {
+      "id": 46018,
+      "reasons": [
+        "near_duplicate: Satır 25584 ile yakın tekrar grubunda (benzerlik 0.86)"
+      ]
+    }
+  ],
+  "removed_eval": [],
+  "skipped_checks": {},
+  "findings": [
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37254
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37258
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37285
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37303
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        38501
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43036
+      ],
+      "message": "Girdi yer tutucu: '<noinput>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43373
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "duplicate",
+      "severity": "error",
+      "example_ids": [
+        45927
+      ],
+      "message": "Satır 2199 ile birebir aynı"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        26037
+      ],
+      "message": "Satır 19369 ile yakın tekrar grubunda (benzerlik 0.96)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        46018
+      ],
+      "message": "Satır 25584 ile yakın tekrar grubunda (benzerlik 0.86)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        386,
+        19142
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 386, 19142 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        5487,
+        12896
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 5487, 12896 (en düşük cevap benzerliği 0.02)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        5623,
+        28598
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 5623, 28598 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        12407,
+        30216
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 12407, 30216 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        17102,
+        46144
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 17102, 46144 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        24724,
+        35284
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 24724, 35284 (en düşük cevap benzerliği 0.14)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        25273,
+        30761
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 25273, 30761 (en düşük cevap benzerliği 0.01)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        26383,
+        40836
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 26383, 40836 (en düşük cevap benzerliği 0.00)"
+    }
+  ]
+}

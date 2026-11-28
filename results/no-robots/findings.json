@@ -1,0 +1,504 @@
+{
+  "train": "results\\no-robots\\train.jsonl",
+  "eval": "results\\no-robots\\eval.jsonl",
+  "train_lines": 9025,
+  "removed_train": [
+    {
+      "id": 469,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 561,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 584,
+      "reasons": [
+        "length: 2113 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 707,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 925,
+      "reasons": [
+        "length: 2602 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 1048,
+      "reasons": [
+        "length: 2152 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 1901,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 2310,
+      "reasons": [
+        "length: 2553 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 2943,
+      "reasons": [
+        "length: 6719 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 3271,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 3596,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 4167,
+      "reasons": [
+        "length: 2437 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 4313,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 4331,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 4471,
+      "reasons": [
+        "length: 2292 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 4538,
+      "reasons": [
+        "length: 2154 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 5340,
+      "reasons": [
+        "length: 2781 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 5692,
+      "reasons": [
+        "length: 2163 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 5850,
+      "reasons": [
+        "length: 3003 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 6444,
+      "reasons": [
+        "length: 2491 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 6599,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 6729,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 6730,
+      "reasons": [
+        "length: 2907 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7139,
+      "reasons": [
+        "length: 2341 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7450,
+      "reasons": [
+        "length: 2703 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7577,
+      "reasons": [
+        "length: 2420 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7596,
+      "reasons": [
+        "length: 2140 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 7780,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 8002,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 8688,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 8763,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    },
+    {
+      "id": 8783,
+      "reasons": [
+        "format: Rol sırası: art arda iki 'assistant' mesajı"
+      ]
+    }
+  ],
+  "removed_eval": [],
+  "skipped_checks": {},
+  "findings": [
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        584
+      ],
+      "message": "2113 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        925
+      ],
+      "message": "2602 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        1048
+      ],
+      "message": "2152 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        2310
+      ],
+      "message": "2553 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        2943
+      ],
+      "message": "6719 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        4167
+      ],
+      "message": "2437 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        4471
+      ],
+      "message": "2292 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        4538
+      ],
+      "message": "2154 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        5340
+      ],
+      "message": "2781 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        5692
+      ],
+      "message": "2163 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        5850
+      ],
+      "message": "3003 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        6444
+      ],
+      "message": "2491 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        6730
+      ],
+      "message": "2907 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7139
+      ],
+      "message": "2341 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7450
+      ],
+      "message": "2703 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7577
+      ],
+      "message": "2420 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        7596
+      ],
+      "message": "2140 token, sınır 2048"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        469
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        561
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        707
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        1901
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        3271
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        3596
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        4313
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        4331
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        6599
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        6729
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        7780
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        8002
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        8688
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        8763
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "format",
+      "severity": "error",
+      "example_ids": [
+        8783
+      ],
+      "message": "Rol sırası: art arda iki 'assistant' mesajı"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        1161,
+        5958
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 1161, 5958 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        2394,
+        4027
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 2394, 4027 (en düşük cevap benzerliği 0.02)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        3118,
+        4196
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 3118, 4196 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        3583,
+        4411
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 3583, 4411 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        5623,
+        6284
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 5623, 6284 (en düşük cevap benzerliği 0.01)"
+    }
+  ]
+}

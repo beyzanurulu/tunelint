@@ -1,0 +1,3193 @@
+{
+  "train": "results\\alpaca-gpt4\\train.jsonl",
+  "eval": "results\\alpaca-gpt4\\eval.jsonl",
+  "train_lines": 49402,
+  "removed_train": [
+    {
+      "id": 32168,
+      "reasons": [
+        "near_duplicate: Satır 9003 ile yakın tekrar grubunda (benzerlik 0.88)"
+      ]
+    }
+  ],
+  "removed_eval": [],
+  "skipped_checks": {},
+  "findings": [
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        957
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1052
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1180
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1182
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1183
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1184
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1187
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1188
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1331
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1333
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1371
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        1373
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2633
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2634
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2635
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2636
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2691
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2695
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2698
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2702
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2705
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2706
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        2708
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        3337
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        3339
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        3480
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        3483
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        3484
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        3485
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        3487
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        4478
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        4480
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        4482
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        4483
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        4549
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        4565
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        4567
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        4797
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        5133
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        5136
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        5881
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        7866
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        7867
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        7868
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        7869
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        7870
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        8012
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        8013
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        8014
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        10525
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        10526
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        10528
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        10530
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        10684
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        10687
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11133
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11134
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11135
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11136
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11458
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11459
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11460
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11461
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11733
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11837
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11962
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11992
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        11993
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        12713
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        12715
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        12716
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        12794
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        12869
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        12873
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        12875
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13089
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13090
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13091
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13092
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13094
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13095
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13096
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13097
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13363
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13364
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13482
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13541
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13542
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13544
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13545
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13546
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13547
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13549
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13551
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13552
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13720
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13823
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        13826
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15289
+      ],
+      "message": "Girdi yer tutucu: 'no input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15290
+      ],
+      "message": "Girdi yer tutucu: 'no input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15291
+      ],
+      "message": "Girdi yer tutucu: 'no input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15294
+      ],
+      "message": "Girdi yer tutucu: 'no input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15295
+      ],
+      "message": "Girdi yer tutucu: 'no input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15296
+      ],
+      "message": "Girdi yer tutucu: 'no input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15621
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15624
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15625
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15626
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15627
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15833
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15835
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15836
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15862
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15864
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15866
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15867
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15868
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15869
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        15871
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        16726
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        17236
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        17302
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        17303
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        17404
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        18410
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        18411
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        19912
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        20255
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        20264
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21016
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21053
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21056
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21057
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21058
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21059
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21060
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21061
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21062
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21095
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21291
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21643
+      ],
+      "message": "Girdi yer tutucu: '<noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21862
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21863
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        21864
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22111
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22112
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22113
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22114
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22116
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22119
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22121
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22150
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22729
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22730
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22731
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22793
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        22799
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        23105
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        23108
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        23109
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        23373
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        23379
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        23848
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24688
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24689
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24691
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24714
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24722
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24723
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24724
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24725
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24727
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24728
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24730
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24929
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24931
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24932
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24935
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24936
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24937
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        24938
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        25100
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        25174
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        25522
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        25524
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        25592
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        25594
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        25597
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        25843
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        25845
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        26784
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        26873
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        26874
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        26875
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        26876
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        26877
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        26878
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        26879
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28058
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28059
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28276
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28278
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28279
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28281
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28282
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28664
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28713
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28714
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28715
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28718
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28719
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        28721
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        29523
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        29524
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        29525
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        29813
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        29815
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        29816
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        29817
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        30249
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        30480
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        30483
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        30617
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        31700
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        31702
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        32564
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        32566
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        32568
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        32926
+      ],
+      "message": "Girdi yer tutucu: 'N/A' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        33118
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        33282
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        33283
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        33285
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        33287
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        33306
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        33572
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        33574
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        34427
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        34428
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        34429
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        34430
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        34431
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        34867
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        34913
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        34995
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        34996
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        34999
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35079
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35080
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35081
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35082
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35084
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35085
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35173
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35174
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35176
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35177
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35178
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35402
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35403
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35404
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35787
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        35788
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        36214
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        36972
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        36973
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        36976
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        36977
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        36978
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        36979
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        36980
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        36981
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37305
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37306
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37307
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37308
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37310
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37326
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37327
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37328
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37330
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37503
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37504
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37505
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37506
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37507
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        37509
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        38341
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        38538
+      ],
+      "message": "Girdi yer tutucu: '< noinput >' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        39149
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        39245
+      ],
+      "message": "Girdi yer tutucu: 'No Input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        39434
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        39435
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        39436
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        39437
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        39669
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        39711
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        39841
+      ],
+      "message": "Girdi yer tutucu: '<NO INPUT>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        40439
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        40721
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        40722
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        40724
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        40725
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        40726
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        40727
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        40728
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        40729
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        40730
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        41216
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        41218
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        41757
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        41758
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        41762
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        42336
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        42464
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        42467
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        42469
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        42470
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        42752
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        42755
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43029
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43030
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43031
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43221
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43222
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43223
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43224
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43346
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43348
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43514
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43515
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        43966
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44181
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44182
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44183
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44184
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44186
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44187
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44188
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44189
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        44201
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45014
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45137
+      ],
+      "message": "Girdi yer tutucu: 'none' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45140
+      ],
+      "message": "Girdi yer tutucu: 'none' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45142
+      ],
+      "message": "Girdi yer tutucu: 'none' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45143
+      ],
+      "message": "Girdi yer tutucu: 'none' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45144
+      ],
+      "message": "Girdi yer tutucu: 'none' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45145
+      ],
+      "message": "Girdi yer tutucu: 'none' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45302
+      ],
+      "message": "Girdi yer tutucu: '<No Input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45707
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45708
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45709
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45710
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45711
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45770
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45771
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45772
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45773
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45775
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45776
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45777
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45778
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        45779
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        46428
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        46838
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        46862
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        46863
+      ],
+      "message": "Girdi yer tutucu: 'No input.' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        46974
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47129
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47134
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47136
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47304
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47306
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47358
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47359
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47360
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47361
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47362
+      ],
+      "message": "Girdi yer tutucu: '<No input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47588
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47591
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47715
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47717
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47718
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        47719
+      ],
+      "message": "Girdi yer tutucu: 'None' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48190
+      ],
+      "message": "Girdi yer tutucu: 'No Input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48301
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48303
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48304
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48305
+      ],
+      "message": "Girdi yer tutucu: '<no input>' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48670
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48671
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48673
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48674
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48675
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48676
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "format",
+      "severity": "warning",
+      "example_ids": [
+        48677
+      ],
+      "message": "Girdi yer tutucu: 'No input' (boş olmalı)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        32168
+      ],
+      "message": "Satır 9003 ile yakın tekrar grubunda (benzerlik 0.88)"
+    }
+  ]
+}

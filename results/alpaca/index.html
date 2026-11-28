@@ -58,8 +58,8 @@
 
   <div class="cards">
     <div class="card"><div class="muted">Toplam örnek</div><div class="num">49402</div></div>
-    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">27</div></div>
-    <div class="card"><div class="muted">Kalan</div><div class="num ok">49375</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">62</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">49340</div></div>
     <div class="card"><div class="muted">Eval'de sızan</div>
       <div class="num">0 <span class="muted" style="font-size:15px">/ 2600</span></div></div>
   </div>
@@ -69,16 +69,35 @@
     <header>
       <h3>format</h3>
       <span class="badge">
-<span class="error">26 error</span>      </span>
+<span class="error">61 error</span><span class="warning">396 warning</span>      </span>
     </header>
     <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
     <details>
-      <summary>İlk 20 / 26 bulgu</summary>
+      <summary>İlk 20 / 457 bulgu</summary>
       <div class="item">
         <div><span class="ids error">#274</span> <span class="msg">Boş cevap</span></div>
         <div class="text"><b>#274 prompt:</b> Standardize the following date to the ISO 8601 format.
 July 26th, 2021
 <b>cevap:</b> (boş)</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#295</span> <span class="msg">Cevap yer tutucu: &#39;&lt;No output&gt;&#39;</span></div>
+        <div class="text"><b>#295 prompt:</b> Design a logo for the given company.
+Example Company
+<b>cevap:</b> &lt;No output&gt;</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#957</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#957 prompt:</b> Find the square root of 156.
+&lt;no input&gt;
+<b>cevap:</b> The square root of 156 is 12.48664.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1052</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1052 prompt:</b> Create a list of 5 innovative ideas for an application with the theme of ‘Environment’.
+&lt;no input&gt;
+<b>cevap:</b> 1. Develop an app that tracks air quality levels and issues warnings when they are deteriorating.
+2. Create a Virtual Reality application that highlights the effects of climate change on the environme…</div>
       </div>
       <div class="item">
         <div><span class="ids error">#1163</span> <span class="msg">Boş cevap</span></div>
@@ -87,105 +106,118 @@ Gun violence in the United States can result in death, injury, destruction of pr
 <b>cevap:</b> (boş)</div>
       </div>
       <div class="item">
+        <div><span class="ids warning">#1180</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1180 prompt:</b> Cite a poem written by William Wordsworth.
+No input.
+<b>cevap:</b> &#34;Daffodils&#34; by William Wordsworth.
+
+I wander&#39;d lonely as a cloud
+That floats on high o&#39;er vales and hills,
+When all at once I saw a crowd,
+A host, of golden daffodils;
+Beside the lake, beneath the tre…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1182</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1182 prompt:</b> List six materials used to construct an umbrella.
+No input.
+<b>cevap:</b> The materials used to construct an umbrella are fabric, metal, plastic, foam, wood, and rubber.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1183</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1183 prompt:</b> Give three examples of superstitions.
+No input.
+<b>cevap:</b> Three examples of superstitions are: spilling salt brings bad luck, breaking a mirror leads to seven years of bad luck, and crossing paths with a black cat brings misfortune.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1184</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1184 prompt:</b> Tell me a story about a lovable character.
+No input.
+<b>cevap:</b> Once there was a little bear named Bobby who loved nothing more than in having fun. He lived in a small forest with his family and friends, and they would often have all sorts of adventures together. …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1187</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1187 prompt:</b> Prices are what and expressed in what?
+No input.
+<b>cevap:</b> Prices are expressed in monetary values and typically expressed in the currency of the country in which the purchase is taking place.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1188</span> <span class="msg">Girdi yer tutucu: &#39;No input.&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1188 prompt:</b> Give an example of a mammal that lives in an aquatic environment.
+No input.
+<b>cevap:</b> One example of a mammal that lives in an aquatic environment is the Amazon River Dolphin.</div>
+      </div>
+      <div class="item">
         <div><span class="ids error">#1278</span> <span class="msg">Boş cevap</span></div>
         <div class="text"><b>#1278 prompt:</b> Convert 20 inches to centimetres
 <b>cevap:</b> (boş)</div>
       </div>
       <div class="item">
-        <div><span class="ids error">#7341</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#7341 prompt:</b> Use the given data to create a bar chart
-Region  |  Population
-North   |    2000
-Central |    1500
-South   |    1000
-<b>cevap:</b> (boş)</div>
+        <div><span class="ids warning">#1331</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1331 prompt:</b> Write out the definition of the function &#39;sum_numbers&#39;
+&lt;no input&gt;
+<b>cevap:</b> def sum_numbers(x, y):
+    &#34;&#34;&#34;
+    Returns the sum of two numbers.
+    
+    Parameters
+    ----------
+    x : int
+        The first number
+    y : int
+        The second number
+
+    Returns
+    ------…</div>
       </div>
       <div class="item">
-        <div><span class="ids error">#8600</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#8600 prompt:</b> Convert the dates into ISO 8601 format
-November 25, 2020
-<b>cevap:</b> (boş)</div>
+        <div><span class="ids warning">#1333</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1333 prompt:</b> Provide 3 examples of hyperboles
+&lt;no input&gt;
+<b>cevap:</b> 1. I&#39;ve told you a million times.
+2. She&#39;s as light as a feather.
+3. His car is faster than lightning.</div>
       </div>
       <div class="item">
-        <div><span class="ids error">#10704</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#10704 prompt:</b> Estimate the sum of (4^4+2^2+9)
-<b>cevap:</b> (boş)</div>
+        <div><span class="ids warning">#1371</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1371 prompt:</b> Name 3 different animals that are active during the night.
+&lt;no input&gt;
+<b>cevap:</b> Owl, raccoon, bat.</div>
       </div>
       <div class="item">
-        <div><span class="ids error">#10793</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#10793 prompt:</b> Write a simple math equation to calculate 10% of 200.
-<b>cevap:</b> (boş)</div>
+        <div><span class="ids warning">#1373</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#1373 prompt:</b> Name 5 oceans from largest to smallest.
+&lt;no input&gt;
+<b>cevap:</b> Pacific Ocean, Atlantic Ocean, Indian Ocean, Southern Ocean, Arctic Ocean.</div>
       </div>
       <div class="item">
-        <div><span class="ids error">#10908</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#10908 prompt:</b> Given a paragraph, summarize it in three sentences.
-The year 2020 has been an incredibly difficult one for many people around the world. With an unprecedented global pandemic upending daily life, peop…
-<b>cevap:</b> (boş)</div>
+        <div><span class="ids warning">#2633</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2633 prompt:</b> Demonstrate the definition of the term &#34;law of supply and demand&#34;.
+&lt;no input&gt;
+<b>cevap:</b> The law of supply and demand states that when the demand for a product or service increases, the price of it will also increase, as more people are willing to pay higher prices. Conversely, when deman…</div>
       </div>
       <div class="item">
-        <div><span class="ids error">#13936</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#13936 prompt:</b> Convert 20 minutes into seconds.
-<b>cevap:</b> (boş)</div>
+        <div><span class="ids warning">#2634</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2634 prompt:</b> Create a metaphor to describe a storm.
+&lt;no input&gt;
+<b>cevap:</b> A storm is like a wild beast, rampaging and raging through the landscape, tearing up everything in its path while unleashing deafening roars.</div>
       </div>
       <div class="item">
-        <div><span class="ids error">#14292</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#14292 prompt:</b> Given a passage, please output the number of words in the passage.
-Every once in a while, it is important to reach out to your friends and show them you care.
-<b>cevap:</b> (boş)</div>
+        <div><span class="ids warning">#2635</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2635 prompt:</b> List five possible causes of hunger in developing countries.
+&lt;no input&gt;
+<b>cevap:</b> 1. Lack of access to safe and nutritious food
+2. Inadequate income 
+3. Poor farming technologies and practices
+4. Unstable political and economic conditions
+5. Natural disasters such as floods, drough…</div>
       </div>
       <div class="item">
-        <div><span class="ids error">#22326</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#22326 prompt:</b> Calculate 20% of 200.
-<b>cevap:</b> (boş)</div>
-      </div>
-      <div class="item">
-        <div><span class="ids error">#23121</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#23121 prompt:</b> Calculate the area of the following shape in square centimeters.
-rectangle of size 4 cm x 5 cm
-<b>cevap:</b> (boş)</div>
-      </div>
-      <div class="item">
-        <div><span class="ids error">#23239</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#23239 prompt:</b> Create a flow chart to explain the working of a web browser.
-<b>cevap:</b> (boş)</div>
-      </div>
-      <div class="item">
-        <div><span class="ids error">#23325</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#23325 prompt:</b> Generate a random example of an IPv4 address.
-<b>cevap:</b> (boş)</div>
-      </div>
-      <div class="item">
-        <div><span class="ids error">#23790</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#23790 prompt:</b> Given a set of shoe size, add up the total size
-Size 4, Size 7, Size 9
-<b>cevap:</b> (boş)</div>
-      </div>
-      <div class="item">
-        <div><span class="ids error">#29112</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#29112 prompt:</b> Create a movie poster for this movie.
-Our Space Adventure
-<b>cevap:</b> (boş)</div>
-      </div>
-      <div class="item">
-        <div><span class="ids error">#30112</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#30112 prompt:</b> Convert 20 milliliters to tablespoons
-<b>cevap:</b> (boş)</div>
-      </div>
-      <div class="item">
-        <div><span class="ids error">#30843</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#30843 prompt:</b> Determine the next two numbers in the following sequence: 4, 8, 12, 16
-<b>cevap:</b> (boş)</div>
-      </div>
-      <div class="item">
-        <div><span class="ids error">#34037</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#34037 prompt:</b> Construct a timeline to show the development of artificial intelligence over the last 5 years.
-<b>cevap:</b> (boş)</div>
-      </div>
-      <div class="item">
-        <div><span class="ids error">#42083</span> <span class="msg">Boş cevap</span></div>
-        <div class="text"><b>#42083 prompt:</b> Given the following list of items, find their sum.
-2, 4, 6, 8
-<b>cevap:</b> (boş)</div>
+        <div><span class="ids warning">#2636</span> <span class="msg">Girdi yer tutucu: &#39;&lt;no input&gt;&#39; (boş olmalı)</span></div>
+        <div class="text"><b>#2636 prompt:</b> Give three examples of financial budgeting techniques.
+&lt;no input&gt;
+<b>cevap:</b> 1. Zero-sum budgeting - The income and expenses are allocated according to a predetermined limit. 
+2. Pay yourself first - A portion of income is allocated for savings and investments and not allowed …</div>
       </div>
     </details>
   </section>

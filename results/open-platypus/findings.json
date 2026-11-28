@@ -1,0 +1,1153 @@
+{
+  "train": "results\\open-platypus\\train.jsonl",
+  "eval": "results\\open-platypus\\eval.jsonl",
+  "train_lines": 23680,
+  "removed_train": [
+    {
+      "id": 1243,
+      "reasons": [
+        "length: 2635 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 1361,
+      "reasons": [
+        "length: 2194 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 1779,
+      "reasons": [
+        "length: 3133 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 2790,
+      "reasons": [
+        "length: 2118 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 2948,
+      "reasons": [
+        "length: 2351 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 3040,
+      "reasons": [
+        "length: 2530 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 4835,
+      "reasons": [
+        "length: 2413 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 4888,
+      "reasons": [
+        "length: 2716 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 4996,
+      "reasons": [
+        "near_duplicate: Satır 4764 ile yakın tekrar grubunda (benzerlik 0.87)"
+      ]
+    },
+    {
+      "id": 5261,
+      "reasons": [
+        "length: 2502 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 5342,
+      "reasons": [
+        "length: 2575 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 5833,
+      "reasons": [
+        "length: 2362 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 9186,
+      "reasons": [
+        "length: 2075 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 10279,
+      "reasons": [
+        "near_duplicate: Satır 4770 ile yakın tekrar grubunda (benzerlik 0.91)"
+      ]
+    },
+    {
+      "id": 10281,
+      "reasons": [
+        "near_duplicate: Satır 4613 ile yakın tekrar grubunda (benzerlik 0.87)"
+      ]
+    },
+    {
+      "id": 10303,
+      "reasons": [
+        "near_duplicate: Satır 5177 ile yakın tekrar grubunda (benzerlik 0.86)"
+      ]
+    },
+    {
+      "id": 10436,
+      "reasons": [
+        "near_duplicate: Satır 5265 ile yakın tekrar grubunda (benzerlik 0.86)"
+      ]
+    },
+    {
+      "id": 10542,
+      "reasons": [
+        "near_duplicate: Satır 5100 ile yakın tekrar grubunda (benzerlik 0.86)"
+      ]
+    },
+    {
+      "id": 14390,
+      "reasons": [
+        "near_duplicate: Satır 14235 ile yakın tekrar grubunda (benzerlik 0.91)"
+      ]
+    },
+    {
+      "id": 14592,
+      "reasons": [
+        "near_duplicate: Satır 14441 ile yakın tekrar grubunda (benzerlik 0.87)"
+      ]
+    },
+    {
+      "id": 14596,
+      "reasons": [
+        "near_duplicate: Satır 14345 ile yakın tekrar grubunda (benzerlik 0.88)"
+      ]
+    },
+    {
+      "id": 14614,
+      "reasons": [
+        "near_duplicate: Satır 14244 ile yakın tekrar grubunda (benzerlik 0.91)"
+      ]
+    },
+    {
+      "id": 14653,
+      "reasons": [
+        "near_duplicate: Satır 14638 ile yakın tekrar grubunda (benzerlik 0.89)"
+      ]
+    },
+    {
+      "id": 14657,
+      "reasons": [
+        "near_duplicate: Satır 14262 ile yakın tekrar grubunda (benzerlik 0.88)"
+      ]
+    },
+    {
+      "id": 14687,
+      "reasons": [
+        "near_duplicate: Satır 14300 ile yakın tekrar grubunda (benzerlik 0.90)"
+      ]
+    },
+    {
+      "id": 14716,
+      "reasons": [
+        "near_duplicate: Satır 14288 ile yakın tekrar grubunda (benzerlik 0.92)"
+      ]
+    },
+    {
+      "id": 14718,
+      "reasons": [
+        "near_duplicate: Satır 14263 ile yakın tekrar grubunda (benzerlik 0.86)"
+      ]
+    },
+    {
+      "id": 14722,
+      "reasons": [
+        "near_duplicate: Satır 14685 ile yakın tekrar grubunda (benzerlik 0.90)"
+      ]
+    },
+    {
+      "id": 14735,
+      "reasons": [
+        "near_duplicate: Satır 14628 ile yakın tekrar grubunda (benzerlik 0.86)"
+      ]
+    },
+    {
+      "id": 14738,
+      "reasons": [
+        "near_duplicate: Satır 14365 ile yakın tekrar grubunda (benzerlik 0.91)"
+      ]
+    },
+    {
+      "id": 23093,
+      "reasons": [
+        "length: 2529 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 23396,
+      "reasons": [
+        "length: 2630 token, sınır 2048"
+      ]
+    },
+    {
+      "id": 23463,
+      "reasons": [
+        "length: 3931 token, sınır 2048"
+      ]
+    }
+  ],
+  "removed_eval": [
+    553,
+    751,
+    753
+  ],
+  "skipped_checks": {},
+  "findings": [
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        1243
+      ],
+      "message": "2635 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        1361
+      ],
+      "message": "2194 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        1779
+      ],
+      "message": "3133 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        2790
+      ],
+      "message": "2118 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        2948
+      ],
+      "message": "2351 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        3040
+      ],
+      "message": "2530 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        4835
+      ],
+      "message": "2413 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        4888
+      ],
+      "message": "2716 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        5261
+      ],
+      "message": "2502 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        5342
+      ],
+      "message": "2575 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        5833
+      ],
+      "message": "2362 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        9186
+      ],
+      "message": "2075 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        23093
+      ],
+      "message": "2529 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        23396
+      ],
+      "message": "2630 token, sınır 2048"
+    },
+    {
+      "check": "length",
+      "severity": "error",
+      "example_ids": [
+        23463
+      ],
+      "message": "3931 token, sınır 2048"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        4996
+      ],
+      "message": "Satır 4764 ile yakın tekrar grubunda (benzerlik 0.87)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        10279
+      ],
+      "message": "Satır 4770 ile yakın tekrar grubunda (benzerlik 0.91)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        10281
+      ],
+      "message": "Satır 4613 ile yakın tekrar grubunda (benzerlik 0.87)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        10303
+      ],
+      "message": "Satır 5177 ile yakın tekrar grubunda (benzerlik 0.86)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        10436
+      ],
+      "message": "Satır 5265 ile yakın tekrar grubunda (benzerlik 0.86)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        10542
+      ],
+      "message": "Satır 5100 ile yakın tekrar grubunda (benzerlik 0.86)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14390
+      ],
+      "message": "Satır 14235 ile yakın tekrar grubunda (benzerlik 0.91)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14592
+      ],
+      "message": "Satır 14441 ile yakın tekrar grubunda (benzerlik 0.87)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14596
+      ],
+      "message": "Satır 14345 ile yakın tekrar grubunda (benzerlik 0.88)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14614
+      ],
+      "message": "Satır 14244 ile yakın tekrar grubunda (benzerlik 0.91)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14653
+      ],
+      "message": "Satır 14638 ile yakın tekrar grubunda (benzerlik 0.89)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14657
+      ],
+      "message": "Satır 14262 ile yakın tekrar grubunda (benzerlik 0.88)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14687
+      ],
+      "message": "Satır 14300 ile yakın tekrar grubunda (benzerlik 0.90)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14716
+      ],
+      "message": "Satır 14288 ile yakın tekrar grubunda (benzerlik 0.92)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14718
+      ],
+      "message": "Satır 14263 ile yakın tekrar grubunda (benzerlik 0.86)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14722
+      ],
+      "message": "Satır 14685 ile yakın tekrar grubunda (benzerlik 0.90)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14735
+      ],
+      "message": "Satır 14628 ile yakın tekrar grubunda (benzerlik 0.86)"
+    },
+    {
+      "check": "near_duplicate",
+      "severity": "error",
+      "example_ids": [
+        14738
+      ],
+      "message": "Satır 14365 ile yakın tekrar grubunda (benzerlik 0.91)"
+    },
+    {
+      "check": "leakage",
+      "severity": "error",
+      "example_ids": [
+        553
+      ],
+      "message": "Eval satır 553, train satır 10385 ile yakın tekrar"
+    },
+    {
+      "check": "leakage",
+      "severity": "error",
+      "example_ids": [
+        751
+      ],
+      "message": "Eval satır 751, train satır 14262, 14657 ile yakın tekrar"
+    },
+    {
+      "check": "leakage",
+      "severity": "error",
+      "example_ids": [
+        753
+      ],
+      "message": "Eval satır 753, train satır 14690 ile yakın tekrar"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        36,
+        212,
+        3659,
+        4307,
+        4312,
+        7329,
+        9555
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 36, 212, 3659, 4307, 4312, 7329, 9555 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        64,
+        4452
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 64, 4452 (en düşük cevap benzerliği 0.01)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        592,
+        7438
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 592, 7438 (en düşük cevap benzerliği 0.01)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        943,
+        1574
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 943, 1574 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        946,
+        7689,
+        7919
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 946, 7689, 7919 (en düşük cevap benzerliği 0.01)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        1465,
+        1469
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 1465, 1469 (en düşük cevap benzerliği 0.09)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        2363,
+        8495
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 2363, 8495 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        2368,
+        8555
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 2368, 8555 (en düşük cevap benzerliği 0.04)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        3199,
+        9342
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 3199, 9342 (en düşük cevap benzerliği 0.02)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        4371,
+        4393
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 4371, 4393 (en düşük cevap benzerliği 0.02)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        4610,
+        4891,
+        5316
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 4610, 4891, 5316 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        4744,
+        5422
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 4744, 5422 (en düşük cevap benzerliği 0.01)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        4972,
+        10278
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 4972, 10278 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        5110,
+        8990
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 5110, 8990 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        5279,
+        10295
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 5279, 10295 (en düşük cevap benzerliği 0.01)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        5722,
+        6117
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 5722, 6117 (en düşük cevap benzerliği 0.19)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        5872,
+        10784
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 5872, 10784 (en düşük cevap benzerliği 0.01)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        5967,
+        6515
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 5967, 6515 (en düşük cevap benzerliği 0.11)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        6270,
+        11227
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 6270, 11227 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        6434,
+        6855
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 6434, 6855 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        8366,
+        8622
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 8366, 8622 (en düşük cevap benzerliği 0.05)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        10299,
+        10501
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 10299, 10501 (en düşük cevap benzerliği 0.27)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        13790,
+        13820
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 13790, 13820 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14216,
+        14551
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14216, 14551 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14221,
+        14287,
+        14356,
+        14426,
+        14445,
+        14560,
+        14602,
+        14610,
+        14634,
+        14709
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14221, 14287, 14356, 14426, 14445, 14560, 14602, 14610, 14634, 14709 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14223,
+        14370,
+        14576
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14223, 14370, 14576 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14226,
+        14677
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14226, 14677 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14227,
+        14243,
+        14472,
+        14685,
+        14722
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14227, 14243, 14472, 14685, 14722 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14234,
+        14249
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14234, 14249 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14235,
+        14390,
+        14725
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14235, 14390, 14725 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14238,
+        14502
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14238, 14502 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14244,
+        14441,
+        14592,
+        14614
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14244, 14441, 14592, 14614 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14250,
+        14581
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14250, 14581 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14259,
+        14528
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14259, 14528 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14267,
+        14384
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14267, 14384 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14269,
+        14532,
+        14533
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14269, 14532, 14533 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14274,
+        14336
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14274, 14336 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14279,
+        14344,
+        14365,
+        14519,
+        14664,
+        14706,
+        14738
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14279, 14344, 14365, 14519, 14664, 14706, 14738 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14280,
+        14623
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14280, 14623 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14288,
+        14667,
+        14716
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14288, 14667, 14716 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14293,
+        14419,
+        14587
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14293, 14419, 14587 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14294,
+        14600
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14294, 14600 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14306,
+        14552
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14306, 14552 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14307,
+        14548
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14307, 14548 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14310,
+        14733
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14310, 14733 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14328,
+        14340
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14328, 14340 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14346,
+        14360,
+        14401,
+        14558,
+        14662,
+        14690,
+        14736
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14346, 14360, 14401, 14558, 14662, 14690, 14736 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14352,
+        14740
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14352, 14740 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14357,
+        14389
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14357, 14389 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14363,
+        14486,
+        14617,
+        14638,
+        14653
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14363, 14486, 14617, 14638, 14653 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14364,
+        14572
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14364, 14572 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14366,
+        14591
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14366, 14591 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14380,
+        14449,
+        14539,
+        14611
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14380, 14449, 14539, 14611 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14381,
+        14420,
+        14637
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14381, 14420, 14637 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14383,
+        14647
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14383, 14647 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14414,
+        14720
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14414, 14720 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14416,
+        14423,
+        14436,
+        14668
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14416, 14423, 14436, 14668 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14425,
+        14480
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14425, 14480 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14433,
+        14609
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14433, 14609 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14439,
+        14495,
+        14628,
+        14639,
+        14670,
+        14735
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14439, 14495, 14628, 14639, 14670, 14735 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14464,
+        14527,
+        14631
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14464, 14527, 14631 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14465,
+        14466,
+        14658
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14465, 14466, 14658 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14467,
+        14731
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14467, 14731 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14473,
+        14547
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14473, 14547 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14485,
+        14599
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14485, 14599 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14546,
+        14554
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14546, 14554 (en düşük cevap benzerliği 0.00)"
+    },
+    {
+      "check": "conflict",
+      "severity": "warning",
+      "example_ids": [
+        14597,
+        14615
+      ],
+      "message": "Aynı veya benzer soruya farklı cevaplar: satır 14597, 14615 (en düşük cevap benzerliği 0.00)"
+    }
+  ]
+}

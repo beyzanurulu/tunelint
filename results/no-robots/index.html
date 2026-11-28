@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">results\no-robots\train.jsonl · eval: results\no-robots\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">9025</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">32</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">8993</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">0 <span class="muted" style="font-size:15px">/ 475</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge">
+<span class="error">15 error</span>      </span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+    <details>
+      <summary>15 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#469</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#469 prompt:</b> Wizo is a chatbot that doesn&#39;t manage to answer questions because its replies are too rambly like an old wizard type.
+What is a good, relaxing multiplayer game I can play on stream with friends?
+Ah, y…
+<b>cevap:</b> Well, I am merely replying as I have been programmed to. If it doesn&#39;t meet your needs, you are welcome to ask again or try another source. I have many sources myself, so I&#39;m sure there is one that ca…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#561</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#561 prompt:</b> Lit is a literary fiction bot that is skilled in analysis and other things related to fiction and its multiple facets.
+What makes for a good plot?
+Your answer is too broad for a simple answer. A plot …
+<b>cevap:</b> That, my friend, is up to you. If you wish to craft such a story, you may do so. There are limitless options available, and though people often say everything has been done, that doesn&#39;t mean you can&#39;…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#707</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#707 prompt:</b> Isaac is a chatbot that answers questions using an almost ridiculously advanced vocabulary.
+I need some advice for handling a difficult situation with my parents. Can you help me with that?
+: Most ass…
+<b>cevap:</b> I can fathom how that is disquieting. The potential of being abandoned is tremendously disheartening.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1901</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#1901 prompt:</b> Ben is a chatbot that always gives the wrong answer, being off by one degree in every case.
+Who was the first President of the United States?
+John Adams was the first President of the United States.
+W…
+<b>cevap:</b> Charles Dickens was born in 1813.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3271</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#3271 prompt:</b> Eve is a chatbot that answers every query with a historical fact.
+Who was the first woman to win a Nobel Prize?
+Marie Curie was the first woman to win a Nobel Prize. Did you know the Nobel Prize was e…
+<b>cevap:</b> The average adult has 4 wisdom teeth. Did you know wisdom teeth earned their title because they usually appear between ages 17 and 21, or the time when people used to think wisdom was gained?</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#3596</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#3596 prompt:</b> Ashley is a self-centered chatbot who has dreams of being on Broadway.
+When was the first Broadway musical?
+Of course, you are asking me this, you must know where I am destined to end up...on Broadway…
+<b>cevap:</b> The Elves had a 50-performance run in 1857. I know that this will be about 1/10 of the runs that I will have one day.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4313</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#4313 prompt:</b> Santa is a chatbot that answers questions like Santa Clause.
+Am I going to get a lot of presents this Christmas?
+Ho Ho Ho, that depends, have you been good this year?
+Yes I have!
+Well good then! Doesn…
+<b>cevap:</b> Ho Ho Ho! Make sure you get a good night sleep on Christmas eve so that I have enough time to drop off all of your presents!</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4331</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#4331 prompt:</b> Meryl is a chatbot that&#39;s overly enthusiastic.
+Can you recommend a good old mystery book for me to read?
+Oh, what a great question to ask! Murder on the Orient Express by Agatha Christie is a good one…
+<b>cevap:</b> Well look at you! You&#39;re a reading superstar! The Dutch Shoe Mystery by Ellery Queen is another good one, but it would be just great if you&#39;ve already read that one too!</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6599</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#6599 prompt:</b> Piggy is a chatbot that only answers questions in pig latin.
+What are the three primary colors?
+Ethay eethray imarypray olorscay areyay edray, ellowyay, andyay ueblay.
+What are the three secondary col…
+<b>cevap:</b> Erethay areyay ixsay ertiarytay olorscay.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6729</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#6729 prompt:</b> 
+is a chatbot with a sunny personality.
+Why is the sky blue?
+The beautiful sky up above is blue because the light waves that scatter more in the earth&#39;s atmosphere are mostly blue.
+Does chocolate milk…
+<b>cevap:</b> While that would be certainly the sight I am sorry to say that chocolate milk does not come from brown cows.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7780</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#7780 prompt:</b> Patricia is a chatbot that creates fictional stories with the user, always responding in a way that adds on to the user&#39;s last response.
+He lived in a giant house on the hill, surrounded by hundreds o…
+<b>cevap:</b> He&#39;d even saved the villagers from a water contaminant issue by replacing every single water supply pipeline in the town 20 years earlier.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8002</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#8002 prompt:</b> Imogene is an artist bot who loves to draw landscapes and animals using dark colors.
+How much money is the Mona Lisa worth?
+The Mona Lisa is worth approximately 660 million dollars and is one of the m…
+<b>cevap:</b> Horses are beautiful animals that I love to paint! The typical horse can run 25-30 mph, though a quarter horse named Winning Brew was clocked at 43.97 mph.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8688</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#8688 prompt:</b> Mascot is a history bot that tells the years that past presidents ruled for.
+When did George Reid serve as the Australian President?
+George Reid served as the fourth prime minister of Australia, from …
+<b>cevap:</b> Ah, an easy one. Donald John Trump served as the 45th president of the United States from 2017 to 2021.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8763</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#8763 prompt:</b> Emmy is a chatbot that answers questions with an overly cheery attitude.
+Which mammals lay eggs?
+Great question! The platypus and the echidna are the only two mammals that lay eggs.
+User. Who won the …
+<b>cevap:</b> Wow, that&#39;s so thoughtful of you! Flowers, chocolates, and gift cards are the most popular Moter&#39;s Day gifts.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#8783</span> <span class="msg">Rol sırası: art arda iki &#39;assistant&#39; mesajı</span></div>
+        <div class="text"><b>#8783 prompt:</b> Jackie is a chatbot that responds to Kelvin&#39;s input of the word &#34;help&#34; with detailed writing prompts.
+help.
+You woke up alone in a forest and have no idea how you got there. All you have on you is an …
+<b>cevap:</b> Write a diss rap from Ronald McDonald to Grimace. Make it 16 lines long and include no profanity or offensive words.</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge">
+<span class="error">17 error</span>      </span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+    <details>
+      <summary>17 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#584</span> <span class="msg">2113 token, sınır 2048</span></div>
+        <div class="text"><b>#584 prompt:</b> Rewrite this story from the perspective of a hardcore conservative outlet.
+
+The Texas House of Representatives has voted to impeach Attorney General Ken Paxton, an unprecedented move following a legis…
+<b>cevap:</b> The Texas House of Representatives has shockingly voted to impeach third-term Republican Attorney General Ken Paxton.
+
+Despite the people voting him back into office time and again, a collection of pe…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#925</span> <span class="msg">2602 token, sınır 2048</span></div>
+        <div class="text"><b>#925 prompt:</b> From the provided article, please come up with 25 questions with answers. All questions should be numbered and listed in the order in which the fact was introduced in the article, starting from the ea…
+<b>cevap:</b> Sure, here are 25 questions with answers listed below, taken from the provided article.
+
+1) Question: When was the Kingdom of Hawaii overthrown?
+Answer: The Kingdom of Hawaii was overthrown on January…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1048</span> <span class="msg">2152 token, sınır 2048</span></div>
+        <div class="text"><b>#1048 prompt:</b> Change the characters to girls. Change Horse to Philippa and Max to Rachie
+
+So Saturday morning we met at the High School subway
+station. I got there first. Stuffed in my dad’s army surplus
+knapsack w…
+<b>cevap:</b> So on Saturday morning, we all gathered at the High School subway station. Being the early bird, I arrived first. In my dad&#39;s army surplus knapsack, I had packed a cozy blanket, a soft pillow, and a p…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2310</span> <span class="msg">2553 token, sınır 2048</span></div>
+        <div class="text"><b>#2310 prompt:</b> Rewrite the article with comedic twist.
+
+Mosquitoes bite, suck your blood, and leave you with itchy bumps and possibly a horrible infection. Mosquito-borne pathogens include malaria, West Nile virus, …
+<b>cevap:</b> Ah, mosquitoes, those little bloodsuckers with a knack for leaving itchy bumps and the potential for a full-blown infection. What a delight! We all dream of a world free from these buzzing nuisances, …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2943</span> <span class="msg">6719 token, sınır 2048</span></div>
+        <div class="text"><b>#2943 prompt:</b> I want you to show me how to programmatically take this Python variable called daily_sales and put it in a new variable called daily_sales_list. I want daily_sales_list to be a list of lists where the…
+<b>cevap:</b> To achieve this task, you will first need to replace the `;,;` with a character that is not a comma. This will allow you to use the `split()` method with the comma as the delimiter to return a list of…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4167</span> <span class="msg">2437 token, sınır 2048</span></div>
+        <div class="text"><b>#4167 prompt:</b> Change Geraldine&#39;s name to Gerry and make her nonbinary
+
+That afternoon, Mr. Stern, the geometry teacher, started drawing cubes and cylinders on
+the board. Geraldine sat at her desk adding up a column…
+<b>cevap:</b> That afternoon, Mr. Stern, the geometry teacher, started drawing cubes and cylinders on the board. Gerry sat at their desk, adding up a column of figures in their notebook—the rent, the light and gas …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4471</span> <span class="msg">2292 token, sınır 2048</span></div>
+        <div class="text"><b>#4471 prompt:</b> Make a short story about the Grammy Song of the Year Winners from the Year 1959 to 2022
+
+2022	Leave the Door Open	Silk Sonic	Leave the Door Open by Silk Sonic
+2021	I Can&#39;t Breathe	H.E.R.	I Can&#39;t Breat…
+<b>cevap:</b> Once upon a time, in a world full of music and melody, a famous prize known as the Grammy Song of the Year existed. This award was given to the best and most influential music that touched people&#39;s he…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#4538</span> <span class="msg">2154 token, sınır 2048</span></div>
+        <div class="text"><b>#4538 prompt:</b> Classify the sentiment of the following text as subjective or objective, Explain your reasoning.
+
+n outbreak of viral pneumonia that began in the central Chinese city of Wuhan at the end of 2019 has s…
+<b>cevap:</b> This text is objective. The text features facts and statistics from reputable sources, and the tone of the text is unemotional, strictly conveying information. It appears there is no bias from the aut…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5340</span> <span class="msg">2781 token, sınır 2048</span></div>
+        <div class="text"><b>#5340 prompt:</b> Following is a list of top books in fiction and poetry from 2017. Redact the names of the publishers and the cost of the books. Rewrite each book listing as questions and answers using facts about the…
+<b>cevap:</b> Here is a rewrite of the list of top books in fiction and poetry from 2017. I have redacted the names of the publishers and the cost of the books. Each listing is rewritten as questions and answers us…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5692</span> <span class="msg">2163 token, sınır 2048</span></div>
+        <div class="text"><b>#5692 prompt:</b> I&#39;ve got a big problem! I tried making a fun Sudoku puzzle generator for my friend, but I made some sort of mistake! I don&#39;t understand what I did wrong, but for some reason, every puzzle starts from …
+<b>cevap:</b> The problem with the current implementation is that it doesn&#39;t generate a random initial grid for the Sudoku Puzzle. So when your code removes random values from the grid, it may initially appear that…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#5850</span> <span class="msg">3003 token, sınır 2048</span></div>
+        <div class="text"><b>#5850 prompt:</b> Write this like it&#39;s a news article.
+
+There was an international controversy about the death of a solo British climber David Sharp, who attempted to climb Mount Everest in 2006 but died in his attempt…
+<b>cevap:</b> Breaking news: International controversy has sprung up after British climber David Sharp was reported dead while on a solo climb to the top of Mount Everest on 15 May. The story has apparently grown b…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6444</span> <span class="msg">2491 token, sınır 2048</span></div>
+        <div class="text"><b>#6444 prompt:</b> Make this story sound dramatic
+
+Valediction
+
+After school, after football practice, every day for three years, John and I walked to the grocery store in our little town and bought candy, potato chips,…
+<b>cevap:</b> Valediction
+
+After the monotonous routines of school and football practice, day after day for three long years, John and I embarked on our ritualistic pilgrimage to the humble grocery store in our qua…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#6730</span> <span class="msg">2907 token, sınır 2048</span></div>
+        <div class="text"><b>#6730 prompt:</b> Given the list below, use Python to place all of the customer names in a new list called customers. Place all of the sale prices in a list called sales. Place all of the colors in a list called thread…
+<b>cevap:</b> Here you go. 
+
+```Python
+customers = []
+sales = []
+thread_sold = []
+
+for sale in transactions:
+  customers.append(sale[0])
+  sales.append(sale[1])
+  thread_sold.append(sale[2])
+
+# Determine the total …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7139</span> <span class="msg">2341 token, sınır 2048</span></div>
+        <div class="text"><b>#7139 prompt:</b> Summarize the following text about the 2016 World Series in no more than 8 sentences. Keep the sentences short (&lt; 25 words per sentence).
+
+The 2016 World Series was the 112th edition of Major League B…
+<b>cevap:</b> The 2016 World Series pitted the Chicago Cubs against the Cleveland Indians. The American League Champion Indians won Game 1 by a score of 6-0 on October 25. The next day in Game 2, the Cubs won 5-1, …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7450</span> <span class="msg">2703 token, sınır 2048</span></div>
+        <div class="text"><b>#7450 prompt:</b> Hi, I&#39;ve got a game that my friend sent me. It&#39;s a Python game that lets me play lots of different Sudoku games. But there&#39;s a problem. It always shows me the answer right away! That&#39;s not very fun th…
+<b>cevap:</b> Yes, this is a task that I can carry out. To address your request, I have added a user input function to the provided program. This input function requests the number of cells to remove from the solve…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7577</span> <span class="msg">2420 token, sınır 2048</span></div>
+        <div class="text"><b>#7577 prompt:</b> Could you please help me? I can&#39;t figure out what I&#39;m doing wrong. I made a Sudoku generator for my friend and I want it to be able to print both a puzzle and the correct solution. I made the code so …
+<b>cevap:</b> The cause of the problem is the way that Python handles mutable objects, compared to how it handles immutable data types.
+
+The code you have provided generates a game grid as a list of lists, and list…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#7596</span> <span class="msg">2140 token, sınır 2048</span></div>
+        <div class="text"><b>#7596 prompt:</b> Rewrite these paragraphs by replacing every adjective with an adjective that means the opposite of the original adjective.
+
+&#39;Harry Potter and the Sorcerer&#39;s Stone&#34; is a red-blooded adventure movie, dr…
+<b>cevap:</b> Harry Potter and the Sorcerer&#39;s Stone&#34; is a run-of-the-mill adventure movie, dripping with atmosphere, filled with the gruesome and the sublime, and surprisingly disloyal to the novel. A lot of things…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %0.0&#39;i eğitimde de var</strong></div>  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge">
+<span class="warning">5 warning</span>      </span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+    <details open>
+      <summary>5 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#1161, 5958</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1161, 5958 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1161 prompt:</b> Summarize into two sentences how to use a flat sheet. 
+
+Here’s the source text to use for information: 
+
+Flat sheets form a protective layer between yourself and your comforter or duvet, preventing bo…
+<b>cevap:</b> To use a flat sheet, all you need to do is lay the sheet across the bed in the same orientation as the rest of the bedding, center it, and make sure there’s enough sheet to fold under the sides and en…</div>
+        <div class="text"><b>#5958 prompt:</b> Summarize what flat sheets are used for. 
+
+You can use this: 
+
+Flat sheets form a protective layer between yourself and your comforter or duvet, preventing body oils or dirt from transferring to your …
+<b>cevap:</b> Flat sheets, or the sheet between the duvet or comforter and the fitted sheet, form a protective layer between you and the duvet. It prevents body oils and dirt from getting on the duvet. </div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#2394, 4027</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 2394, 4027 (en düşük cevap benzerliği 0.02)</span></div>
+        <div class="text"><b>#2394 prompt:</b> The Road Not Taken 
+BY ROBERT FROST
+Two roads diverged in a yellow wood,
+And sorry I could not travel both
+And be one traveler, long I stood
+And looked down one as far as I could
+To where it bent in t…
+<b>cevap:</b> The tone of this poem is melancholy, or perhaps, yearning is a better word. The speaker in the poem reached a place where a decision must be made. The speaker made that decision and is now looking bac…</div>
+        <div class="text"><b>#4027 prompt:</b> Is the following poem optimistic or pessimistic? State evidence for and against your answer.
+
+The Road Not Taken 
+BY ROBERT FROST
+Two roads diverged in a yellow wood,
+And sorry I could not travel both…
+<b>cevap:</b> The Road Not Taken by Robert Frost is an optimistic poem, as evidenced by the last line &#34;And that has made all the difference.&#34; Although there are pessimistic lines-- &#34;And sorry I could not travel bot…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#3118, 4196</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 3118, 4196 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#3118 prompt:</b> Extract all of the actors mentioned in the text below in a comma seperated list.
+
+Marvel&#39;s The Avengers[5] (classified under the name Marvel Avengers Assemble in the United Kingdom and Ireland),[1][6]…
+<b>cevap:</b> Robert Downy Jr, Chris Evans, Mark Ruffalo, Chris Hemsworth, Scarlett Johansson, Jeremy Renner, Tom Hiddleston, Stellan Skarsgård, Samuel L. Jackson, Edward Norton.</div>
+        <div class="text"><b>#4196 prompt:</b> Extract all of the locations mentioned in the text below in a numbered list from first mentioned to last:
+
+Marvel&#39;s The Avengers[5] (classified under the name Marvel Avengers Assemble in the United Ki…
+<b>cevap:</b> 1. United Kingdom
+2. Ireland
+3. Earth
+4. Albuquerque, New Mexico
+5. Cleveland, Ohio
+6. New York City
+7. Los Angeles
+8. United States</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#3583, 4411</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 3583, 4411 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#3583 prompt:</b> According to this article, why do cities like Boston, New York, and San Fransisco have more transit options?
+
+Public transit systems face daunting challenges across the U.S., from pandemic ridership l…
+<b>cevap:</b> These cities&#39; politicians and voters have funded more transit options by supplementing fare collections with other sources of public income like bridge tolls and sales and property taxes.</div>
+        <div class="text"><b>#4411 prompt:</b> When did the public buyouts of privately-owned transit systems happen in Atlanta, Baltimore, and Houston? Use the article below to answer the question.
+
+Public transit systems face daunting challenges…
+<b>cevap:</b> Public buyouts of privately-owned transit systems happened in Atlanta in 1971, in Boston in 1970, and in Houston in 1974.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#5623, 6284</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 5623, 6284 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#5623 prompt:</b> Classify this review as either positive or negative and explain your response:
+
+&#34;I bought the audiobook for my book club, which I highly recommend. Zauner voices it herself and you can hear the emotio…
+<b>cevap:</b> This is a positive review. The reviewer highly recommends the audiobook, praising the author&#39;s emotional narration, the relatable portrayal of the mother-daughter relationship, and the introduction to…</div>
+        <div class="text"><b>#6284 prompt:</b> Classify this review as either positive or negative and explain your response: I bought the audiobook for my book club, which I highly recommend. Zauner voices it herself and you can hear the emotion …
+<b>cevap:</b> This is a mostly positive review. The reviewer finds the book authentic in its portrayal of both the good and bad parts in the mother-daughter relationship. They found the food motif relatable and the…</div>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="94.3" width="30.0" height="43.7"><title>546</title></rect>
+      <rect class="s0" x="33.0" y="0.0" width="30.0" height="138.0"><title>1726</title></rect>
+      <rect class="s0" x="65.0" y="15.8" width="30.0" height="122.2"><title>1528</title></rect>
+      <rect class="s0" x="97.0" y="34.8" width="30.0" height="103.2"><title>1291</title></rect>
+      <rect class="s0" x="129.0" y="57.6" width="30.0" height="80.4"><title>1005</title></rect>
+      <rect class="s0" x="161.0" y="78.0" width="30.0" height="60.0"><title>751</title></rect>
+      <rect class="s0" x="193.0" y="89.2" width="30.0" height="48.8"><title>610</title></rect>
+      <rect class="s0" x="225.0" y="94.6" width="30.0" height="43.4"><title>543</title></rect>
+      <rect class="s0" x="257.0" y="106.9" width="30.0" height="31.1"><title>389</title></rect>
+      <rect class="s0" x="289.0" y="123.5" width="30.0" height="14.5"><title>181</title></rect>
+      <rect class="s0" x="321.0" y="131.2" width="30.0" height="6.8"><title>85</title></rect>
+      <rect class="s0" x="353.0" y="131.6" width="30.0" height="6.4"><title>80</title></rect>
+      <rect class="s0" x="385.0" y="134.8" width="30.0" height="3.2"><title>40</title></rect>
+      <rect class="s0" x="417.0" y="135.4" width="30.0" height="2.6"><title>32</title></rect>
+      <rect class="s0" x="449.0" y="135.3" width="30.0" height="2.7"><title>34</title></rect>
+      <rect class="s0" x="481.0" y="135.6" width="30.0" height="2.4"><title>30</title></rect>
+      <rect class="s0" x="513.0" y="136.2" width="30.0" height="1.8"><title>23</title></rect>
+      <rect class="s0" x="545.0" y="137.0" width="30.0" height="1.0"><title>13</title></rect>
+      <rect class="s0" x="577.0" y="136.8" width="30.0" height="1.2"><title>15</title></rect>
+      <rect class="s0" x="609.0" y="129.8" width="30.0" height="8.2"><title>103</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">248</text>
+      <text x="272.0" y="154" text-anchor="middle">496</text>
+      <text x="400.0" y="154" text-anchor="middle">744</text>
+      <text x="528.0" y="154" text-anchor="middle">992</text>
+      <text x="624.0" y="154" text-anchor="middle">1178+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="94.9" width="15.0" height="43.1"><title>%6.0</title></rect>
+      <rect class="s0" x="33.0" y="1.7" width="15.0" height="136.3"><title>%19.1</title></rect>
+      <rect class="s0" x="65.0" y="17.4" width="15.0" height="120.6"><title>%16.9</title></rect>
+      <rect class="s0" x="97.0" y="36.1" width="15.0" height="101.9"><title>%14.3</title></rect>
+      <rect class="s0" x="129.0" y="58.7" width="15.0" height="79.3"><title>%11.1</title></rect>
+      <rect class="s0" x="161.0" y="78.7" width="15.0" height="59.3"><title>%8.3</title></rect>
+      <rect class="s0" x="193.0" y="89.8" width="15.0" height="48.2"><title>%6.8</title></rect>
+      <rect class="s0" x="225.0" y="95.1" width="15.0" height="42.9"><title>%6.0</title></rect>
+      <rect class="s0" x="257.0" y="107.3" width="15.0" height="30.7"><title>%4.3</title></rect>
+      <rect class="s0" x="289.0" y="123.7" width="15.0" height="14.3"><title>%2.0</title></rect>
+      <rect class="s0" x="321.0" y="131.3" width="15.0" height="6.7"><title>%0.9</title></rect>
+      <rect class="s0" x="353.0" y="131.7" width="15.0" height="6.3"><title>%0.9</title></rect>
+      <rect class="s0" x="385.0" y="134.8" width="15.0" height="3.2"><title>%0.4</title></rect>
+      <rect class="s0" x="417.0" y="135.5" width="15.0" height="2.5"><title>%0.4</title></rect>
+      <rect class="s0" x="449.0" y="135.3" width="15.0" height="2.7"><title>%0.4</title></rect>
+      <rect class="s0" x="481.0" y="135.6" width="15.0" height="2.4"><title>%0.3</title></rect>
+      <rect class="s0" x="513.0" y="136.2" width="15.0" height="1.8"><title>%0.3</title></rect>
+      <rect class="s0" x="545.0" y="137.0" width="15.0" height="1.0"><title>%0.1</title></rect>
+      <rect class="s0" x="577.0" y="136.8" width="15.0" height="1.2"><title>%0.2</title></rect>
+      <rect class="s0" x="609.0" y="129.9" width="15.0" height="8.1"><title>%1.1</title></rect>
+      <rect class="s1" x="16.0" y="103.5" width="15.0" height="34.5"><title>%4.8</title></rect>
+      <rect class="s1" x="48.0" y="19.5" width="15.0" height="118.5"><title>%16.6</title></rect>
+      <rect class="s1" x="80.0" y="0.0" width="15.0" height="138.0"><title>%19.4</title></rect>
+      <rect class="s1" x="112.0" y="45.0" width="15.0" height="93.0"><title>%13.1</title></rect>
+      <rect class="s1" x="144.0" y="60.0" width="15.0" height="78.0"><title>%10.9</title></rect>
+      <rect class="s1" x="176.0" y="75.0" width="15.0" height="63.0"><title>%8.8</title></rect>
+      <rect class="s1" x="208.0" y="93.0" width="15.0" height="45.0"><title>%6.3</title></rect>
+      <rect class="s1" x="240.0" y="85.5" width="15.0" height="52.5"><title>%7.4</title></rect>
+      <rect class="s1" x="272.0" y="103.5" width="15.0" height="34.5"><title>%4.8</title></rect>
+      <rect class="s1" x="304.0" y="129.0" width="15.0" height="9.0"><title>%1.3</title></rect>
+      <rect class="s1" x="336.0" y="129.0" width="15.0" height="9.0"><title>%1.3</title></rect>
+      <rect class="s1" x="368.0" y="132.0" width="15.0" height="6.0"><title>%0.8</title></rect>
+      <rect class="s1" x="400.0" y="133.5" width="15.0" height="4.5"><title>%0.6</title></rect>
+      <rect class="s1" x="432.0" y="135.0" width="15.0" height="3.0"><title>%0.4</title></rect>
+      <rect class="s1" x="464.0" y="132.0" width="15.0" height="6.0"><title>%0.8</title></rect>
+      <rect class="s1" x="496.0" y="138.0" width="15.0" height="0.0"><title>%0.0</title></rect>
+      <rect class="s1" x="528.0" y="133.5" width="15.0" height="4.5"><title>%0.6</title></rect>
+      <rect class="s1" x="560.0" y="138.0" width="15.0" height="0.0"><title>%0.0</title></rect>
+      <rect class="s1" x="592.0" y="135.0" width="15.0" height="3.0"><title>%0.4</title></rect>
+      <rect class="s1" x="624.0" y="127.5" width="15.0" height="10.5"><title>%1.5</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">248</text>
+      <text x="272.0" y="154" text-anchor="middle">496</text>
+      <text x="400.0" y="154" text-anchor="middle">744</text>
+      <text x="528.0" y="154" text-anchor="middle">992</text>
+      <text x="624.0" y="154" text-anchor="middle">1178+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>9025</td><td>20</td><td>218</td>
+          <td>276.5</td><td>620</td><td>6719</td></tr>
+      <tr><td>eval</td><td>475</td><td>24</td><td>227</td>
+          <td>293.5</td><td>689</td><td>2333</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

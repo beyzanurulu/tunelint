@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tunelint raporu</title>
+<style>
+  :root {
+    --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #ffffff;
+    --error: #b91c1c; --warning: #a16207; --ok: #15803d; --s0: #2563eb; --s1: #ea580c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+      --error: #f87171; --warning: #facc15; --ok: #4ade80; --s0: #60a5fa; --s1: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 8px; }
+  h3 { font-size: 16px; margin: 0; font-family: ui-monospace, Consolas, monospace; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 12px; margin-top: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 14px 16px; }
+  .card .num { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+           padding: 16px; margin-top: 12px; }
+  .check header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .badge { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .error { color: var(--error); } .warning { color: var(--warning); } .ok { color: var(--ok); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .item { border-top: 1px solid var(--line); padding: 10px 0; }
+  .item .msg { font-weight: 500; }
+  .item .ids { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .text { font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 4px 0 0;
+          padding: 6px 8px; background: var(--bg); border-radius: 4px; }
+  .text b { color: var(--muted); font-weight: 500; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+  th, td { text-align: right; padding: 4px 12px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .s0 { fill: var(--s0); } .s1 { fill: var(--s1); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+                 margin: 0 4px 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tunelint raporu</h1>
+  <div class="muted">results\slimorca\train.jsonl · eval: results\slimorca\eval.jsonl</div>
+
+  <div class="cards">
+    <div class="card"><div class="muted">Toplam örnek</div><div class="num">47500</div></div>
+    <div class="card"><div class="muted">Çıkarılan</div><div class="num error">409</div></div>
+    <div class="card"><div class="muted">Kalan</div><div class="num ok">47091</div></div>
+    <div class="card"><div class="muted">Eval'de sızan</div>
+      <div class="num">2 <span class="muted" style="font-size:15px">/ 2500</span></div></div>
+  </div>
+
+  <h2>Kontroller</h2>
+  <section class="check">
+    <header>
+      <h3>format</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Eksik alan, boş cevap, bozuk rol sırası, bozuk JSON</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>length</h3>
+      <span class="badge">
+<span class="error">377 error</span>      </span>
+    </header>
+    <div class="muted">Tokenizer ile token sayısı: sınırı aşan (error) ve çok kısa (warning) örnekler</div>
+    <details>
+      <summary>İlk 20 / 377 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#243</span> <span class="msg">2795 token, sınır 2048</span></div>
+        <div class="text"><b>#243 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Information:  - Chemistry is a branch of physical science that studies the composition, structure, prop…
+<b>cevap:</b> Hermann Kolbe, a seminal contributor in the birth of modern organic chemistry, was born on 27th September 1818. He was a professor at Marburg and Leipzig and made significant contributions to the deve…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#372</span> <span class="msg">2989 token, sınır 2048</span></div>
+        <div class="text"><b>#372 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Given the question: Information:  - Albums of recorded music were developed in the early 20th century, …
+<b>cevap:</b> 1980</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#513</span> <span class="msg">3055 token, sınır 2048</span></div>
+        <div class="text"><b>#513 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Write a summary based on this article:
+
+Andrew Foster reportedly planned US trip with wife Lucy, who wa…
+<b>cevap:</b> A British climber, Andrew Foster, and his wife, Lucy, were hit by a 1,000 ton granite rock fall at Yosemite National Park in California as they ended a three-week trip to the park. The couple were exp…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#797</span> <span class="msg">2530 token, sınır 2048</span></div>
+        <div class="text"><b>#797 prompt:</b> Question: Information:  - Königsberg (until 1946 officially: Königsberg in Preußen) was a city in the monastic state of the Teutonic Knights, the Duchy of Prussia, the Kingdom of Prussia and Germany u…
+<b>cevap:</b> 1946</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#874</span> <span class="msg">2401 token, sınır 2048</span></div>
+        <div class="text"><b>#874 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Information:  - The Marxophone is a fretless zither with a system of metal hammers added for ease of playing .…
+<b>cevap:</b> The best answer for the entity related to &#39;Marxophone&#39; with the relationship of &#39;subclass of&#39; is:  plucked string instrument</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#938</span> <span class="msg">2099 token, sınır 2048</span></div>
+        <div class="text"><b>#938 prompt:</b> You are a helpful assistant, who always provide explanation. Think like you are answering to a five year old.
+Here is a news article: US law enforcement authorities are investigating plans by members …
+<b>cevap:</b> A group called Anonymous, which is made up of computer hackers, is planning to disrupt a Marine Corps base to protest against the treatment of a man named Bradley Manning. Bradley Manning is believed …</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1090</span> <span class="msg">2279 token, sınır 2048</span></div>
+        <div class="text"><b>#1090 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Here is an arti…
+<b>cevap:</b> Revisiting Clinton&#39;s Health-Care Strategy: Lessons for Obama on Balancing Reform and Change</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1103</span> <span class="msg">2811 token, sınır 2048</span></div>
+        <div class="text"><b>#1103 prompt:</b> You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+Information:  - In ice hockey, the goaltender is the player responsible for preventing…
+<b>cevap:</b> Södertälje city has the relation &#39;located in the administrative territorial entity&#39; with &#39;Södertälje Municipality&#39;.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1139</span> <span class="msg">4058 token, sınır 2048</span></div>
+        <div class="text"><b>#1139 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Article:
+
+The H…
+<b>cevap:</b> A five-year farm bill, unveiled by the House and Senate negotiators on Monday night, is scheduled to be voted on by the House on Wednesday. The nearly $1 trillion bill includes funding for agriculture…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1169</span> <span class="msg">4216 token, sınır 2048</span></div>
+        <div class="text"><b>#1169 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Question: Information:  - The European Union (EU) is a political and economic union of member states th…
+<b>cevap:</b> The object entity that has the relation of &#39;place of birth&#39; with the subject &#39;Karl Ernst Jarcke&#39; is Danzig, Prussia. Danzig is now known as Gdańsk, which is located in present-day Poland.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1208</span> <span class="msg">2528 token, sınır 2048</span></div>
+        <div class="text"><b>#1208 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Information:  -…
+<b>cevap:</b> Sir Christopher Hatton was an English politician who served as the Lord Chancellor of England during the reign of Queen Elizabeth I. He was a close and favored courtier of Queen Elizabeth I, which all…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1401</span> <span class="msg">2524 token, sınır 2048</span></div>
+        <div class="text"><b>#1401 prompt:</b> You are a helpful assistant, who always provide explanation. Think like you are answering to a five year old.
+Article:
+Three French students were charged at the weekend over the murder of a fellow stu…
+<b>cevap:</b> Three French students were charged with the murder of a fellow student named Eva Bourseau. Eva was allegedly killed over a £4,250 drugs debt. The students tried to dissolve Eva&#39;s body in acid, a metho…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1588</span> <span class="msg">3685 token, sınır 2048</span></div>
+        <div class="text"><b>#1588 prompt:</b> Please answer the following question: Information:  - Lake Walter E. Long (also known as Decker Lake) is a power plant cooling reservoir on Decker Creek in Austin, Texas. The reservoir was officially …
+<b>cevap:</b> Rockville, Maryland</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1615</span> <span class="msg">5301 token, sınır 2048</span></div>
+        <div class="text"><b>#1615 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Information:  -…
+<b>cevap:</b> Jabalpur shares border with Madhya Pradesh.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1772</span> <span class="msg">3289 token, sınır 2048</span></div>
+        <div class="text"><b>#1772 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Please answer t…
+<b>cevap:</b> guard</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1920</span> <span class="msg">3837 token, sınır 2048</span></div>
+        <div class="text"><b>#1920 prompt:</b> You are a helpful assistant, who always provide explanation. Think like you are answering to a five year old.
+Summarize this article:
+
+and there is no specific protocol 
+  
+ Because LeBron only had hi…
+<b>cevap:</b> Basketball player LeBron James met Prince William and Kate in New York. They took a picture together, and LeBron put his arm around Kate&#39;s shoulder. This was not proper behavior when meeting people fr…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1983</span> <span class="msg">2682 token, sınır 2048</span></div>
+        <div class="text"><b>#1983 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Article:
+
+This is not something researchers at museums see every day. 
+  
+ When curators at the Nelson-…
+<b>cevap:</b> Researchers from Nelson-Atkins Museum of Art discovered a grasshopper embedded in one of Vincent van Gogh&#39;s 19th-century masterpieces, Olive Trees. The grasshopper could not be seen with the naked eye…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2060</span> <span class="msg">2087 token, sınır 2048</span></div>
+        <div class="text"><b>#2060 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Article:
+
+President Obama on Friday sought to deploy the game-changing powers of his office against a g…
+<b>cevap:</b> In June 2012, President Obama faced criticism from his opponents, including then-presidential rival Mitt Romney, for his remark &#34;the private sector is doing fine&#34; during a news conference addressing t…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2081</span> <span class="msg">2099 token, sınır 2048</span></div>
+        <div class="text"><b>#2081 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Given the question: Information:  - A &#34;metropolitan area&#34;, sometimes referred to as a &#34;metro area&#34; or j…
+<b>cevap:</b> The &#39;SunTrust International Center&#39; has a relation &#39;instance of&#39; with the entity &#39;building&#39; or more specifically, a &#39;skyscraper&#39;. It is a 31-story building that serves as the Miami headquarters of Sun…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#2085</span> <span class="msg">2733 token, sınır 2048</span></div>
+        <div class="text"><b>#2085 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+News article:
+
+KABUL - The acting chief financial officer and other Pakistani employees of Kabul Bank h…
+<b>cevap:</b> The acting CFO and other Pakistani employees of Kabul Bank have fled Afghanistan amid an investigation into reckless lending practices and allegations of bribery to senior Afghan officials. Rana Tayya…</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>duplicate</h3>
+      <span class="badge ok">temiz</span>
+    </header>
+    <div class="muted">Normalize edilmiş metni birebir aynı olan örnekler</div>
+  </section>
+  <section class="check">
+    <header>
+      <h3>near_duplicate</h3>
+      <span class="badge">
+<span class="error">33 error</span>      </span>
+    </header>
+    <div class="muted">MinHash LSH ile bulunan yakın tekrarlar</div>
+    <details>
+      <summary>İlk 20 / 33 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#12427</span> <span class="msg">Satır 10349 ile yakın tekrar grubunda (benzerlik 0.94)</span></div>
+        <div class="text"><b>#12427 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Information:  - Beijing Film Academy (abbreviated BFA) is a coeducational state-run higher education in…
+<b>cevap:</b> film</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#15452</span> <span class="msg">Satır 2620 ile yakın tekrar grubunda (benzerlik 0.87)</span></div>
+        <div class="text"><b>#15452 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Juliette Murray was, like me, a kid at school who got 5 “A”s, which in the West of Scotland put a certain degr…
+<b>cevap:</b> Excellent grades</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#18818</span> <span class="msg">Satır 8429 ile yakın tekrar grubunda (benzerlik 0.92)</span></div>
+        <div class="text"><b>#18818 prompt:</b> Question: Information:  - A composer (Latin &#34;compn&#34;; literally &#34;one who puts together&#34;) is a person who creates or writes music, which can be vocal music (for a singer or choir), instrumental music (e…
+<b>cevap:</b> emmy award</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#20159</span> <span class="msg">Satır 18691 ile yakın tekrar grubunda (benzerlik 0.90)</span></div>
+        <div class="text"><b>#20159 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Given the question: Found the following article online, use it to answer the question: Who sings at the top of…
+<b>cevap:</b> The snow fairy sings at the top of the Christmas tree.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#20657</span> <span class="msg">Satır 6943 ile yakın tekrar grubunda (benzerlik 0.97)</span></div>
+        <div class="text"><b>#20657 prompt:</b> Question: Information:  - Tajikistan (, or ), officially the Republic of Tajikistan (&#34;Çumhuriji Toçikiston&#34;), is a mountainous, landlocked country in Central Asia with an estimated 8 million people in…
+<b>cevap:</b> west germany</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#20686</span> <span class="msg">Satır 18220 ile yakın tekrar grubunda (benzerlik 0.87)</span></div>
+        <div class="text"><b>#20686 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Answer the following question: We had a light bulb that stopped working and when a new bulb was placed it woul…
+<b>cevap:</b> A. after a bulb stopped lighting</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#22432</span> <span class="msg">Satır 4901 ile yakın tekrar grubunda (benzerlik 0.87)</span></div>
+        <div class="text"><b>#22432 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Please answer the following question: Called the PURE (Prospective Urban Rural Epidemiology) study, this was a…
+<b>cevap:</b> 7 years ago</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#25166</span> <span class="msg">Satır 5956 ile yakın tekrar grubunda (benzerlik 0.87)</span></div>
+        <div class="text"><b>#25166 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+April 1, 2006 Walter died today. Found out this morning over breakfast. Suicide. Walter. I&#39;m still trying to w…
+<b>cevap:</b> A. it&#39;s awkward to see someone in their most vulnerable condition</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#26616</span> <span class="msg">Satır 19138 ile yakın tekrar grubunda (benzerlik 0.91)</span></div>
+        <div class="text"><b>#26616 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Question: Infor…
+<b>cevap:</b> Korean Broadcasting System</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#27278</span> <span class="msg">Satır 7123 ile yakın tekrar grubunda (benzerlik 0.89)</span></div>
+        <div class="text"><b>#27278 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Please answer t…
+<b>cevap:</b> The name of the person who claimed to MTV that &#34;someone at that studio helped themselves to a copy and, after eight months, it made its way to an Italian website&#34; while describing the peer-to-peer fil…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#28516</span> <span class="msg">Satır 19732 ile yakın tekrar grubunda (benzerlik 0.91)</span></div>
+        <div class="text"><b>#28516 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Definition: In …
+<b>cevap:</b> Yes</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#29109</span> <span class="msg">Satır 25685 ile yakın tekrar grubunda (benzerlik 0.89)</span></div>
+        <div class="text"><b>#29109 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Question: What dance will take place the next night? If there is no answer, please output &#34;Insufficient inform…
+<b>cevap:</b> Insufficient information to provide an answer.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#30273</span> <span class="msg">Satır 19984 ile yakın tekrar grubunda (benzerlik 0.90)</span></div>
+        <div class="text"><b>#30273 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Answer the following question: Read the following paragraph and extract the answer for the question: What is t…
+<b>cevap:</b> The name of the individual known from their highly regarded work with the Pixies is Deal.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#30662</span> <span class="msg">Satır 5588 ile yakın tekrar grubunda (benzerlik 0.89)</span></div>
+        <div class="text"><b>#30662 prompt:</b> Please answer the following question: The answer to the question: In what year did the titular counselor abandon his civil servant career? is inside the article: Tchaikovsky was born in 1840 in Votkin…
+<b>cevap:</b> 1861</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#30686</span> <span class="msg">Satır 3289 ile yakın tekrar grubunda (benzerlik 0.86)</span></div>
+        <div class="text"><b>#30686 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Please answer the following question: The following article contains an answer for the question: What are the …
+<b>cevap:</b> The five divisions of the Minidoka Ranger District are:
+
+1. Albion (95,000 acres or 38,000 hectares)
+2. Black Pine (90,000 acres or 36,000 hectares)
+3. Cassia (234,000 acres or 95,000 hectares)
+4. Raf…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#31519</span> <span class="msg">Satır 2511 ile yakın tekrar grubunda (benzerlik 0.88)</span></div>
+        <div class="text"><b>#31519 prompt:</b> Q:Read the following paragraph and extract the answer for the question: What&#39;s the common name of the creature that caused a village to be abandoned in the cave story?  Animal tracker Ivan Marx opens …
+<b>cevap:</b> The common name of the creature that caused a village to be abandoned in the cave story is Bigfoot.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#31695</span> <span class="msg">Satır 23677 ile yakın tekrar grubunda (benzerlik 0.94)</span></div>
+        <div class="text"><b>#31695 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Question: Information:  - The State Duma ((Gosudarstvennaya Duma), common abbreviation:  (Gosduma)) in the Rus…
+<b>cevap:</b> 4 November 1947</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#32243</span> <span class="msg">Satır 16446 ile yakın tekrar grubunda (benzerlik 0.87)</span></div>
+        <div class="text"><b>#32243 prompt:</b> Answer the following question: Found the following article online, use it to answer the question: What is the name of the person that recorded travelers being assaulted by bandits on the road that reo…
+<b>cevap:</b> Xuanzang</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#35368</span> <span class="msg">Satır 6035 ile yakın tekrar grubunda (benzerlik 0.94)</span></div>
+        <div class="text"><b>#35368 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Information:  - Exploration is the act of searching for the purpose of discovery of information or resources. …
+<b>cevap:</b> scientist</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#35389</span> <span class="msg">Satır 19568 ile yakın tekrar grubunda (benzerlik 0.86)</span></div>
+        <div class="text"><b>#35389 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Question: Read the article and select the best answer. Article: My mother-in-law, Dorothy, is showing m…
+<b>cevap:</b> D: Dorothy was a great wife.</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>leakage</h3>
+      <span class="badge">
+<span class="error">2 error</span>      </span>
+    </header>
+    <div class="muted">Eval örneklerinin train&#39;de birebir veya yakın karşılığı (id&#39;ler eval satırı)</div>
+<div><strong>Değerlendirme setinin %0.1&#39;i eğitimde de var</strong></div>    <details open>
+      <summary>2 bulgu</summary>
+      <div class="item">
+        <div><span class="ids error">#708</span> <span class="msg">Eval satır 708, train satır 4629 ile yakın tekrar</span></div>
+        <div class="text"><b>#708 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+The answer to the question: What is the name of the person who believes that the set of very spare and simple …
+<b>cevap:</b> Yes, the name of the person who believes that the set of very spare and simple preludes in the eight Gregorian modes, published in 1859, reveal &#34;Alkan&#39;s essential spiritual modesty&#34; is Ronald Smith.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids error">#1258</span> <span class="msg">Eval satır 1258, train satır 2384 ile yakın tekrar</span></div>
+        <div class="text"><b>#1258 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Answer the foll…
+<b>cevap:</b> The last name of the person whose death at the height of her fame was a shock to the musical world is Ferrier. Kathleen Mary Ferrier was an English contralto singer who passed away from cancer.</div>
+      </div>
+    </details>
+  </section>
+  <section class="check">
+    <header>
+      <h3>conflict</h3>
+      <span class="badge">
+<span class="warning">285 warning</span>      </span>
+    </header>
+    <div class="muted">Aynı veya benzer soruya belirgin farklı cevaplar (silinmez, yalnızca uyarı)</div>
+    <details>
+      <summary>İlk 20 / 285 bulgu</summary>
+      <div class="item">
+        <div><span class="ids warning">#18, 30186</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 18, 30186 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#18 prompt:</b> Information:  - Robert John &#34;Bob&#34; Carr (born 28 September 1947) is a former politician from Australia. A member of the Labor Party, he served in the government of Australia as Minister for Foreign Aff…
+<b>cevap:</b> The relationship between the &#39;New South Wales state election&#39; and the &#39;Premier of New South Wales&#39; is that the Premier is elected as a result of the state election. The Premier is the leader of the po…</div>
+        <div class="text"><b>#30186 prompt:</b> You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+Information:  - Robert John &#34;Bob&#34; Carr (born 28 September 1947) is a former politician…
+<b>cevap:</b> premier of new south wales</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#72, 16507</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 72, 16507 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#72 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Determine the s…
+<b>cevap:</b> To determine the sentiment of this text, I&#39;ll break it down into different aspects and analyze the emotional tones present in each.
+
+1. The movie description and its themes:
+The user talks about the m…</div>
+        <div class="text"><b>#16507 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Choose the corr…
+<b>cevap:</b> The correct sentiment from the available choices is:
+
+B). positive;
+
+The text describes the movie &#34;Radiofreccia&#34; in a positive light, mentioning that it deals with universal themes that everyone can r…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#132, 46870</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 132, 46870 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#132 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Late on the nex…
+<b>cevap:</b> Yes, the response &#34;Gifford&#34; correctly answers the question &#34;Who was Gervase Henshaw concealing his identity from?&#34; This is justified because, in the text, as Gifford crosses the stile and gains access…</div>
+        <div class="text"><b>#46870 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Late on the nex…
+<b>cevap:</b> One possible question someone might ask from this paragraph could be: &#34;Why is Gervase Henshaw hiding his identity and waiting by the side of the road with a horse and trap?&#34;</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#181, 14328, 33229, 36369, 41823</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 181, 14328, 33229, 36369, 41823 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#181 prompt:</b> Given the background: The dangers of global warming are being increasingly studied by a wide global consortium of scientists. These scientists are increasingly concerned about the potential long-term …
+<b>cevap:</b> The number of animals is likely to increase, or at least be better preserved, under Milly&#39;s plan. By advocating for a decrease in carbon dioxide and other greenhouse gas emissions, Milly is promoting …</div>
+        <div class="text"><b>#14328 prompt:</b> You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+I have a new situation: Jessica and Milly are two politicians currently in the running…
+<b>cevap:</b> Under Milly&#39;s plan, the number of animals is more likely to increase or at least stabilize compared to the current situation. Milly&#39;s approach focuses on reducing the amount of carbon dioxide and othe…</div>
+        <div class="text"><b>#33229 prompt:</b> You are an AI assistant. Provide a detailed answer so user don’t need to search outside to understand the answer.
+Background: The dangers of global warming are being increasingly studied by a wide glo…
+<b>cevap:</b> The number of animals is likely to increase under Milly&#39;s plan. By advocating for a decrease in the amount of carbon dioxide and other greenhouse gases in the atmosphere, Milly&#39;s plan aims to mitigate…</div>
+        <div class="text"><b>#36369 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Jessica and Milly are two politicians currently in the running for governor of their city. They are in the pro…
+<b>cevap:</b> Under Milly&#39;s plan, the number of animals is likely to increase or at least have a better chance of stabilizing. This is because her proposal to decrease the amount of carbon dioxide and other greenho…</div>
+        <div class="text"><b>#41823 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Jessica and Milly are two politicians currently in the running for governor of their city. They are in the pro…
+<b>cevap:</b> The number of animals is likely to increase under Milly&#39;s plan. By decreasing the amount of carbon dioxide and other greenhouse gases in the atmosphere, Milly&#39;s plan aims to address the issue of globa…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#346, 25811</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 346, 25811 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#346 prompt:</b> Question: I know that the answer to the question &#34;How did the Valide Sultan rule?&#34; is in &#34;The highest position in Islam, caliphate, was claimed by the sultans starting since Murad I, which was establi…
+<b>cevap:</b> The Valide Sultan ruled the Imperial Harem, one of the most important powers of the Ottoman court. On occasion, she would become involved in state politics and, during the &#34;Sultanate of Women,&#34; the wo…</div>
+        <div class="text"><b>#25811 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Answer the following question: I know that the answer to the question &#34;How did education impact the country?&#34; …
+<b>cevap:</b> The answer to the question &#34;How did education impact the country?&#34; in the given text is that the strong educational system of the palace school was geared towards eliminating the unfit potential heirs…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#373, 40280</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 373, 40280 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#373 prompt:</b> Answer the following question: This article: &#34;Single Ladies (Put a Ring on It)&#34; was written by Beyoncé, Terius &#34;The-Dream&#34; Nash, Thaddis &#34;Kuk&#34; Harrell, and Christopher &#34;Tricky&#34; Stewart, and was produc…
+<b>cevap:</b> Beyoncé stated that although &#34;Single Ladies&#34; is a playful uptempo song, it addresses an issue that women experience every day.</div>
+        <div class="text"><b>#40280 prompt:</b> Please answer the following question: What is the first name of the person who conceptualized &#34;Single Ladies&#34; after Beyoncé&#39;s secret marriage to hip hop recording artist Jay-Z?  Answer the above quest…
+<b>cevap:</b> Terius</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#411, 30316, 45097</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 411, 30316, 45097 (en düşük cevap benzerliği 0.22)</span></div>
+        <div class="text"><b>#411 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Please answer the following question: Read the following paragraph and extract the answer for the quest…
+<b>cevap:</b> The first name of the person who wishes to drive immediately and asks if anyone needs help with errands is Alan.</div>
+        <div class="text"><b>#30316 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Please answer the following question: What is the first name of the person who wishes to drive immediat…
+<b>cevap:</b> The first name of the person who wishes to drive immediately and asks if anyone needs help with errands is Alan. In the context provided, Alan is Frank Jr.&#39;s brother who has recently received his driv…</div>
+        <div class="text"><b>#45097 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Please answer the following question: I have a test where I am given the following article, what is an …
+<b>cevap:</b> The first name of the person who wishes to drive immediately and asks if anyone needs help with errands is Alan. Alan is Frank Jr.&#39;s brother who has recently taken a driver&#39;s test and has just receive…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#462, 18785, 20152, 29636, 43482</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 462, 18785, 20152, 29636, 43482 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#462 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: What could be a suitable opening line for a story that instantly captures the reader&#39;s attention and establishes an air of mystery?
+
+Stream of Consciousness Reasoning: When writing a story, …</div>
+        <div class="text"><b>#18785 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: In language processing, what structure would be created when combining Sentence A and Sentence C using a specific conjunction?
+
+Stream of consciousness reasoning: 
+To justify the answer &#34;Sen…</div>
+        <div class="text"><b>#20152 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Which sentence has more words, Sentence A or Sentence B?
+
+Stream of consciousness reasoning:
+
+First, let&#39;s look at both Sentence A and Sentence B to determine the number of words in each sen…</div>
+        <div class="text"><b>#29636 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: What is the next sentence in this sequence of sentences: &#34;Sentence A. Sentence B.&#34;
+
+Stream of consciousness reasoning:
+
+First, let&#39;s examine the context of the question. It seems that we are…</div>
+        <div class="text"><b>#43482 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: What is the main idea that needs to be conveyed in a simple, concise statement?
+
+Stream of consciousness reasoning: When attempting to communicate a complex thought or concept, it is importa…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#465, 42424</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 465, 42424 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#465 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Found the following article online, use it to answer the question: What was the first name of the man S…
+<b>cevap:</b> Frank</div>
+        <div class="text"><b>#42424 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+A friend asked me to answer this question: What was the first name of the man Sinatra lumped in with &#34;c…
+<b>cevap:</b> Frank Sinatra is the first name of the man who lumped in rock and roll musicians with &#34;cretinous goons.&#34; In a magazine article, he criticized the rock and roll genre as &#34;brutal, ugly, degenerate, vici…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#527, 11566</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 527, 11566 (en düşük cevap benzerliği 0.02)</span></div>
+        <div class="text"><b>#527 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Answer the following question: Read the following article and answer the question. Article: Amy was loo…
+<b>cevap:</b> Joyce believed dolls were the best birthday gifts for Amy because of her own childhood experiences and emotional connection to them. As a young girl, Joyce always dreamt of having a doll and was promi…</div>
+        <div class="text"><b>#11566 prompt:</b> You are an AI assistant. You will be given a task. You must generate a detailed and long answer.
+Question: Article: Amy was looking for a gift for her little daughter.Suddenly she stopped before a sto…
+<b>cevap:</b> Yes, the answer is &#34;Joyce had never got the dream doll from her parents.&#34; The reason behind Joyce thinking dolls were the best birthday gifts for Amy is rooted in her own childhood experience. When Jo…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#758, 30984</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 758, 30984 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#758 prompt:</b> Information:  - Doom II : Hell on Earth is a first - person shooter video game , the second title of id Software &#39;s Doom franchise . It was originally released for MS - DOS computers in 1994 and Macin…
+<b>cevap:</b> John Carmack</div>
+        <div class="text"><b>#30984 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Information:  - Doom II : Hell on Earth is a first - person shooter video game , the second title of id Softwa…
+<b>cevap:</b> The entity that has the relation &#39;programmer&#39; with &#39;John Carmack&#39; is id Software.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#789, 23678</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 789, 23678 (en düşük cevap benzerliği 0.03)</span></div>
+        <div class="text"><b>#789 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Aceștia sunt er…
+<b>cevap:</b> I will now translate the given text from Romanian to English, taking care to ensure that the meaning and sentiment of the original text are preserved.
+
+Original text: Aceștia sunt eroi care își sacrif…</div>
+        <div class="text"><b>#23678 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Aceștia sunt er…
+<b>cevap:</b> Step 1: Identify the language of the source text. The language is Romanian.
+
+Step 2: Understand the meaning of the source text in the original language. The sentence talks about heroes who sacrifice t…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#803, 4711, 4852, 13143, 14091, 17895, 19446, 22084, 23724, 26613, 32899</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 803, 4711, 4852, 13143, 14091, 17895, 19446, 22084, 23724, 26613, 32899 (en düşük cevap benzerliği 0.01)</span></div>
+        <div class="text"><b>#803 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible to predict the exact time and location of the next major earthquake?
+
+Stream of consciousness reasoning:
+
+To justify the answer &#34;it is not possible to tell,&#34; we can consider t…</div>
+        <div class="text"><b>#4711 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible to determine the exact position and velocity of an electron in an atom simultaneously?
+
+Stream of consciousness reasoning: To justify the answer &#34;it is not possible to tell,&#34; …</div>
+        <div class="text"><b>#4852 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible to determine the exact number of stars in the universe?
+
+Stream of consciousness reasoning:
+
+To begin, we must consider the vastness of the universe and its ever-expanding nat…</div>
+        <div class="text"><b>#13143 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible to accurately predict the weather for a specific day one year from now?
+
+Stream of consciousness reasoning:
+
+To justify the answer &#34;it is not possible to tell,&#34; we must first …</div>
+        <div class="text"><b>#14091 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible to determine the exact amount of grains of sand on Earth?
+
+Stream of consciousness reasoning:
+
+To answer this question, we need to consider various factors. Firstly, the amoun…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#836, 28336</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 836, 28336 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#836 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Generate a ques…
+<b>cevap:</b> In the movie, how does Angela&#39;s presence and their shared experiences impact Roy&#39;s personal life and perspectives on his career as a con artist?</div>
+        <div class="text"><b>#28336 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Suggest a movie…
+<b>cevap:</b> &#34;Con of the Heart: Roy&#39;s Redemption&#34;</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#878, 4653</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 878, 4653 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#878 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Information:  - The British Columbia Liberal Party (also referred to as the BC Liberals) is a centre-right pro…
+<b>cevap:</b> - british columbia liberal party</div>
+        <div class="text"><b>#4653 prompt:</b> Information:  - The British Columbia Liberal Party (also referred to as the BC Liberals) is a centre-right provincial political party in British Columbia, Canada. The Party leads a majority government…
+<b>cevap:</b> british columbia liberal party</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#906, 4352, 5775, 6003, 6177, 6314, 6472, 13128, 13465, 15226, 15440, 16196, 17129, 19947, 24590, 25162, 25391, 27790, 27945, 33040, 35004, 35739, 37497, 37679, 41026</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 906, 4352, 5775, 6003, 6177, 6314, 6472, 13128, 13465, 15226, 15440, 16196, 17129, 19947, 24590, 25162, 25391, 27790, 27945, 33040, 35004, 35739, 37497, 37679, 41026 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#906 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible to travel faster than the speed of light?
+
+Stream-of-consciousness explanation: To determine if it&#39;s possible to travel faster than the speed of light, we must first understan…</div>
+        <div class="text"><b>#4352 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Can a person survive without water for a month?
+
+Stream-of-consciousness explanation: When considering the human body&#39;s dependence on water, it is important to understand that our bodies are…</div>
+        <div class="text"><b>#5775 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible for a person to survive without sleep for a whole month?
+
+Stream-of-consciousness explanation: Sleep is a vital function for humans, and it plays a critical role in maintainin…</div>
+        <div class="text"><b>#6003 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible for humans to survive without water?
+
+Stream-of-consciousness explanation: When considering human survival, it&#39;s important to take into account the basic necessities required …</div>
+        <div class="text"><b>#6177 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible to travel faster than the speed of light?
+
+Stream-of-consciousness explanation: To understand why the answer is &#34;no,&#34; let&#39;s first consider the concept of the speed of light. T…</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#967, 6308</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 967, 6308 (en düşük cevap benzerliği 0.33)</span></div>
+        <div class="text"><b>#967 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Please answer the following question: Given the following context:  Lawrence Hammer and Dean Mazzoli are two N…
+<b>cevap:</b> The man that Hammer and Mazzoli rescue, Bosco, held the position of their former lead training instructor during their training.</div>
+        <div class="text"><b>#6308 prompt:</b> You are an AI assistant that follows instruction extremely well. Help as much as you can.
+Please answer the following question: This article: Lawrence Hammer and Dean Mazzoli are two Naval Officers un…
+<b>cevap:</b> The position of the man that Hammer and Mazzoli rescue, Bosco, was their former lead training instructor during their training.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1208, 4928</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1208, 4928 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1208 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Information:  -…
+<b>cevap:</b> Sir Christopher Hatton was an English politician who served as the Lord Chancellor of England during the reign of Queen Elizabeth I. He was a close and favored courtier of Queen Elizabeth I, which all…</div>
+        <div class="text"><b>#4928 prompt:</b> You are an AI assistant. User will you give you a task. Your goal is to complete the task as faithfully as you can. While performing the task think step-by-step and justify your steps.
+Information:  -…
+<b>cevap:</b> The object entity that has the relation of &#39;country of citizenship&#39; with the subject &#39;Christopher Hatton&#39; is the Kingdom of England.</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1254, 7835, 9161, 10047, 10721, 16687, 34997, 39530, 43178</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1254, 7835, 9161, 10047, 10721, 16687, 34997, 39530, 43178 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1254 prompt:</b> &#34;Tarchały Wielkie&#34;, given a list of categories: company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film o…
+<b>cevap:</b> &#34;Tarchały Wielkie&#34; belongs to the category of village.</div>
+        <div class="text"><b>#7835 prompt:</b> Q:&#34;Terrence Zaleski&#34;, given a list of categories: company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film…
+<b>cevap:</b> office holder</div>
+        <div class="text"><b>#9161 prompt:</b> &#34;Angraecum cadetii&#34;, given a list of categories: company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film …
+<b>cevap:</b> The title &#34;Angraecum cadetii&#34; belongs to the category of plant.</div>
+        <div class="text"><b>#10047 prompt:</b> Q:&#34;USS Tonkawa (YTB-786)&#34;, given a list of categories: company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album,…
+<b>cevap:</b> mean of transportation</div>
+        <div class="text"><b>#10721 prompt:</b> &#34;Kaja (newspaper)&#34;, given a list of categories: company, educational institution, artist, athlete, office holder, mean of transportation, building, natural place, village, animal, plant, album, film o…
+<b>cevap:</b> written work</div>
+      </div>
+      <div class="item">
+        <div><span class="ids warning">#1263, 6278, 11426, 11892, 12639, 12646, 19881, 31892, 43510</span> <span class="msg">Aynı veya benzer soruya farklı cevaplar: satır 1263, 6278, 11426, 11892, 12639, 12646, 19881, 31892, 43510 (en düşük cevap benzerliği 0.00)</span></div>
+        <div class="text"><b>#1263 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible for humans to breathe underwater without any equipment?
+
+Reasoning: Humans are not equipped with the physical adaptations necessary to extract oxygen from water like fish do w…</div>
+        <div class="text"><b>#6278 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is the Earth flat?
+
+Reasoning: The answer is &#34;no&#34; because there is overwhelming scientific evidence supporting the fact that the Earth is an oblate spheroid, not flat. This evidence includes…</div>
+        <div class="text"><b>#11426 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible for a person to survive without ever drinking water?
+
+Reasoning: The human body is composed of about 60% water, and it relies on water for various essential functions, such as…</div>
+        <div class="text"><b>#11892 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible for a person to survive without ever consuming water or any form of hydration?
+
+Reasoning: The human body is made up of approximately 60% water, and water is essential for var…</div>
+        <div class="text"><b>#12639 prompt:</b> You are an AI assistant that helps people find information. User will you give you a question. Your task is to answer as faithfully as you can. While answering think step-by-step and justify your answ…
+<b>cevap:</b> Question: Is it possible to see individual atoms with the naked eye?
+
+Reasoning: The answer is no. Atoms are incredibly small, with diameters typically in the range of 0.1 to 0.3 nanometers. The human…</div>
+      </div>
+    </details>
+  </section>
+
+  <h2>Uzunluk dağılımı <span class="muted" style="font-weight:400">(token)</span></h2>
+  <div class="check">
+    <div class="muted">Train, örnek sayısı. Son kutu kuyruktaki tüm uzun örnekleri içerir.</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train uzunluk histogramı">
+      <rect class="s0" x="1.0" y="95.1" width="30.0" height="42.9"><title>2884</title></rect>
+      <rect class="s0" x="33.0" y="10.5" width="30.0" height="127.5"><title>8567</title></rect>
+      <rect class="s0" x="65.0" y="0.0" width="30.0" height="138.0"><title>9271</title></rect>
+      <rect class="s0" x="97.0" y="10.8" width="30.0" height="127.2"><title>8543</title></rect>
+      <rect class="s0" x="129.0" y="58.1" width="30.0" height="79.9"><title>5368</title></rect>
+      <rect class="s0" x="161.0" y="56.4" width="30.0" height="81.6"><title>5485</title></rect>
+      <rect class="s0" x="193.0" y="99.3" width="30.0" height="38.7"><title>2598</title></rect>
+      <rect class="s0" x="225.0" y="118.5" width="30.0" height="19.5"><title>1312</title></rect>
+      <rect class="s0" x="257.0" y="125.8" width="30.0" height="12.2"><title>821</title></rect>
+      <rect class="s0" x="289.0" y="129.3" width="30.0" height="8.7"><title>582</title></rect>
+      <rect class="s0" x="321.0" y="132.4" width="30.0" height="5.6"><title>376</title></rect>
+      <rect class="s0" x="353.0" y="133.1" width="30.0" height="4.9"><title>330</title></rect>
+      <rect class="s0" x="385.0" y="134.4" width="30.0" height="3.6"><title>239</title></rect>
+      <rect class="s0" x="417.0" y="135.4" width="30.0" height="2.6"><title>175</title></rect>
+      <rect class="s0" x="449.0" y="136.0" width="30.0" height="2.0"><title>133</title></rect>
+      <rect class="s0" x="481.0" y="136.6" width="30.0" height="1.4"><title>93</title></rect>
+      <rect class="s0" x="513.0" y="136.8" width="30.0" height="1.2"><title>78</title></rect>
+      <rect class="s0" x="545.0" y="137.0" width="30.0" height="1.0"><title>66</title></rect>
+      <rect class="s0" x="577.0" y="137.1" width="30.0" height="0.9"><title>62</title></rect>
+      <rect class="s0" x="609.0" y="130.3" width="30.0" height="7.7"><title>517</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">372</text>
+      <text x="272.0" y="154" text-anchor="middle">744</text>
+      <text x="400.0" y="154" text-anchor="middle">1116</text>
+      <text x="528.0" y="154" text-anchor="middle">1488</text>
+      <text x="624.0" y="154" text-anchor="middle">1767+</text>
+    </svg>
+  </div>
+
+  <h2>Train ve eval karşılaştırması</h2>
+  <div class="check">
+    <div class="muted legend">Her kutudaki örneklerin yüzdesi
+      <span class="s0" style="background:var(--s0)"></span>train
+      <span class="s1" style="background:var(--s1)"></span>eval</div>
+    <svg viewBox="0 0 640 160" role="img" aria-label="Train ve eval uzunluk dağılımı">
+      <rect class="s0" x="1.0" y="95.1" width="15.0" height="42.9"><title>%6.1</title></rect>
+      <rect class="s0" x="33.0" y="10.5" width="15.0" height="127.5"><title>%18.0</title></rect>
+      <rect class="s0" x="65.0" y="0.0" width="15.0" height="138.0"><title>%19.5</title></rect>
+      <rect class="s0" x="97.0" y="10.8" width="15.0" height="127.2"><title>%18.0</title></rect>
+      <rect class="s0" x="129.0" y="58.1" width="15.0" height="79.9"><title>%11.3</title></rect>
+      <rect class="s0" x="161.0" y="56.4" width="15.0" height="81.6"><title>%11.5</title></rect>
+      <rect class="s0" x="193.0" y="99.3" width="15.0" height="38.7"><title>%5.5</title></rect>
+      <rect class="s0" x="225.0" y="118.5" width="15.0" height="19.5"><title>%2.8</title></rect>
+      <rect class="s0" x="257.0" y="125.8" width="15.0" height="12.2"><title>%1.7</title></rect>
+      <rect class="s0" x="289.0" y="129.3" width="15.0" height="8.7"><title>%1.2</title></rect>
+      <rect class="s0" x="321.0" y="132.4" width="15.0" height="5.6"><title>%0.8</title></rect>
+      <rect class="s0" x="353.0" y="133.1" width="15.0" height="4.9"><title>%0.7</title></rect>
+      <rect class="s0" x="385.0" y="134.4" width="15.0" height="3.6"><title>%0.5</title></rect>
+      <rect class="s0" x="417.0" y="135.4" width="15.0" height="2.6"><title>%0.4</title></rect>
+      <rect class="s0" x="449.0" y="136.0" width="15.0" height="2.0"><title>%0.3</title></rect>
+      <rect class="s0" x="481.0" y="136.6" width="15.0" height="1.4"><title>%0.2</title></rect>
+      <rect class="s0" x="513.0" y="136.8" width="15.0" height="1.2"><title>%0.2</title></rect>
+      <rect class="s0" x="545.0" y="137.0" width="15.0" height="1.0"><title>%0.1</title></rect>
+      <rect class="s0" x="577.0" y="137.1" width="15.0" height="0.9"><title>%0.1</title></rect>
+      <rect class="s0" x="609.0" y="130.3" width="15.0" height="7.7"><title>%1.1</title></rect>
+      <rect class="s1" x="16.0" y="94.2" width="15.0" height="43.8"><title>%6.2</title></rect>
+      <rect class="s1" x="48.0" y="9.0" width="15.0" height="129.0"><title>%18.2</title></rect>
+      <rect class="s1" x="80.0" y="1.4" width="15.0" height="136.6"><title>%19.3</title></rect>
+      <rect class="s1" x="112.0" y="12.7" width="15.0" height="125.3"><title>%17.7</title></rect>
+      <rect class="s1" x="144.0" y="58.8" width="15.0" height="79.2"><title>%11.2</title></rect>
+      <rect class="s1" x="176.0" y="59.1" width="15.0" height="78.9"><title>%11.2</title></rect>
+      <rect class="s1" x="208.0" y="98.7" width="15.0" height="39.3"><title>%5.6</title></rect>
+      <rect class="s1" x="240.0" y="118.5" width="15.0" height="19.5"><title>%2.8</title></rect>
+      <rect class="s1" x="272.0" y="125.8" width="15.0" height="12.2"><title>%1.7</title></rect>
+      <rect class="s1" x="304.0" y="129.8" width="15.0" height="8.2"><title>%1.2</title></rect>
+      <rect class="s1" x="336.0" y="128.9" width="15.0" height="9.1"><title>%1.3</title></rect>
+      <rect class="s1" x="368.0" y="132.6" width="15.0" height="5.4"><title>%0.8</title></rect>
+      <rect class="s1" x="400.0" y="135.2" width="15.0" height="2.8"><title>%0.4</title></rect>
+      <rect class="s1" x="432.0" y="135.5" width="15.0" height="2.5"><title>%0.4</title></rect>
+      <rect class="s1" x="464.0" y="136.6" width="15.0" height="1.4"><title>%0.2</title></rect>
+      <rect class="s1" x="496.0" y="136.3" width="15.0" height="1.7"><title>%0.2</title></rect>
+      <rect class="s1" x="528.0" y="137.7" width="15.0" height="0.3"><title>%0.0</title></rect>
+      <rect class="s1" x="560.0" y="136.9" width="15.0" height="1.1"><title>%0.2</title></rect>
+      <rect class="s1" x="592.0" y="136.9" width="15.0" height="1.1"><title>%0.2</title></rect>
+      <rect class="s1" x="624.0" y="128.4" width="15.0" height="9.6"><title>%1.4</title></rect>
+      <text x="16.0" y="154" text-anchor="middle">0</text>
+      <text x="144.0" y="154" text-anchor="middle">372</text>
+      <text x="272.0" y="154" text-anchor="middle">744</text>
+      <text x="400.0" y="154" text-anchor="middle">1116</text>
+      <text x="528.0" y="154" text-anchor="middle">1488</text>
+      <text x="624.0" y="154" text-anchor="middle">1767+</text>
+    </svg>
+  </div>
+  <div class="check">
+    <table>
+      <tr><th></th><th>örnek</th><th>min</th><th>medyan</th><th>ortalama</th><th>p95</th><th>max</th></tr>
+      <tr><td>train</td><td>47500</td><td>19</td><td>308</td>
+          <td>383.4</td><td>875</td><td>7415</td></tr>
+      <tr><td>eval</td><td>2500</td><td>16</td><td>311</td>
+          <td>393.5</td><td>927</td><td>8135</td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>
