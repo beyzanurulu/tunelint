@@ -1,9 +1,16 @@
-"""format kontrolü: eksik alan, boş cevap, bozuk rol sırası."""
+"""format kontrolü: eksik alan, boş cevap, yer tutucu değer, bozuk rol sırası."""
+
+import re
 
 from ..models import Config, Example, Finding
 
 CHECK = "format"
 ROLES = {"system", "user", "assistant"}
+
+# Veri üretimi veya çeviri sırasında boş alan yerine yazılmış değerler.
+# "None" yalnızca girdide yer tutucu sayılır; cevapta geçerli bir cevap olabilir.
+_OUTPUT_PLACEHOLDER = re.compile(r"\s*(<\s*no\s*output\s*>|no output\.?|n/a)\s*", re.I)
+_INPUT_PLACEHOLDER = re.compile(r"\s*(<\s*no\s*input\s*>|no input\.?|n/a|none|null)\s*", re.I)
 
 
 def _is_str(value) -> bool:
@@ -42,7 +49,19 @@ def _instruction_problems(record: dict) -> list[str]:
         return ["Eksik alan: 'input' metin değil"]
     if not record["output"].strip():
         return ["Boş cevap"]
+    if _OUTPUT_PLACEHOLDER.fullmatch(record["output"]):
+        return [f"Cevap yer tutucu: {record['output'].strip()!r}"]
     return []
+
+
+def input_placeholder(ex: Example) -> str | None:
+    """Girdi alanı boş yerine yer tutucu içeriyorsa uyarı mesajı."""
+    if not isinstance(ex.raw, dict) or ex.is_chat:
+        return None
+    value = ex.raw.get("input")
+    if _is_str(value) and _INPUT_PLACEHOLDER.fullmatch(value):
+        return f"Girdi yer tutucu: {value.strip()!r} (boş olmalı)"
+    return None
 
 
 def problems_for(ex: Example) -> list[str]:
@@ -58,4 +77,7 @@ def run(train: list[Example], eval: list[Example] | None, config: Config) -> lis
     for ex in train:
         for message in problems_for(ex):
             findings.append(Finding(CHECK, "error", [ex.id], message))
+        warning = input_placeholder(ex)
+        if warning:
+            findings.append(Finding(CHECK, "warning", [ex.id], warning))
     return findings

@@ -86,3 +86,24 @@ def test_sohbet_bozuk_mesajlar():
     assert _messages(to_example(1, {"messages": [{"role": "bot", "content": "x"}]})) == [
         "Bilinmeyen rol: ['bot']"
     ]
+
+
+def test_cevap_yer_tutucu_error():
+    for value in ["<nooutput>", " <no output> ", "N/A", "No output."]:
+        assert _messages(to_example(1, {"instruction": "a", "output": value})) == [
+            f"Cevap yer tutucu: {value.strip()!r}"
+        ]
+    # "None" cevapta geçerli olabilir ("Hangileri asal?" -> "None")
+    assert _messages(to_example(1, {"instruction": "a", "output": "None"})) == []
+
+
+def test_girdi_yer_tutucu_warning():
+    for value in ["<noinput>", "None", " none ", "N/A", "null"]:
+        findings = format_check.run(
+            [to_example(1, {"instruction": "a", "input": value, "output": "b"})], None, Config()
+        )
+        assert [(f.severity, f.message) for f in findings] == [
+            ("warning", f"Girdi yer tutucu: {value.strip()!r} (boş olmalı)")
+        ]
+    ex = to_example(1, {"instruction": "a", "input": "Nonetheless", "output": "b"})
+    assert _messages(ex) == []
